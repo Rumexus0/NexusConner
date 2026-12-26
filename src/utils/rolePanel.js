@@ -146,7 +146,7 @@ function buildRolesPanel(guild, session) {
 
     // Başlık
     container.addTextDisplayComponents(
-        new TextDisplayBuilder().setContent('## 🛡️ Roller')
+        new TextDisplayBuilder().setContent(`## ${EMOJIS.SHIELD} Roller`)
     );
 
     container.addSeparatorComponents(
@@ -166,8 +166,8 @@ function buildRolesPanel(guild, session) {
 
             // Etiketler
             let badges = '';
-            if (isAdmin) badges += ' <:kral:1522213023266246666>';
-            if (isBot) badges += ' 🤖';
+            if (isAdmin) badges += ` ${EMOJIS.CROWN}`;
+            if (isBot) badges += ` ${EMOJIS.BOT}`;
 
             const label = `<@&${role.id}> (${role.members.size})${badges}`;
 
@@ -197,8 +197,8 @@ function buildRolesPanel(guild, session) {
         .setPlaceholder('Rolleri listelemek için izin seç')
         .addOptions([
             { label: 'Tüm Roller', value: 'all', emoji: `${EMOJIS.LIST}`, default: session.filter === 'all' },
-            { label: 'Yönetici İzni', value: 'perm_admin', emoji: '<:kral:1522213023266246666>', default: session.filter === 'perm_admin' },
-            { label: 'Üyeleri At İzni', value: 'perm_kick', emoji: '👢', default: session.filter === 'perm_kick' },
+            { label: 'Yönetici İzni', value: 'perm_admin', emoji: `${EMOJIS.CROWN}`, default: session.filter === 'perm_admin' },
+            { label: 'Üyeleri At İzni', value: 'perm_kick', emoji: `${EMOJIS.KICK}`, default: session.filter === 'perm_kick' },
             { label: 'Üyeleri Yasakla İzni', value: 'perm_ban', emoji: `${EMOJIS.HAMMER}`, default: session.filter === 'perm_ban' },
             { label: 'Zaman Aşımı İzni', value: 'perm_timeout', emoji: `${EMOJIS.LOADING}`, default: session.filter === 'perm_timeout' },
             { label: 'Mesajları Yönet İzni', value: 'perm_manage_messages', emoji: `${EMOJIS.CHAT}`, default: session.filter === 'perm_manage_messages' },
@@ -213,12 +213,12 @@ function buildRolesPanel(guild, session) {
         .setCustomId('rp_sort')
         .setPlaceholder('Sıralama...')
         .addOptions([
-            { label: 'Yüksek yetkiden küçüğe', value: 'position_desc', emoji: '⬇️', default: session.sort === 'position_desc' },
-            { label: 'Düşük yetkiden yükseğe', value: 'position_asc', emoji: '⬆️', default: session.sort === 'position_asc' },
-            { label: 'İsme göre A-Z', value: 'name_asc', emoji: '🔤', default: session.sort === 'name_asc' },
-            { label: 'İsme göre Z-A', value: 'name_desc', emoji: '🔡', default: session.sort === 'name_desc' },
+            { label: 'Yüksek yetkiden küçüğe', value: 'position_desc', emoji: `${EMOJIS.SORT_DESC}`, default: session.sort === 'position_desc' },
+            { label: 'Düşük yetkiden yükseğe', value: 'position_asc', emoji: `${EMOJIS.SORT_ASC}`, default: session.sort === 'position_asc' },
+            { label: 'İsme göre A-Z', value: 'name_asc', emoji: `${EMOJIS.SORT_AZ}`, default: session.sort === 'name_asc' },
+            { label: 'İsme göre Z-A', value: 'name_desc', emoji: `${EMOJIS.SORT_ZA}`, default: session.sort === 'name_desc' },
             { label: 'Üye sayısına göre azalan', value: 'members_desc', emoji: `${EMOJIS.CHART}`, default: session.sort === 'members_desc' },
-            { label: 'Üye sayısına göre artan', value: 'members_asc', emoji: '📉', default: session.sort === 'members_asc' },
+            { label: 'Üye sayısına göre artan', value: 'members_asc', emoji: `${EMOJIS.TREND_DOWN}`, default: session.sort === 'members_asc' },
         ]);
 
     container.addActionRowComponents(
@@ -233,12 +233,12 @@ function buildRolesPanel(guild, session) {
     const paginationRow = new ActionRowBuilder().addComponents(
         new ButtonBuilder()
             .setCustomId('rp_first')
-            .setEmoji('⏪')
+            .setEmoji(`${EMOJIS.FIRST}`)
             .setStyle(ButtonStyle.Secondary)
             .setDisabled(isFirst),
         new ButtonBuilder()
             .setCustomId('rp_prev')
-            .setEmoji('◀')
+            .setEmoji(`${EMOJIS.LEFT}`)
             .setStyle(ButtonStyle.Secondary)
             .setDisabled(isFirst),
         new ButtonBuilder()
@@ -248,12 +248,12 @@ function buildRolesPanel(guild, session) {
             .setDisabled(true),
         new ButtonBuilder()
             .setCustomId('rp_next')
-            .setEmoji('▶')
+            .setEmoji(`${EMOJIS.RIGHT}`)
             .setStyle(ButtonStyle.Secondary)
             .setDisabled(isLast),
         new ButtonBuilder()
             .setCustomId('rp_last')
-            .setEmoji('⏩')
+            .setEmoji(`${EMOJIS.LAST}`)
             .setStyle(ButtonStyle.Secondary)
             .setDisabled(isLast),
     );
@@ -385,12 +385,12 @@ function buildStatsPanel(guild, session) {
     const paginationRow = new ActionRowBuilder().addComponents(
         new ButtonBuilder()
             .setCustomId('rp_stats_first')
-            .setEmoji('⏪')
+            .setEmoji(`${EMOJIS.FIRST}`)
             .setStyle(ButtonStyle.Secondary)
             .setDisabled(isFirst),
         new ButtonBuilder()
             .setCustomId('rp_stats_prev')
-            .setEmoji('◀')
+            .setEmoji(`${EMOJIS.LEFT}`)
             .setStyle(ButtonStyle.Secondary)
             .setDisabled(isFirst),
         new ButtonBuilder()
@@ -400,12 +400,12 @@ function buildStatsPanel(guild, session) {
             .setDisabled(true),
         new ButtonBuilder()
             .setCustomId('rp_stats_next')
-            .setEmoji('▶')
+            .setEmoji(`${EMOJIS.RIGHT}`)
             .setStyle(ButtonStyle.Secondary)
             .setDisabled(isLast),
         new ButtonBuilder()
             .setCustomId('rp_stats_last')
-            .setEmoji('⏩')
+            .setEmoji(`${EMOJIS.LAST}`)
             .setStyle(ButtonStyle.Secondary)
             .setDisabled(isLast),
     );
@@ -415,7 +415,7 @@ function buildStatsPanel(guild, session) {
         new ButtonBuilder()
             .setCustomId('rp_back')
             .setLabel('Rollere Dön')
-            .setEmoji('🔙')
+            .setEmoji(`${EMOJIS.BACK}`)
             .setStyle(ButtonStyle.Primary),
         new ButtonBuilder()
             .setCustomId('rp_close')

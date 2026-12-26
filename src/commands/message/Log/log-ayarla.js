@@ -1,4 +1,4 @@
-const { EmbedBuilder, ActionRowBuilder, StringSelectMenuBuilder, ChannelSelectMenuBuilder, ButtonBuilder, ButtonStyle, ComponentType, PermissionFlagsBits, MessageFlags } = require('discord.js');
+const { EmbedBuilder, ActionRowBuilder, StringSelectMenuBuilder, ChannelSelectMenuBuilder, ButtonBuilder, ButtonStyle, ComponentType, PermissionFlagsBits, MessageFlags, ContainerBuilder, TextDisplayBuilder, SeparatorBuilder } = require('discord.js');
 const EMOJIS = require('../../../utils/emojis');
 const db = require('../../../handlers/databaseHandler');
 
@@ -7,8 +7,8 @@ const logsMap = {
     // MODERASYON
     ban: { name: 'ban-log', emoji: `${EMOJIS.HAMMER}`, cat: 'mod', get: (g) => db.getBanLogChannel(g)?.log_channel_id, set: (g, c) => db.setBanLogChannel(g, c), del: (g) => db.deleteBanLogChannel(g) },
     mute: { name: 'mute-log', emoji: `${EMOJIS.MUTE}`, cat: 'mod', get: (g) => db.getMuteSettings(g)?.log_channel_id, set: (g, c) => db.setMuteLogChannel(g, c), del: (g) => db.deleteMuteLogChannel(g) },
-    jail: { name: 'jail-log', emoji: '⛓️', cat: 'mod', get: (g) => db.getJailLogChannel(g)?.log_channel_id, set: (g, c) => db.setJailLogChannel(g, c), del: (g) => db.deleteJailLogChannel(g) },
-    kick: { name: 'kick-log', emoji: '👢', cat: 'mod', get: (g) => db.getKickLogChannel(g)?.log_channel_id, set: (g, c) => db.setKickLogChannel(g, c), del: (g) => db.deleteKickLogChannel(g) },
+    jail: { name: 'jail-log', emoji: `${EMOJIS.LOCK}`, cat: 'mod', get: (g) => db.getJailLogChannel(g)?.log_channel_id, set: (g, c) => db.setJailLogChannel(g, c), del: (g) => db.deleteJailLogChannel(g) },
+    kick: { name: 'kick-log', emoji: `${EMOJIS.KICK}`, cat: 'mod', get: (g) => db.getKickLogChannel(g)?.log_channel_id, set: (g, c) => db.setKickLogChannel(g, c), del: (g) => db.deleteKickLogChannel(g) },
     mod: { name: 'mod-log', emoji: `${EMOJIS.SHIELD}`, cat: 'mod', get: (g) => db.getModLogChannel(g)?.log_channel_id, set: (g, c) => db.setModLogChannel(g, c), del: (g) => db.deleteModLogChannel(g) },
 
     // GENEL
@@ -41,67 +41,52 @@ module.exports = {
             return message.reply(`${EMOJIS.ERROR} Bu komutu kullanmak için **Yönetici** iznine sahip olmalısın!`);
         }
 
-        // Ana menü fonksiyonu
+        // Ana menü fonksiyonu (Kompakt 4 sütunlu Components V2 düzeni)
         const generateMainMenu = () => {
-            const embed = new EmbedBuilder()
-                .setColor(0x2B2D31)
-                .setAuthor({ name: `${guild.name} Logları`, iconURL: guild.iconURL({ dynamic: true }) || author.displayAvatarURL() })
-                .setThumbnail('https://cdn.discordapp.com/attachments/1110595204128522250/1126154133465944114/clipboard.png') // Panoya benzer bir icon
-                .setFooter({ text: `Sorgulayan: ${author.tag} | Son güncellenme: ${new Date().toLocaleString('tr-TR')}`, iconURL: author.displayAvatarURL({ dynamic: true }) });
+            const modEntries = Object.values(logsMap).filter(l => l.cat === 'mod');
+            const genelEntries = Object.values(logsMap).filter(l => l.cat === 'genel');
 
-            // Mod Logları Metni Oluştur
-            let modText = '';
-            for (const key in logsMap) {
-                if (logsMap[key].cat === 'mod') {
-                    const log = logsMap[key];
-                    const chId = log.get(guild.id);
-                    const status = chId ? `🟢 <#${chId}>` : '🔘 `Deaktif`';
-                    modText += `● ${log.emoji} • **${log.name}:** ${status}\n`;
-                }
-            }
-
-            embed.setDescription(`${EMOJIS.SHIELD} **Moderasyon Logları:**\n\n${modText}\n${EMOJIS.LIST} **Genel Loglar:**`);
-
-            // Genel Logları Field Olarak Ekle (Yan yana görünmesi için)
-            for (const key in logsMap) {
-                if (logsMap[key].cat === 'genel') {
-                    const log = logsMap[key];
-                    const chId = log.get(guild.id);
-                    const status = chId ? `🟢 <#${chId}>` : '🔘 `Deaktif`';
-                    embed.addFields({
-                        name: `${log.emoji} • ${log.name}:`,
-                        value: status,
-                        inline: true
+            // 4 sütunlu satırlar halinde grupla
+            const buildGrid = (entries, cols = 4) => {
+                const rows = [];
+                for (let i = 0; i < entries.length; i += cols) {
+                    const chunk = entries.slice(i, i + cols).map(log => {
+                        const chId = log.get(guild.id);
+                        const dot = chId ? EMOJIS.DOT_GREEN : EMOJIS.DOT_RED;
+                        const label = log.name.replace(/-log$/, '');
+                        const val = chId ? `<#${chId}>` : '`Kapalı`';
+                        return `${log.emoji} \`${label}\` ${dot} ${val}`;
                     });
+                    rows.push(chunk.join('  │  '));
                 }
-            }
-
-            // Seçim Menüsü
-            const options = Object.keys(logsMap).map(key => ({
-                label: logsMap[key].name,
-                value: key,
-                emoji: logsMap[key].emoji,
-                description: `${logsMap[key].name} kanalını ayarlayın veya sıfırlayın.`
-            }));
+                return rows.join('\n');
+            };
 
             const selectMenu = new ActionRowBuilder().addComponents(
                 new StringSelectMenuBuilder()
                     .setCustomId('log_select')
                     .setPlaceholder('Ayarlamak istediğiniz log türünü seçin...')
-                    .addOptions(options)
+                    .addOptions(
+                        Object.keys(logsMap).map(key => ({
+                            label: logsMap[key].name,
+                            value: key,
+                            emoji: logsMap[key].emoji,
+                            description: `${logsMap[key].name} kanalını ayarlayın veya sıfırlayın.`
+                        }))
+                    )
             );
 
             const buttonRow = new ActionRowBuilder().addComponents(
                 new ButtonBuilder()
                     .setCustomId('log_main_refresh')
-                    .setLabel('Menüyü Güncelle')
+                    .setLabel('Güncelle')
                     .setStyle(ButtonStyle.Secondary)
                     .setEmoji(`${EMOJIS.REFRESH}`),
                 new ButtonBuilder()
                     .setCustomId('log_main_auto_setup')
-                    .setLabel('Log Kanallarını Kur')
+                    .setLabel('Kanalları Kur')
                     .setStyle(ButtonStyle.Primary)
-                    .setEmoji('#️⃣'),
+                    .setEmoji(`${EMOJIS.PLUS}`),
                 new ButtonBuilder()
                     .setCustomId('log_main_remove')
                     .setLabel('Logları Kaldır')
@@ -109,7 +94,21 @@ module.exports = {
                     .setEmoji(`${EMOJIS.TRASH}`)
             );
 
-            return { embeds: [embed], components: [selectMenu, buttonRow] };
+            const container = new ContainerBuilder()
+                .setAccentColor(0x5865F2)
+                .addTextDisplayComponents(
+                    new TextDisplayBuilder().setContent(
+                        `### ${EMOJIS.SETTINGS} ${guild.name} — Log Paneli\n` +
+                        `${EMOJIS.SHIELD} **Moderasyon Logları**\n${buildGrid(modEntries, 4)}\n\n` +
+                        `${EMOJIS.LIST} **Genel Loglar**\n${buildGrid(genelEntries, 4)}\n` +
+                        `-# ${EMOJIS.USER} ${author.tag}  •  ${EMOJIS.CLOCK} ${new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}`
+                    )
+                )
+                .addSeparatorComponents(new SeparatorBuilder().setDivider(true).setSpacing(1))
+                .addActionRowComponents(selectMenu)
+                .addActionRowComponents(buttonRow);
+
+            return { content: null, embeds: [], components: [container], flags: MessageFlags.IsComponentsV2 };
         };
 
         const msg = await message.reply(generateMainMenu());

@@ -41,7 +41,7 @@ module.exports = {
         try {
             message.channel.sendTyping().catch(() => {});
             const nsfwFetcher = require('../../../utils/nsfwFetcher');
-            const imageUrl = await nsfwFetcher.getFastImage('asian');
+            const imageUrl = await nsfwFetcher.getFastGif('asian');
 
             const titles = [
                 'Göz Kamaştırıcı Asya Güzeli 🌸',

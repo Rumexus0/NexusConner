@@ -34,6 +34,12 @@ function isValidImageUrl(url) {
     return /\.(jpg|jpeg|png|gif|webp)(\?.*)?$/i.test(url) || /nekobot\.xyz/i.test(url) || /i\.redd\.it/i.test(url) || /i\.imgur\.com/i.test(url);
 }
 
+function isGifUrl(url) {
+    if (!url || typeof url !== 'string') return false;
+    if (url.includes('redgifs.com/watch') || url.includes('/gallery/')) return false;
+    return /\.gif(\?.*)?$/i.test(url);
+}
+
 // In-memory queues for instant 0ms responses (persisted in global)
 global.__nsfwCaches = global.__nsfwCaches || {
     ass: [],
@@ -141,19 +147,18 @@ const NEKOBOT_TYPES = {
 
 const REDDIT_SUBREDDITS = {
     asian: [
+        'AsianGifs',        // Dedicated Asian GIFs
+        'AsianNSFW',        // Asian NSFW GIFs & media
         'bustyasians',      // Busty Asian women
         'juicyasians',      // Curvy busty Asian glamour
         'AsiansGoneWild',   // Asian women gone wild
-        'AsianFetish',      // Asian fetish content
-        'AsianCumsluts',    // Explicit Asian content
-        'AsianBlowjobs',    // Explicit Asian content
-        'GravureGirls',     // Japanese gravure models (busty bikini/lingerie)
-        'AsianPornstars',   // Asian adult stars
-        'asiancuties'       // Asian cuties tease
+        'AsianBlowjobs',    // Explicit Asian GIFs
+        'AsianCumsluts',    // Explicit Asian GIFs
+        'asiancuties'       // Asian cuties
     ],
-    boobs: ['boobs', 'hugeboobs', 'BigBoobsGonewild'],
-    ass: ['ass', 'pawg', 'asstastic'],
-    feet: ['feet', 'FeetLoversHeaven']
+    boobs: ['boobs', 'hugeboobs', 'BigBoobsGonewild', 'tittydrop', 'boobgifs'],
+    ass: ['ass', 'pawg', 'asstastic', 'assgifs', 'booty_gifs'],
+    feet: ['feet', 'FeetLoversHeaven', 'FootFetishGIFs']
 };
 
 // Massive Multi-Query HD Image Database (Over 38,000+ indexed galleries, infinite variety)
@@ -471,7 +476,98 @@ setTimeout(() => {
     });
 }, 500);
 
+/**
+ * Fetch ONLY .gif URLs from a single subreddit
+ */
+async function fetchGifsFromOneSub(sub) {
+    try {
+        const res = await axios.get(`https://meme-api.com/gimme/${sub}/50`, {
+            timeout: TIMEOUT_MS + 1500
+        });
+        if (res.data) {
+            const items = res.data.memes || (res.data.url ? [res.data] : []);
+            return items
+                .filter(item => item.nsfw === true && item.url && isGifUrl(item.url))
+                .map(item => item.url);
+        }
+    } catch (e) {}
+    return [];
+}
+
+/**
+ * Fetch GIF-only URLs in parallel across all category subreddits (NO Eporner JPG stills!)
+ */
+async function getFastGif(category) {
+    const cat = imageCaches[category] ? category : 'asian';
+    const subs = REDDIT_SUBREDDITS[cat] || REDDIT_SUBREDDITS.asian;
+    const gifQueueKey = `${cat}_gif`;
+    global.__nsfwGifCaches = global.__nsfwGifCaches || {};
+    if (!global.__nsfwGifCaches[gifQueueKey]) global.__nsfwGifCaches[gifQueueKey] = [];
+    const queue = global.__nsfwGifCaches[gifQueueKey];
+
+    let chosenUrl = null;
+    while (queue.length > 0) {
+        const idx = Math.floor(Math.random() * queue.length);
+        const url = queue.splice(idx, 1)[0];
+        if (isGifUrl(url) && !isRecentlyUsed(url)) {
+            chosenUrl = url;
+            break;
+        }
+    }
+
+    if (!chosenUrl) {
+        const results = await Promise.allSettled(subs.map(s => fetchGifsFromOneSub(s)));
+        const pooled = [];
+        for (const r of results) {
+            if (r.status === 'fulfilled' && Array.isArray(r.value)) {
+                pooled.push(...r.value);
+            }
+        }
+        const unique = [...new Set(pooled)].filter(u => isGifUrl(u) && !isRecentlyUsed(u));
+        for (let i = unique.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [unique[i], unique[j]] = [unique[j], unique[i]];
+        }
+        if (unique.length > 0) {
+            chosenUrl = unique[0];
+            for (let i = 1; i < unique.length && queue.length < 60; i++) {
+                if (!queue.includes(unique[i])) queue.push(unique[i]);
+            }
+        }
+    }
+
+    if (!chosenUrl) {
+        const pool = (FALLBACKS[cat] || []).filter(isGifUrl);
+        if (pool.length > 0) {
+            const available = pool.filter(u => !isRecentlyUsed(u));
+            chosenUrl = available.length > 0
+                ? available[Math.floor(Math.random() * available.length)]
+                : pool[Math.floor(Math.random() * pool.length)];
+        } else {
+            return getFastImage(cat);
+        }
+    }
+
+    markAsUsed(chosenUrl);
+    if (queue.length < 15) {
+        setImmediate(() => {
+            Promise.allSettled(subs.map(s => fetchGifsFromOneSub(s))).then(results => {
+                for (const r of results) {
+                    if (r.status === 'fulfilled' && Array.isArray(r.value)) {
+                        for (const u of r.value) {
+                            if (queue.length >= 60) break;
+                            if (isGifUrl(u) && !isRecentlyUsed(u) && !queue.includes(u)) queue.push(u);
+                        }
+                    }
+                }
+            }).catch(() => {});
+        });
+    }
+    return chosenUrl;
+}
+
 module.exports = {
     getFastImage,
+    getFastGif,
     refillCache
 };

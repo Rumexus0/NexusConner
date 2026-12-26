@@ -1,15 +1,16 @@
-const { AttachmentBuilder } = require('discord.js');
-const EMOJIS = require('../../../utils/emojis');
+const { AttachmentBuilder, ContainerBuilder, TextDisplayBuilder, MediaGalleryBuilder, MediaGalleryItemBuilder, MessageFlags } = require('discord.js');
 const { createCanvas, loadImage } = require('@napi-rs/canvas');
+const GIFEncoder = require('gif-encoder-2');
+const EMOJIS = require('../../../utils/emojis');
 
 module.exports = {
     name: 'aşk-ölçer',
     description: 'İki kişi arasındaki aşkı ölçer',
     category: 'Eğlence',
-    
+
     async execute(message, args) {
         const target = message.mentions.users.first();
-        
+
         if (!target) {
             return message.reply(`${EMOJIS.ERROR} Lütfen bir kullanıcı etiketleyin! Örnek: \`.aşk-ölçer @kullanıcı\``);
         }
@@ -18,17 +19,51 @@ module.exports = {
             return message.reply(`${EMOJIS.ERROR} Kendinle aşkını ölçemezsin!`);
         }
 
-        const loadingMessage = await message.reply('💖 Aşk ölçülüyor...');
+        const loadingMessage = await message.reply(`${EMOJIS.LOADING} Aşk ölçülüyor, GIF hazırlanıyor...`);
 
         try {
             const lovePercentage = Math.floor(Math.random() * 101);
 
-            const W = 900, H = 450;
+            let theme, loveMsg, accentColor;
+            if (lovePercentage <= 25) {
+                accentColor = 0x64748B;
+                theme = { bg1: '#232946', bg2: '#121629', bar1: '#64748B', bar2: '#94A3B8', glow: '#64748B', heart: '#94A3B8', sparkle: '#CBD5E1', ring: '#475569' };
+                loveMsg = lovePercentage <= 10
+                    ? 'Aranızda pek bir kıvılcım yok gibi görünüyor...'
+                    : 'Küçük bir bağ var, zamanla gelişebilir!';
+            } else if (lovePercentage <= 55) {
+                accentColor = 0xF472B6;
+                theme = { bg1: '#5B1A3A', bg2: '#1F0714', bar1: '#EC4899', bar2: '#F9A8D4', glow: '#EC4899', heart: '#F472B6', sparkle: '#FBCFE8', ring: '#DB2777' };
+                loveMsg = lovePercentage <= 40
+                    ? 'Biraz daha çaba göstermek gerekiyor!'
+                    : 'Fena değil! Uyum artmaya başlıyor.';
+            } else if (lovePercentage <= 85) {
+                accentColor = 0xE11D48;
+                theme = { bg1: '#881337', bg2: '#2B0612', bar1: '#F43F5E', bar2: '#FDA4AF', glow: '#FF2D55', heart: '#FF3366', sparkle: '#FFE4E6', ring: '#E11D48' };
+                loveMsg = lovePercentage <= 70
+                    ? 'Güçlü bir bağ var! Birbirinize çok yaklaşıyorsunuz.'
+                    : 'Harika bir uyum! Birbiriniz için yaratılmış gibisiniz.';
+            } else {
+                accentColor = 0xF59E0B;
+                theme = { bg1: '#9F1239', bg2: '#3B0712', bar1: '#F59E0B', bar2: '#FF3366', glow: '#FBBF24', heart: '#FF1744', sparkle: '#FDE68A', ring: '#F59E0B' };
+                loveMsg = lovePercentage <= 95
+                    ? 'Muhteşem! Bu aşk gerçek aşk!'
+                    : 'Kusursuz uyum! Tam bir ruh eşi eşleşmesi!';
+            }
+
+            const W = 640, H = 320;
             const canvas = createCanvas(W, H);
             const ctx = canvas.getContext('2d');
 
-            // ── Helpers ──
-            function roundRect(x, y, w, h, r) {
+            const [avatar1, avatar2] = await Promise.all([
+                loadImage(message.author.displayAvatarURL({ extension: 'png', size: 256 })),
+                loadImage(target.displayAvatarURL({ extension: 'png', size: 256 }))
+            ]);
+
+            const name1 = (message.author.displayName || message.author.username).slice(0, 18);
+            const name2 = (target.displayName || target.username).slice(0, 18);
+
+            const roundRect = (x, y, w, h, r) => {
                 ctx.beginPath();
                 ctx.moveTo(x + r, y);
                 ctx.lineTo(x + w - r, y);
@@ -40,243 +75,167 @@ module.exports = {
                 ctx.lineTo(x, y + r);
                 ctx.quadraticCurveTo(x, y, x + r, y);
                 ctx.closePath();
-            }
+            };
 
-            function heartPath(cx, cy, size) {
-                ctx.beginPath();
-                const x = cx, y = cy;
-                const w = size, h = size;
-                const d = w / 2;
-                ctx.moveTo(x, y + h * 0.35);
-                ctx.bezierCurveTo(x, y, x - d, y, x - d, y + h * 0.25);
-                ctx.bezierCurveTo(x - d, y + h * 0.55, x, y + h * 0.7, x, y + h);
-                ctx.bezierCurveTo(x, y + h * 0.7, x + d, y + h * 0.55, x + d, y + h * 0.25);
-                ctx.bezierCurveTo(x + d, y, x, y, x, y + h * 0.35);
-                ctx.closePath();
-            }
-
-            function drawHeart(cx, cy, size, color) {
+            const drawHeart = (cx, cy, size, color, alpha = 1) => {
                 ctx.save();
-                ctx.fillStyle = color || '#ff3366';
-                heartPath(cx, cy, size);
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                const d = size / 2;
+                ctx.moveTo(cx, cy + size * 0.35);
+                ctx.bezierCurveTo(cx, cy, cx - d, cy, cx - d, cy + size * 0.25);
+                ctx.bezierCurveTo(cx - d, cy + size * 0.55, cx, cy + size * 0.72, cx, cy + size);
+                ctx.bezierCurveTo(cx, cy + size * 0.72, cx + d, cy + size * 0.55, cx + d, cy + size * 0.25);
+                ctx.bezierCurveTo(cx + d, cy, cx, cy, cx, cy + size * 0.35);
+                ctx.closePath();
                 ctx.fill();
                 ctx.restore();
-            }
+            };
 
-            function fitText(text, maxWidth, startSize) {
-                let fontSize = startSize;
-                do {
-                    ctx.font = `bold ${fontSize}px sans-serif`;
-                    fontSize--;
-                } while (ctx.measureText(text).width > maxWidth && fontSize > 14);
-                return ctx.font;
-            }
+            const particles = Array.from({ length: 14 }, (_, idx) => ({
+                x: (idx * 47 + 28) % (W - 40) + 20,
+                baseY: (idx * 61) % H,
+                speed: 10 + (idx % 4) * 5,
+                size: 8 + (idx % 3) * 4,
+                phase: idx * 0.7
+            }));
 
-            // ── Background ──
-            const bgGrad = ctx.createRadialGradient(W / 2, H / 2, 50, W / 2, H / 2, W * 0.7);
-            bgGrad.addColorStop(0, '#8b1a1a');
-            bgGrad.addColorStop(0.6, '#5c0a0a');
-            bgGrad.addColorStop(1, '#2a0303');
-            ctx.fillStyle = bgGrad;
-            ctx.fillRect(0, 0, W, H);
+            const encoder = new GIFEncoder(W, H, 'neuquant', true);
+            encoder.setRepeat(0);
+            encoder.setQuality(12);
+            encoder.start();
 
-            // ── Top curtain ──
-            ctx.fillStyle = '#a01010';
-            ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.lineTo(W, 0);
-            ctx.lineTo(W, 35);
-            ctx.quadraticCurveTo(W * 0.75, 60, W / 2, 50);
-            ctx.quadraticCurveTo(W * 0.25, 40, 0, 55);
-            ctx.closePath();
-            ctx.fill();
+            const totalFrames = 18;
+            const avSize = 156;
+            const av1X = 48, av1Y = 82;
+            const av2X = W - 48 - avSize, av2Y = 82;
+            const meterX = W / 2 - 34, meterY = 82, meterW = 68, meterH = avSize;
 
-            // ── Bottom bar ──
-            ctx.fillStyle = '#a01010';
-            ctx.fillRect(0, H - 14, W, 14);
+            for (let f = 0; f < totalFrames; f++) {
+                // Smooth ease-out fill in first 12 frames, hold + pulse in last 6
+                const progress = f < 12 ? 1 - Math.pow(1 - (f + 1) / 12, 3) : 1;
+                const currentPct = Math.round(lovePercentage * progress);
+                const pulse = Math.sin((f / totalFrames) * Math.PI * 2) * 0.5 + 0.5;
 
-            // ── Heart borders (alternating colors) ──
-            const borderColors = ['#ff3366', '#ff6699', '#ff99b3', '#ff4d80', '#cc2952'];
-            for (let i = 0; i < W; i += 36) {
-                const c = borderColors[Math.floor(i / 36) % borderColors.length];
-                drawHeart(i + 18, -2, 12, c);
-                drawHeart(i + 18, H - 22, 12, c);
-            }
+                // Background gradient
+                const bg = ctx.createRadialGradient(W / 2, H / 2, 30, W / 2, H / 2, W * 0.7);
+                bg.addColorStop(0, theme.bg1);
+                bg.addColorStop(1, theme.bg2);
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, W, H);
 
-            // ── Side hearts ──
-            const sideColors = ['rgba(255,80,80,0.3)', 'rgba(255,140,180,0.25)', 'rgba(255,60,100,0.2)'];
-            for (let i = 0; i < H; i += 42) {
-                const c = sideColors[Math.floor(i / 42) % sideColors.length];
-                drawHeart(6, i, 9, c);
-                drawHeart(W - 6, i, 9, c);
-            }
+                // Floating hearts / particles
+                for (const p of particles) {
+                    const y = ((p.baseY - f * p.speed) % H + H) % H;
+                    const alpha = lovePercentage <= 25 ? 0.16 + pulse * 0.12 : 0.25 + pulse * 0.25;
+                    drawHeart(p.x + Math.sin(f * 0.5 + p.phase) * 6, y, p.size, p.size > 11 ? theme.sparkle : theme.heart, alpha);
+                }
 
-            // ── Top center hearts ──
-            drawHeart(W / 2, 8, 38, '#ff2255');
-            drawHeart(W / 2 - 48, 18, 18, '#ff6699');
-            drawHeart(W / 2 + 48, 18, 18, '#ff99cc');
-            drawHeart(W / 2 - 82, 14, 11, '#ffccdd');
-            drawHeart(W / 2 + 82, 14, 11, '#ffccdd');
+                // Header pulsing heart
+                const topHeartSize = 26 + pulse * 7;
+                drawHeart(W / 2, 14 - (topHeartSize - 26) / 2, topHeartSize, theme.heart, 0.95);
 
-            // ── Avatars ──
-            const [avatar1, avatar2] = await Promise.all([
-                loadImage(message.author.displayAvatarURL({ extension: 'png', size: 512 })),
-                loadImage(target.displayAvatarURL({ extension: 'png', size: 512 }))
-            ]);
+                // Names
+                ctx.textAlign = 'center';
+                ctx.font = 'bold 21px sans-serif';
+                ctx.fillStyle = 'rgba(0,0,0,0.5)';
+                ctx.fillText(name1, av1X + avSize / 2 + 1, 67);
+                ctx.fillText(name2, av2X + avSize / 2 + 1, 67);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillText(name1, av1X + avSize / 2, 66);
+                ctx.fillText(name2, av2X + avSize / 2, 66);
 
-            // ── Usernames (auto-sized) ──
-            let name1 = message.author.displayName || message.author.username;
-            let name2 = target.displayName || target.username;
+                // Avatars with pulsing ring
+                const drawAvatar = (img, x, y) => {
+                    ctx.save();
+                    ctx.shadowColor = theme.glow;
+                    ctx.shadowBlur = 10 + pulse * 14;
+                    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+                    roundRect(x - 3, y - 3, avSize + 6, avSize + 6, 20);
+                    ctx.fill();
+                    ctx.restore();
 
-            ctx.textAlign = 'center';
+                    ctx.save();
+                    roundRect(x, y, avSize, avSize, 18);
+                    ctx.clip();
+                    ctx.drawImage(img, x, y, avSize, avSize);
+                    ctx.restore();
 
-            // Name 1
-            fitText(name1, 260, 36);
-            ctx.fillStyle = '#000000';
-            ctx.fillText(name1, 182, 92);
-            ctx.fillStyle = '#ffffff';
-            ctx.fillText(name1, 180, 90);
+                    ctx.strokeStyle = theme.ring;
+                    ctx.lineWidth = 3.5;
+                    roundRect(x, y, avSize, avSize, 18);
+                    ctx.stroke();
+                };
+                drawAvatar(avatar1, av1X, av1Y);
+                drawAvatar(avatar2, av2X, av2Y);
 
-            // Name 2
-            fitText(name2, 260, 36);
-            ctx.fillStyle = '#000000';
-            ctx.fillText(name2, W - 182, 92);
-            ctx.fillStyle = '#ffffff';
-            ctx.fillText(name2, W - 180, 90);
+                // Love meter frame
+                ctx.fillStyle = 'rgba(15, 10, 20, 0.78)';
+                roundRect(meterX, meterY, meterW, meterH, 16);
+                ctx.fill();
 
-            // ── Avatar frames ──
-            const avSize = 240;
-            const av1X = 60, av1Y = 110;
-            const av2X = W - 60 - avSize, av2Y = 110;
+                // Animated liquid fill
+                const fillH = Math.max(4, (currentPct / 100) * meterH);
+                const fillY = meterY + meterH - fillH;
+                ctx.save();
+                roundRect(meterX, meterY, meterW, meterH, 16);
+                ctx.clip();
+                const barGrad = ctx.createLinearGradient(0, fillY, 0, meterY + meterH);
+                barGrad.addColorStop(0, theme.bar2);
+                barGrad.addColorStop(1, theme.bar1);
+                ctx.fillStyle = barGrad;
+                ctx.fillRect(meterX, fillY, meterW, fillH);
+                ctx.restore();
 
-            // Glow
-            ctx.shadowColor = '#ff3366';
-            ctx.shadowBlur = 20;
-            ctx.fillStyle = 'rgba(255, 51, 102, 0.3)';
-            roundRect(av1X - 4, av1Y - 4, avSize + 8, avSize + 8, 22);
-            ctx.fill();
-            roundRect(av2X - 4, av2Y - 4, avSize + 8, avSize + 8, 22);
-            ctx.fill();
-            ctx.shadowBlur = 0;
-
-            // Avatar 1
-            ctx.save();
-            roundRect(av1X, av1Y, avSize, avSize, 18);
-            ctx.clip();
-            ctx.drawImage(avatar1, av1X, av1Y, avSize, avSize);
-            ctx.restore();
-            ctx.strokeStyle = '#ff4d4d';
-            ctx.lineWidth = 4;
-            roundRect(av1X, av1Y, avSize, avSize, 18);
-            ctx.stroke();
-
-            // Avatar 2
-            ctx.save();
-            roundRect(av2X, av2Y, avSize, avSize, 18);
-            ctx.clip();
-            ctx.drawImage(avatar2, av2X, av2Y, avSize, avSize);
-            ctx.restore();
-            ctx.strokeStyle = '#ff4d4d';
-            ctx.lineWidth = 4;
-            roundRect(av2X, av2Y, avSize, avSize, 18);
-            ctx.stroke();
-
-            // ── Love Meter ──
-            const meterX = W / 2 - 42;
-            const meterY = 110;
-            const meterW = 84;
-            const meterH = avSize;
-
-            // Glow
-            ctx.shadowColor = '#ff3366';
-            ctx.shadowBlur = 15;
-            ctx.fillStyle = 'rgba(255, 51, 102, 0.2)';
-            roundRect(meterX - 3, meterY - 3, meterW + 6, meterH + 6, 18);
-            ctx.fill();
-            ctx.shadowBlur = 0;
-
-            // Background
-            ctx.fillStyle = '#2a0303';
-            roundRect(meterX, meterY, meterW, meterH, 15);
-            ctx.fill();
-            ctx.strokeStyle = '#cc3333';
-            ctx.lineWidth = 3;
-            roundRect(meterX, meterY, meterW, meterH, 15);
-            ctx.stroke();
-
-            // Fill
-            const fillH = (lovePercentage / 100) * meterH;
-            const fillY = meterY + meterH - fillH;
-
-            ctx.save();
-            roundRect(meterX, meterY, meterW, meterH, 15);
-            ctx.clip();
-            const fillGrad = ctx.createLinearGradient(0, fillY, 0, meterY + meterH);
-            fillGrad.addColorStop(0, '#ffcccc');
-            fillGrad.addColorStop(1, '#ff6688');
-            ctx.fillStyle = fillGrad;
-            ctx.fillRect(meterX, fillY, meterW, fillH);
-            ctx.restore();
-
-            // Percentage text
-            ctx.textAlign = 'center';
-            ctx.font = 'bold 32px sans-serif';
-            const textY = fillY > meterY + 45 ? fillY - 10 : fillY + 35;
-            ctx.fillStyle = '#000000';
-            ctx.fillText(`${lovePercentage}%`, W / 2 + 1, textY + 1);
-            ctx.fillStyle = '#ffffff';
-            ctx.fillText(`${lovePercentage}%`, W / 2, textY);
-
-            // Heart ticks (filled when reached, outlined when not)
-            const tickData = [
-                { level: 20, activeColor: '#ff3366' },
-                { level: 40, activeColor: '#ff2255' },
-                { level: 60, activeColor: '#ff1144' },
-                { level: 80, activeColor: '#ee0033' },
-                { level: 100, activeColor: '#dd0022' }
-            ];
-            for (const tick of tickData) {
-                const y = meterY + meterH - (meterH * (tick.level / 100));
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.moveTo(meterX + meterW + 8, y);
-                ctx.lineTo(meterX + meterW + 25, y);
+                ctx.strokeStyle = theme.ring;
+                ctx.lineWidth = 3;
+                roundRect(meterX, meterY, meterW, meterH, 16);
                 ctx.stroke();
 
-                const hx = meterX + meterW + 40, hy = y - 8, hs = 14;
-                if (lovePercentage >= tick.level) {
-                    // Dolu kalp
-                    drawHeart(hx, hy, hs, tick.activeColor);
-                } else {
-                    // Boş kalp (sadece kenar çizgisi)
-                    ctx.save();
-                    ctx.strokeStyle = 'rgba(255, 180, 200, 0.6)';
-                    ctx.lineWidth = 2;
-                    heartPath(hx, hy, hs);
-                    ctx.stroke();
-                    ctx.restore();
-                }
+                // Live percentage inside meter
+                ctx.textAlign = 'center';
+                ctx.font = 'bold 24px sans-serif';
+                ctx.fillStyle = 'rgba(0,0,0,0.6)';
+                ctx.fillText(`${currentPct}%`, W / 2 + 1, meterY + meterH / 2 + 9);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillText(`${currentPct}%`, W / 2, meterY + meterH / 2 + 8);
+
+                // Bottom caption bar
+                ctx.font = 'bold 17px sans-serif';
+                ctx.fillStyle = 'rgba(255,255,255,0.92)';
+                ctx.fillText(`%${lovePercentage}  •  ${loveMsg}`, W / 2, H - 28);
+
+                encoder.setDelay(f >= 12 ? 220 : 85);
+                encoder.addFrame(ctx);
             }
 
-            // ── Love message ──
-            let loveMsg = '';
-            if (lovePercentage <= 10) loveMsg = '💔 Aranızda hiçbir şey yok gibi görünüyor...';
-            else if (lovePercentage <= 25) loveMsg = '🌧️ Çok az bir bağ var, ama umut her zaman vardır!';
-            else if (lovePercentage <= 40) loveMsg = '🤔 İlişkide biraz daha çaba göstermek gerek!';
-            else if (lovePercentage <= 55) loveMsg = '😊 Fena değil! Uyum artmaya başlıyor.';
-            else if (lovePercentage <= 70) loveMsg = '🥰 Güçlü bir bağ var! Birbirinize yaklaşıyorsunuz.';
-            else if (lovePercentage <= 85) loveMsg = '💖 Harika bir uyum! Birbiriniz için yaratılmışsınız.';
-            else if (lovePercentage <= 95) loveMsg = '🔥 Muhteşem! Bu aşk gerçek aşk!';
-            else loveMsg = '💍 Kusursuz uyum! Ruh eşleriniz birbiriniz!';
+            encoder.finish();
+            const buffer = encoder.out.getData();
+            const attachment = new AttachmentBuilder(buffer, { name: 'ask-olcer.gif' });
 
-            // ── Encode & Send ──
-            const buffer = await canvas.encode('png');
-            const attachment = new AttachmentBuilder(buffer, { name: 'ask-olcer.png' });
+            const container = new ContainerBuilder()
+                .setAccentColor(accentColor)
+                .addTextDisplayComponents(
+                    new TextDisplayBuilder().setContent(
+                        `### ${lovePercentage >= 80 ? EMOJIS.FIRE : lovePercentage >= 50 ? EMOJIS.SPARKLE : EMOJIS.INFO} Aşk Ölçer — **%${lovePercentage}**\n` +
+                        `${EMOJIS.USER} ${message.author}  ×  ${target}\n` +
+                        `${loveMsg}`
+                    )
+                )
+                .addMediaGalleryComponents(
+                    new MediaGalleryBuilder().addItems(
+                        new MediaGalleryItemBuilder().setURL('attachment://ask-olcer.gif')
+                    )
+                );
 
-            const finalContent = loveMsg;
-
-            await loadingMessage.edit({ content: finalContent, files: [attachment] });
+            await loadingMessage.edit({
+                content: null,
+                embeds: [],
+                components: [container],
+                files: [attachment],
+                flags: MessageFlags.IsComponentsV2
+            });
         } catch (error) {
             console.error('Aşk ölçer hata:', error);
             await loadingMessage.edit(`${EMOJIS.ERROR} Aşk ölçülürken bir hata oluştu.`);

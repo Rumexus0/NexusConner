@@ -42,7 +42,7 @@ module.exports = {
         try {
             message.channel.sendTyping().catch(() => {});
             const nsfwFetcher = require('../../../utils/nsfwFetcher');
-            const imageUrl = await nsfwFetcher.getFastImage('boobs');
+            const imageUrl = await nsfwFetcher.getFastGif('boobs');
 
             const titles = [
                 'Kocamanlar Değil mi 🍒',

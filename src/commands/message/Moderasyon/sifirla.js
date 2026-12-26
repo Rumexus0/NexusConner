@@ -159,7 +159,8 @@ module.exports = {
                         new ButtonBuilder().setCustomId('sifirla_iptal').setLabel('Hayır, İptal Et').setEmoji('✖️').setStyle(ButtonStyle.Danger)
                     );
 
-                    const ephemeralMsg = await i.reply({ embeds: [confEmbed], components: [confirmRow], flags: 64, withResponse: true });
+                    const confirmRes = await i.reply({ embeds: [confEmbed], components: [confirmRow], flags: 64, withResponse: true });
+                    const ephemeralMsg = confirmRes?.resource?.message || confirmRes;
 
                     const confirmCollector = ephemeralMsg.createMessageComponentCollector({ time: 60000 });
 

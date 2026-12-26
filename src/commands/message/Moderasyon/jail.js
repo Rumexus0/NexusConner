@@ -301,7 +301,7 @@ module.exports = {
             if (!jailRoleData) {
                 const errorEmbed = new EmbedBuilder()
                     .setColor(0xED4245)
-                    .setDescription(`${EMOJIS.ERROR} **|** Jail rolü ayarlanmamış. Lütfen önce `.jail` yazarak ayarlar panelinden bir jail rolü belirleyin.`);
+                    .setDescription(`${EMOJIS.ERROR} **|** Jail rolü ayarlanmamış. Lütfen önce \`.jail\` yazarak ayarlar panelinden bir jail rolü belirleyin.`);
                 return message.reply({ embeds: [errorEmbed] });
             }
             
