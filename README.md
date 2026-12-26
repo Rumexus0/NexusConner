@@ -4,41 +4,54 @@
 
 **Discord Topluluk Yönetimi, Müzik Botu ve Web Dashboard Platformu**
 
-Modern **Discord Components V2** arayüzü, özel Application Emojileri, yüksek kaliteli müzik akışı ve **Next.js 16** tabanlı gerçek zamanlı web kontrol paneli.
+Modern **Discord Components V2** arayüzü, özel Application Emojileri, `yt-dlp` + `ffmpeg` müzik motoru ve **Next.js 16** gerçek zamanlı web kontrol paneli.
 
-[![Live Demo](https://img.shields.io/badge/Dashboard-nexusconner.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://nexusconner.vercel.app)
-[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![CI](https://github.com/Rumexus0/NexusConner/actions/workflows/ci.yml/badge.svg)](https://github.com/Rumexus0/NexusConner/actions/workflows/ci.yml)
+[![GitHub Stars](https://img.shields.io/github/stars/Rumexus0/NexusConner?style=flat-square&logo=github)](https://github.com/Rumexus0/NexusConner/stargazers)
+[![Last Commit](https://img.shields.io/github/last-commit/Rumexus0/NexusConner?style=flat-square&logo=git)](https://github.com/Rumexus0/NexusConner/commits/main)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+
+[![Dashboard](https://img.shields.io/badge/Dashboard-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://nexusconner.vercel.app)
+[![Backend](https://img.shields.io/badge/Bots%20%26%20API-Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](https://nexusconner-production.up.railway.app)
 [![discord.js](https://img.shields.io/badge/discord.js-v14-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.js.org/)
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![SQLite](https://img.shields.io/badge/SQLite-better--sqlite3-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
-[Canlı Dashboard](https://nexusconner.vercel.app) · [Kurulum Rehberi](#-yerel-kurulum) · [Bulut Dağıtım (Vercel + Railway)](DEPLOY.md) · [Hata Bildir](https://github.com/Rumexus0/NexusConner/issues/new?template=bug_report.md)
+[Canlı Dashboard](https://nexusconner.vercel.app) · [Kurulum](#-yerel-kurulum) · [Bulut Dağıtım](DEPLOY.md) · [Değişiklik Günlüğü](CHANGELOG.md) · [Hata Bildir](https://github.com/Rumexus0/NexusConner/issues/new?template=bug_report.md)
 
 </div>
 
 ---
 
-## Öne Çıkanlar
+## Canlı Servisler
 
-| Modül | Özellikler |
+| Servis | Adres | Rol |
+| :--- | :--- | :--- |
+| **Web Dashboard (UI)** | [nexusconner.vercel.app](https://nexusconner.vercel.app) | Next.js 16 arayüzü (`beforeFiles` ile `/api/*` → Railway) |
+| **Backend + Botlar** | `nexusconner-production.up.railway.app` | Docker container + `/data` Volume (`NexusConner`, `NexusMusic`, API, SQLite) |
+
+---
+
+## Öne Çıkan Özellikler
+
+| Modül | Kapsam |
 | :--- | :--- |
-| **NexusConner Bot** | **109** prefix (`.`) ve **30** slash (`/`) komutu — Moderasyon, Kayıt, Ekonomi, Level, Ticket, Rol, Log, Uyarı/Ceza, Sosyal ve Oyun sistemleri |
-| **NexusMusic Bot** | **20** komut (`n+` / `/`) — `yt-dlp` + `ffmpeg` tabanlı akış, çalma listeleri, beğenilenler, Spotify entegrasyonu, şarkı sözleri (lyrics), döngü ve karıştırma |
-| **Web Dashboard** | **Next.js 16 + React 19 + Tailwind CSS 4** tabanlı panel, **76** API route'u, Discord OAuth2 girişi, canlı ayar senkronizasyonu ve müzik stüdyo arayüzü |
-| **Components V2** | Tüm bot çıktıları Discord **Components V2** (`Container`, `Section`, `MediaGallery`, `Separator`, `TextDisplay`) ve kompakt ceza kartları olarak render edilir |
-| **Özel Emojiler** | Discord Developer Portal'a doğrudan yüklenen Application Emojileri (`nc_*` & `nx_*`) ile tutarlı görsel kimlik |
+| **NexusConner Bot** | **109** prefix (`.`) ve **30** slash (`/`) komutu — Moderasyon, Kayıt, Ekonomi, Level, Ticket, Rol, Log, Uyarı/Ceza, Sosyal ve Oyun |
+| **NexusMusic Bot** | **20** komut (`n+` / `/`) — `yt-dlp` + `ffmpeg` akışı, çalma listeleri, beğenilenler, Spotify, şarkı sözleri, döngü & karıştırma |
+| **Web Dashboard** | **Next.js 16 + React 19 + Tailwind CSS 4** panel, **76** API route'u, Discord OAuth2, canlı ayarlar ve müzik stüdyosu |
+| **Components V2** | Tüm bot yanıtları **Discord Components V2** (`Container`, `Section`, `MediaGallery`, `Separator`, `TextDisplay`) ve kompakt ceza kartları |
+| **Özel Emojiler** | Discord Developer Portal'a yüklenen özel Application Emojileri (`nc_*` & `nx_*`) ile bütünsel arayüz |
 
 ---
 
 ## Mimari
 
-Proje, SQLite veritabanı yapısını değiştirmeden **Vercel (Frontend)** ve **Railway (Botlar + API + Kalıcı Disk)** üzerinde hibrit olarak çalışacak şekilde yapılandırılmıştır:
+SQLite veritabanı yapısını değiştirmeden **Vercel (Frontend)** ve **Railway (Botlar + API + Kalıcı Disk)** üzerinde hibrit çalışır:
 
 ```mermaid
 flowchart LR
-    U[Kullanıcı Tarayıcısı] --> V["Vercel (Next.js Dashboard UI)"]
-    V -->|"/api/* & /uploads/* rewrite"| R["Railway (Docker Container)"]
+    U["Kullanıcı Tarayıcısı"] --> V["Vercel (Next.js Dashboard UI)"]
+    V -->|"beforeFiles rewrite: /api/* & /uploads/*"| R["Railway (Docker Container)"]
     subgraph R["Railway (Tek Container + /data Volume)"]
         API["Next.js API Backend"]
         NC["NexusConner Bot"]
@@ -83,21 +96,19 @@ flowchart LR
 
 ```text
 NexusConner/
+├── .github/
+│   ├── workflows/ci.yml      # Otomatik bot sözdizimi ve dashboard build CI
+│   ├── ISSUE_TEMPLATE/       # Hata ve özellik önerisi şablonları
+│   └── pull_request_template.md
 ├── src/                      # NexusConner ana botu (komutlar, handler'lar, Components V2)
-│   ├── commands/             # Prefix ve Slash komutları
-│   ├── handlers/             # Event, moderasyon, Hunger Games, cache ve DB yöneticileri
-│   └── utils/                # v2Components, özel emoji sabitleri ve yardımcılar
 ├── NexusMusic/               # Müzik botu (yt-dlp + ffmpeg + şarkı sözleri)
-│   └── src/
 ├── dashboard/                # Next.js 16 web paneli ve 76 API route'u
-│   ├── src/app/
-│   ├── next.config.mjs       # BACKEND_URL varsa /api/* ve /uploads/* rewrite
-│   └── package.json
+│   └── next.config.mjs       # BACKEND_URL beforeFiles rewrite (/api/* & /uploads/*)
 ├── deploy/
 │   └── start-railway.sh      # Railway container başlangıç ve /data symlink betiği
 ├── Dockerfile                # Botlar + API + ffmpeg + yt-dlp tek imaj
 ├── railway.json              # Railway build/deploy yapılandırması
-├── .env.example              # Ortam değişkeni şablonu
+├── CHANGELOG.md              # Sürüm geçmişi
 ├── DEPLOY.md                 # Adım adım Vercel + Railway dağıtım rehberi
 └── README.md
 ```
@@ -108,37 +119,28 @@ NexusConner/
 
 ### Gereksinimler
 - **Node.js** `20+`
-- **FFmpeg** (ses/müzik işleme için)
-- **yt-dlp** (`NexusMusic` ses akışı için)
-- **Discord Developer Portal**'da oluşturulmuş bot uygulamaları
+- **FFmpeg** & **yt-dlp** (`NexusMusic` ses akışı için)
+- **Discord Developer Portal** bot uygulamaları
 
-### 1. Repoyu klonlayın
 ```bash
 git clone https://github.com/Rumexus0/NexusConner.git
 cd NexusConner
-```
 
-### 2. Bağımlılıkları yükleyin
-```bash
 npm install
 cd NexusMusic && npm install && cd ..
 cd dashboard && npm install && cd ..
-```
 
-### 3. Ortam değişkenlerini ayarlayın
-Kök dizindeki `.env.example` dosyasını kopyalayıp kendi bilgilerinizi girin:
-```bash
 cp .env.example .env
 ```
 
 | Değişken | Konum | Açıklama |
 | :--- | :--- | :--- |
 | `DISCORD_TOKEN` | Kök `.env` / Railway | NexusConner bot tokenı |
-| `CLIENT_ID` | Kök `.env` / Railway | NexusConner uygulama Client ID |
+| `CLIENT_ID` | Kök `.env` / Railway | NexusConner Client ID |
 | `MUSIC_DISCORD_TOKEN` | `NexusMusic/.env` / Railway | NexusMusic bot tokenı |
-| `MUSIC_CLIENT_ID` | `NexusMusic/.env` / Railway | NexusMusic uygulama Client ID |
-| `MUSIXMATCH_TOKEN` | `NexusMusic/.env` / Railway | *(Opsiyonel)* Şarkı sözleri servisi tokenı |
-| `SITE_URL` | Vercel & Railway | Dashboard adresi (ör. `https://nexusconner.vercel.app`) |
+| `MUSIC_CLIENT_ID` | `NexusMusic/.env` / Railway | NexusMusic Client ID |
+| `MUSIXMATCH_TOKEN` | `NexusMusic/.env` / Railway | *(Opsiyonel)* Şarkı sözleri tokenı |
+| `SITE_URL` | Vercel & Railway | Dashboard adresi (`https://nexusconner.vercel.app`) |
 | `BACKEND_URL` | Vercel | Railway backend URL'i (sonda `/` olmadan) |
 | `NEXT_PUBLIC_DISCORD_CLIENT_ID` | Vercel & Railway | Discord OAuth2 Client ID |
 | `DISCORD_CLIENT_SECRET` | `dashboard/.env.local` / Railway | Discord OAuth2 Client Secret |
@@ -146,30 +148,32 @@ cp .env.example .env
 | `SESSION_PASSWORD` | `dashboard/.env.local` / Railway | `iron-session` şifreleme anahtarı (min 32 karakter) |
 | `DASHBOARD_URL` | Kök `.env` / Railway | Bot `.site` komutu için dashboard adresi |
 
-### 4. Çalıştırın
 ```bash
-# 1. NexusConner Bot
+# NexusConner Bot
 npm start
 
-# 2. NexusMusic Bot
+# NexusMusic Bot
 cd NexusMusic && npm start
 
-# 3. Dashboard (geliştirme)
+# Web Dashboard (geliştirme)
 cd dashboard && npm run dev
 ```
 
-> **Üretim / Bulut Kurulumu:** Adım adım **Vercel + Railway** dağıtım talimatları için [DEPLOY.md](DEPLOY.md) dosyasına bakın.
+---
+
+## Yol Haritası
+
+- [x] Discord Components V2 ve özel Application Emoji altyapısı
+- [x] Vercel (UI) + Railway (Botlar + API + `/data` Volume) hibrit dağıtım
+- [x] GitHub Actions CI (`node --check` + `next build`)
+- [ ] Gerçek zamanlı WebSocket / SSE bildirim akışı
+- [ ] Çoklu dil (TR / EN) dashboard desteği
 
 ---
 
-## Katkıda Bulunma
+## Katkı, Güvenlik ve Lisans
 
-Katkılara açığız! Lütfen değişiklik göndermeden önce [CONTRIBUTING.md](CONTRIBUTING.md) dosyasını okuyun.
-
-## Güvenlik
-
-Bir güvenlik açığı bulursanız lütfen herkese açık Issue açmak yerine [SECURITY.md](SECURITY.md) dosyasındaki yönergeleri izleyin.
-
-## Lisans
-
-Bu proje [MIT Lisansı](LICENSE) altında lisanslanmıştır.
+- Katkı rehberi: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Güvenlik bildirimi: [SECURITY.md](SECURITY.md)
+- Sürüm geçmişi: [CHANGELOG.md](CHANGELOG.md)
+- Lisans: [MIT](LICENSE)

@@ -45,13 +45,16 @@ const nextConfig = {
   // Enable compression
   compress: true,
 
-  // Vercel'de BACKEND_URL tanımlıysa tüm API ve yüklenen dosyaları Railway backend'ine yönlendir
+  // Vercel'de BACKEND_URL tanımlıysa tüm API ve yüklenen dosyaları
+  // yerel API route'larından ÖNCE (beforeFiles) Railway backend'ine yönlendir
   async rewrites() {
     if (!backendUrl) return [];
-    return [
-      { source: '/api/:path*', destination: `${backendUrl}/api/:path*` },
-      { source: '/uploads/:path*', destination: `${backendUrl}/uploads/:path*` },
-    ];
+    return {
+      beforeFiles: [
+        { source: '/api/:path*', destination: `${backendUrl}/api/:path*` },
+        { source: '/uploads/:path*', destination: `${backendUrl}/uploads/:path*` },
+      ],
+    };
   },
 
   async headers() {
