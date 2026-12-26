@@ -140,9 +140,11 @@ cp .env.example .env
 | `MUSIXMATCH_TOKEN` | `NexusMusic/.env` / Railway | *(Opsiyonel)* Şarkı sözleri servisi tokenı |
 | `SITE_URL` | Vercel & Railway | Dashboard adresi (ör. `https://nexusconner.vercel.app`) |
 | `BACKEND_URL` | Vercel | Railway backend URL'i (sonda `/` olmadan) |
+| `NEXT_PUBLIC_DISCORD_CLIENT_ID` | Vercel & Railway | Discord OAuth2 Client ID |
 | `DISCORD_CLIENT_SECRET` | `dashboard/.env.local` / Railway | Discord OAuth2 Client Secret |
 | `DISCORD_REDIRECT_URI` | `dashboard/.env.local` / Railway | OAuth2 callback adresi (`/api/auth/callback`) |
-| `SESSION_SECRET` | `dashboard/.env.local` / Railway | Oturum şifreleme anahtarı |
+| `SESSION_PASSWORD` | `dashboard/.env.local` / Railway | `iron-session` şifreleme anahtarı (min 32 karakter) |
+| `DASHBOARD_URL` | Kök `.env` / Railway | Bot `.site` komutu için dashboard adresi |
 
 ### 4. Çalıştırın
 ```bash

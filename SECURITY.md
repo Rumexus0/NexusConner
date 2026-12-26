@@ -11,5 +11,5 @@ Bunun yerine:
 ## Temel Güvenlik Kuralları
 
 - `.env`, `.env.local`, `*.db`, `NGROK_AUTHTOKEN` ve API anahtarları **asla** commit edilmemelidir.
-- Sunucu tarafı kimlik doğrulama ve OAuth2 `SESSION_SECRET` değerleri üretim ortamında güçlü ve benzersiz olmalıdır.
+- Sunucu tarafı kimlik doğrulama ve OAuth2 `SESSION_PASSWORD` değerleri üretim ortamında güçlü ve benzersiz olmalıdır.
 - Dosya yükleme ve harici API çağrıları her zaman doğrulanmalı ve sınırlandırılmalıdır.

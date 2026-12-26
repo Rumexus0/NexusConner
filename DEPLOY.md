@@ -39,9 +39,13 @@ git push -u origin main
    - `MUSIC_DISCORD_TOKEN` — NexusMusic bot tokenı
    - `MUSIC_CLIENT_ID` — NexusMusic bot Client ID
    - `MUSIXMATCH_TOKEN` — *(opsiyonel)* şarkı sözleri tokenı
-   - `SITE_URL` — Vercel domaininiz (ör. `https://nexusconner.vercel.app`)
+   - `SITE_URL` — `https://nexusconner.vercel.app`
+   - `DASHBOARD_URL` — `https://nexusconner.vercel.app` *(bot `.site` komutu için)*
    - `DISCORD_REDIRECT_URI` — `https://nexusconner.vercel.app/api/auth/callback`
-   - `DISCORD_CLIENT_SECRET`, `SESSION_SECRET` ve `dashboard/.env.local` içindeki diğer gizli anahtarlar
+   - `NEXT_PUBLIC_DISCORD_CLIENT_ID` — NexusConner Client ID
+   - `DISCORD_CLIENT_SECRET` — Discord OAuth2 Client Secret
+   - `SESSION_PASSWORD` — `iron-session` şifreleme anahtarı (min 32 karakter)
+   - *(Opsiyonel bot API anahtarları)* `AI_API_KEY`, `OLLAMA_API_URL`, `OLLAMA_MODEL`, `REPLICATE_API_TOKEN`, `ELEVENLABS_API_KEY`, `TAVILY_API_KEY`, `SERPER_API_KEY`
 
 ---
 
