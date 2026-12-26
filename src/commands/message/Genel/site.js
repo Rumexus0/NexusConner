@@ -9,7 +9,7 @@ module.exports = {
     cooldown: 5,
 
     async execute(message, args) {
-        const dashboardUrl = (process.env.DASHBOARD_URL || 'https://decibel-backup-gazing.ngrok-free.dev').replace(/\/+$/, '');
+        const dashboardUrl = (process.env.DASHBOARD_URL || 'https://nexusconner.vercel.app').replace(/\/+$/, '');
 
         const embed = getBaseEmbed(message.guild.id)
             .setTitle('🌐 Nexus Bot Yönetim Paneli')

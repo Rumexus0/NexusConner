@@ -50,7 +50,7 @@ const envSiteUrl = (process.env.SITE_URL || '').trim().replace(/\/+$/, '');
 const envNgrokHost = normalizeHost(process.env.NGROK_DOMAIN);
 const DEFAULT_PRODUCTION_URL = envNgrokHost
   ? `https://${envNgrokHost}`
-  : 'https://decibel-backup-gazing.ngrok-free.dev';
+  : 'https://nexusconner.vercel.app';
 
 // Production live URL (for public distribution) and local dev fallback
 const PRODUCTION_URL = (

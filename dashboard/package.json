@@ -8,8 +8,6 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "tunnel": "node scripts/ngrok-tunnel.mjs",
-    "tunnel:only": "node scripts/ngrok-tunnel.mjs --tunnel-only",
     "lint": "eslint",
     "app": "electron electron.cjs",
     "dist": "electron-builder"

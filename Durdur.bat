@@ -16,8 +16,7 @@ taskkill /FI "WINDOWTITLE eq Nexus Dashboard*" /F /T >nul 2>&1
 taskkill /FI "WINDOWTITLE eq Nexus Tunnel*" /F /T >nul 2>&1
 taskkill /FI "WINDOWTITLE eq Nexus Platform*" /F /T >nul 2>&1
 
-:: Arka plan ngrok tuneli ve electron'u kapat
-taskkill /IM "ngrok.exe" /F >nul 2>&1
+:: Arka plan electron'u kapat
 taskkill /IM "electron.exe" /F >nul 2>&1
 
 :: Zombie worker sureclerini temizle

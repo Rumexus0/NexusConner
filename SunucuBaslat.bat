@@ -17,23 +17,19 @@ echo [2/3] NexusMusic Botu baslatiliyor...
 start "NexusMusic Bot" cmd /c "cd /d "%~dp0NexusMusic" && node src/index.js"
 timeout /t 2 /nobreak >nul
 
-echo [3/3] Dashboard + ngrok tuneli baslatiliyor...
+echo [3/3] Dashboard (yerel) baslatiliyor...
 if not exist "%~dp0dashboard\.next\BUILD_ID" (
     echo       Ilk calistirma icin build aliniyor...
     cd /d "%~dp0dashboard"
     call npm run build
     cd /d "%~dp0"
 )
-start "Nexus Dashboard" cmd /c "cd /d "%~dp0dashboard" && node scripts\ngrok-tunnel.mjs || pause"
+start "Nexus Dashboard" cmd /c "cd /d "%~dp0dashboard" && npm start || pause"
 timeout /t 3 /nobreak >nul
 
 echo.
 echo ================================================================
-echo   TAMAM! Her sey sorunsuz calisiyor.
-echo   ngrok tuneli otomatik baslatilir. Ayarlar:
-echo     dashboard\.env.local  ->  NGROK_AUTHTOKEN ve NGROK_DOMAIN
-echo.
-echo   Sadece tuneli baslatmak icin : NgrokBaslat.bat
-echo   Tunelsiz (VPS/nginx) calistirmak icin: dashboard klasorunde npm start
+echo   TAMAM! Yerel servisler calisiyor.
+echo   Canli panel (Vercel): https://nexusconner.vercel.app
 echo   Tum sistemleri kapatmak icin : Durdur.bat
 echo ================================================================

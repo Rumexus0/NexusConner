@@ -423,7 +423,7 @@ export async function GET(request) {
         configured: !!readEnvValue(rootEnvPath, 'SERPER_API_KEY')
       },
       ngrokTunnel: {
-        domain: readEnvValue(path.join(ROOT_DIR, 'dashboard/.env.local'), 'NGROK_DOMAIN') || readEnvValue(rootEnvPath, 'DASHBOARD_URL') || 'decibel-backup-gazing.ngrok-free.dev',
+        domain: readEnvValue(rootEnvPath, 'DASHBOARD_URL') || 'https://nexusconner.vercel.app',
         configured: true
       }
     };
