@@ -1,6 +1,6 @@
 const { AttachmentBuilder, ContainerBuilder, TextDisplayBuilder, MediaGalleryBuilder, MediaGalleryItemBuilder, MessageFlags } = require('discord.js');
 const { createCanvas, loadImage } = require('@napi-rs/canvas');
-const GIFEncoder = require('gif-encoder-2');
+const nexusCore = require('../../../utils/nexusCore');
 const EMOJIS = require('../../../utils/emojis');
 
 module.exports = {
@@ -101,10 +101,8 @@ module.exports = {
                 phase: idx * 0.7
             }));
 
-            const encoder = new GIFEncoder(W, H, 'neuquant', true);
-            encoder.setRepeat(0);
-            encoder.setQuality(12);
-            encoder.start();
+            const framesRgba = [];
+            const delaysCs = [];
 
             const totalFrames = 18;
             const avSize = 156;
@@ -206,12 +204,12 @@ module.exports = {
                 ctx.fillStyle = 'rgba(255,255,255,0.92)';
                 ctx.fillText(`%${lovePercentage}  •  ${loveMsg}`, W / 2, H - 28);
 
-                encoder.setDelay(f >= 12 ? 220 : 85);
-                encoder.addFrame(ctx);
+                const imgData = ctx.getImageData(0, 0, W, H);
+                framesRgba.push(Buffer.from(imgData.data.buffer, imgData.data.byteOffset, imgData.data.byteLength));
+                delaysCs.push(f >= 12 ? 22 : 9);
             }
 
-            encoder.finish();
-            const buffer = encoder.out.getData();
+            const buffer = nexusCore.encodeGifFromRGBA(W, H, delaysCs, framesRgba);
             const attachment = new AttachmentBuilder(buffer, { name: 'ask-olcer.gif' });
 
             const container = new ContainerBuilder()

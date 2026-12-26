@@ -40,3 +40,7 @@ dashboard/public/uploads/
 Thumbs.db
 .vscode/
 .idea/
+
+# Rust build çıktıları
+native/nexus-core/target/
+native/nexus-core/*.node
