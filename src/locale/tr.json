@@ -1,0 +1,106 @@
+{
+  "music": {
+    "system": {
+      "title": "🎵 Nexus AI Müzik Stüdyosu",
+      "disabled": "❌ AI Müzik üretimi şu anda bakım veya devre dışı durumdadır.",
+      "gpu_busy": "⚠️ GPU şu anda başka bir ağır işlem yürütüyor (Video/ComfyUI vb.). Sıraya eklendi, boşaldığında başlayacak.",
+      "unknown_error": "Beklenmeyen bir hata oluştu: {error}",
+      "not_found": "İstenen şarkı veya kayıt bulunamadı.",
+      "unauthorized": "Bu işlem için yetkiniz bulunmuyor."
+    },
+    "create": {
+      "title": "🎵 AI Şarkı Üretimi",
+      "desc": "Yeni bir AI müzik projesi başlatın. Aşağıdaki butondan veya menüden üretim modunu seçin.",
+      "mode_select_placeholder": "Üretim Modunu Seçin...",
+      "mode_text2music": "Metinden Müziğe (Açıklama ile Şarkı)",
+      "mode_text2music_desc": "Şarkı temasını ve türünü anlatın, vokal veya enstrümantal üretin",
+      "mode_lyrics2music": "Kendi Sözlerinle Müzik",
+      "mode_lyrics2music_desc": "Kendi yazdığın şarkı sözlerini ver, AI bestelesin ve söylesin",
+      "mode_ai_lyrics": "AI ile Şarkı Sözü + Müzik",
+      "mode_ai_lyrics_desc": "Konuyu ve hissi ver, AI söz yazsın ve ardından müziğe çevirsin",
+      "mode_instrumental": "Enstrümantal Müzik (Vocalsız)",
+      "mode_instrumental_desc": "Sadece melodi, arka plan, oyun müziği, lo-fi veya sinematik ritimler",
+      "mode_advanced": "Gelişmiş Stüdyo Ayarları (BPM, Ton, Tarz)",
+      "mode_advanced_desc": "BPM, gam/ton, vokal tarzı, enerji seviyesi gibi detayları ayarla",
+      "btn_quick_create": "Hızlı Üret",
+      "btn_custom_lyrics": "Sözlü Üret",
+      "btn_instrumental": "Enstrümantal",
+      "btn_ai_lyrics": "AI Söz Yazarı",
+      "btn_advanced": "Gelişmiş Ayarlar",
+      "btn_submit": "✨ Besteyi Başlat",
+      "btn_cancel": "Vazgeç"
+    },
+    "modal": {
+      "text2music_title": "Metinden Şarkı Üretimi",
+      "prompt_label": "Şarkı Açıklaması / Tarzı",
+      "prompt_placeholder": "Örn: Hüzünlü bir Türk pop şarkısı, piyano ve yaylılar, güçlü nakarat...",
+      "title_label": "Şarkı Adı (İsteğe Bağlı)",
+      "title_placeholder": "Örn: Gecenin Sırrı",
+      "lyrics2music_title": "Sözlerden Müzik Üretimi",
+      "lyrics_label": "Şarkı Sözleri ([Verse], [Chorus])",
+      "lyrics_placeholder": "[Verse 1]\nGözlerin aklımda her gece...\n[Chorus]\nUnutmak zor seni...",
+      "ai_lyrics_title": "AI ile Söz Yazma & Müzik",
+      "story_label": "Şarkının Konusu ve Duygusu",
+      "story_placeholder": "Örn: Yağmurlu bir gecede ayrılık acısı, nostaljik ve duygusal",
+      "genre_label": "Müzik Türü",
+      "genre_placeholder": "Pop, Rap, Rock, R&B, Lo-Fi, Akustik, Metal...",
+      "advanced_title": "Gelişmiş Stüdyo Parametreleri",
+      "bpm_label": "BPM / Ritim Hızı (60 - 200)",
+      "bpm_placeholder": "Örn: 128",
+      "key_label": "Müzikal Gam / Ton (C Major, A Minor)",
+      "key_placeholder": "Örn: D Minor",
+      "vocal_gender_label": "Vokal Cinsiyeti (Erkek / Kadın / Yok)",
+      "vocal_gender_placeholder": "Kadın veya Erkek"
+    },
+    "job": {
+      "queued": "⏳ Şarkı üretim sırasına alındı! Sıra No: #{position}",
+      "processing": "🎨 Şarkı üretiliyor... Diffusion ve Vokal sentezi yapılıyor (%{progress})",
+      "completed": "🎉 Şarkınız başarıyla üretildi!",
+      "failed": "❌ Şarkı üretimi başarısız oldu: {error}",
+      "cancelled": "⏹️ Şarkı üretimi iptal edildi.",
+      "estimated_time": "Tahmini Süre: ~{seconds} saniye"
+    },
+    "track": {
+      "title": "🎵 {title}",
+      "author": "Sanatçı: {author}",
+      "duration": "Süre: {duration}",
+      "genre": "Tür: {genre}",
+      "bpm": "BPM: {bpm}",
+      "key": "Ton: {key}",
+      "mode": "Mod: {mode}",
+      "provider": "Model: {provider}",
+      "created_at": "Tarih: {date}",
+      "btn_play": "▶️ Oynat",
+      "btn_lyrics": "📜 Sözleri Gör",
+      "btn_download": "⬇️ İndir (FLAC/MP3)",
+      "btn_variation": "🔀 Varyasyon Üret",
+      "btn_extend": "⏩ Şarkıyı Uzat",
+      "btn_instrumental": "🎹 Enstrümantal Versiyon",
+      "btn_delete": "🗑️ Sil"
+    },
+    "library": {
+      "title": "📚 Kişisel Müzik Kütüphaneniz",
+      "desc": "Toplam Üretilen: {total} şarkı | Depolama: {storage}",
+      "empty": "Henüz üretilmiş bir şarkınız yok! `/muzik olustur` ile ilk bestenizi yapın.",
+      "history_title": "🕒 Şarkı Üretim Geçmişiniz",
+      "page": "Sayfa {current} / {total}"
+    },
+    "lyrics": {
+      "title": "✍️ AI Şarkı Sözü Stüdyosu",
+      "generated_title": "📝 Üretilen Şarkı Sözleri: {title}",
+      "btn_use_for_music": "🎵 Bu Sözlerle Şarkı Üret",
+      "btn_rewrite": "🔄 Yeniden Yaz",
+      "btn_improve": "✨ Sözleri Geliştir"
+    },
+    "quota": {
+      "exceeded_daily": "❌ Günlük şarkı üretim limitinize ulaştınız ({limit} adet). Yarın tekrar deneyin!",
+      "exceeded_concurrent": "⚠️ Zaten devam eden bir şarkı üretiminiz var. Lütfen bitmesini bekleyin.",
+      "storage_full": "⚠️ Müzik depolama kotanız doldu ({used} / {limit}). Bazı eski şarkıları silerek yer açın.",
+      "status": "📊 Bugün kalan üretim hakkınız: {remaining} / {limit}"
+    },
+    "settings": {
+      "title": "⚙️ AI Müzik Tercihleri",
+      "saved": "✅ Tercihleriniz başarıyla güncellendi!"
+    }
+  }
+}

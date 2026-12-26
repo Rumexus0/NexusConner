@@ -1,0 +1,42 @@
+# Bağımlılıklar
+node_modules/
+dashboard/node_modules/
+NexusMusic/node_modules/
+
+# Build / cache
+.next/
+dashboard/.next/
+dashboard/out/
+*.log
+npm-debug.log*
+
+# Gizli ortam değişkenleri & anahtarlar (ASLA GitHub'a yüklemeyin)
+.env
+.env.local
+.env.*.local
+dashboard/.env
+dashboard/.env.local
+NexusMusic/.env
+NGROK_AUTHTOKEN
+
+# Yerel araçlar
+ngrok.exe
+
+# Veritabanları (hassas sunucu verisi + binary)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+src/data/*.db*
+NexusMusic/src/data/*.db*
+
+# Kullanıcı yüklemeleri
+dashboard/public/uploads/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

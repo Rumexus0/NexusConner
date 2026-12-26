@@ -1,0 +1,106 @@
+{
+  "music": {
+    "system": {
+      "title": "🎵 Nexus AI Music Studio",
+      "disabled": "❌ AI Music generation is currently undergoing maintenance or disabled.",
+      "gpu_busy": "⚠️ GPU is currently handling another heavy workload. Added to queue, will start once free.",
+      "unknown_error": "An unexpected error occurred: {error}",
+      "not_found": "Requested track or record not found.",
+      "unauthorized": "You are not authorized to perform this action."
+    },
+    "create": {
+      "title": "🎵 AI Song Creation",
+      "desc": "Start a new AI music project. Choose a generation mode below.",
+      "mode_select_placeholder": "Select Generation Mode...",
+      "mode_text2music": "Text to Music (Description to Song)",
+      "mode_text2music_desc": "Describe the theme, mood and genre, generate vocal or instrumental tracks",
+      "mode_lyrics2music": "Custom Lyrics to Music",
+      "mode_lyrics2music_desc": "Provide your own lyrics, AI composes and sings them",
+      "mode_ai_lyrics": "AI Lyrics + Music",
+      "mode_ai_lyrics_desc": "Describe the story, AI writes lyrics and then composes the track",
+      "mode_instrumental": "Instrumental Music (No Vocals)",
+      "mode_instrumental_desc": "Melodies, background, game music, lo-fi beats, or cinematic rhythms",
+      "mode_advanced": "Advanced Studio Settings (BPM, Key, Style)",
+      "mode_advanced_desc": "Fine-tune BPM, musical key, vocal style, energy level and structure",
+      "btn_quick_create": "Quick Create",
+      "btn_custom_lyrics": "With Lyrics",
+      "btn_instrumental": "Instrumental",
+      "btn_ai_lyrics": "AI Songwriter",
+      "btn_advanced": "Advanced Studio",
+      "btn_submit": "✨ Start Generation",
+      "btn_cancel": "Cancel"
+    },
+    "modal": {
+      "text2music_title": "Text to Music Generation",
+      "prompt_label": "Song Description / Style",
+      "prompt_placeholder": "e.g. An emotional synthwave track with punchy drums, nostalgic melody...",
+      "title_label": "Song Title (Optional)",
+      "title_placeholder": "e.g. Midnight Horizon",
+      "lyrics2music_title": "Lyrics to Music Generation",
+      "lyrics_label": "Lyrics (use [Verse], [Chorus] tags)",
+      "lyrics_placeholder": "[Verse 1]\nUnder the neon lights...\n[Chorus]\nWe keep moving on...",
+      "ai_lyrics_title": "AI Songwriting & Music",
+      "story_label": "Song Theme and Emotion",
+      "story_placeholder": "e.g. A cyberpunk journey through rainy streets, dark and energetic",
+      "genre_label": "Music Genre",
+      "genre_placeholder": "Pop, Rap, Rock, R&B, Lo-Fi, Acoustic, Metal...",
+      "advanced_title": "Advanced Studio Parameters",
+      "bpm_label": "BPM / Tempo (60 - 200)",
+      "bpm_placeholder": "e.g. 128",
+      "key_label": "Musical Key / Scale (C Major, A Minor...)",
+      "key_placeholder": "e.g. D Minor",
+      "vocal_gender_label": "Vocal Gender (Male / Female / None)",
+      "vocal_gender_placeholder": "Female or Male"
+    },
+    "job": {
+      "queued": "⏳ Song generation queued! Position: #{position}",
+      "processing": "🎨 Generating song... Synthesizing audio and vocals ({progress}%)",
+      "completed": "🎉 Your song has been generated successfully!",
+      "failed": "❌ Generation failed: {error}",
+      "cancelled": "⏹️ Generation cancelled.",
+      "estimated_time": "Estimated Time: ~{seconds} seconds"
+    },
+    "track": {
+      "title": "🎵 {title}",
+      "author": "Artist: {author}",
+      "duration": "Duration: {duration}",
+      "genre": "Genre: {genre}",
+      "bpm": "BPM: {bpm}",
+      "key": "Key: {key}",
+      "mode": "Mode: {mode}",
+      "provider": "Model: {provider}",
+      "created_at": "Date: {date}",
+      "btn_play": "▶️ Play",
+      "btn_lyrics": "📜 View Lyrics",
+      "btn_download": "⬇️ Download (FLAC/MP3)",
+      "btn_variation": "🔀 Create Variation",
+      "btn_extend": "⏩ Extend Song",
+      "btn_instrumental": "🎹 Instrumental Version",
+      "btn_delete": "🗑️ Delete"
+    },
+    "library": {
+      "title": "📚 Your Personal Music Library",
+      "desc": "Total Tracks: {total} | Storage: {storage}",
+      "empty": "You have not generated any songs yet! Run `/muzik olustur` to create your first track.",
+      "history_title": "🕒 Generation History",
+      "page": "Page {current} / {total}"
+    },
+    "lyrics": {
+      "title": "✍️ AI Lyrics Studio",
+      "generated_title": "📝 Generated Lyrics: {title}",
+      "btn_use_for_music": "🎵 Generate Song with These Lyrics",
+      "btn_rewrite": "🔄 Rewrite",
+      "btn_improve": "✨ Enhance Lyrics"
+    },
+    "quota": {
+      "exceeded_daily": "❌ You reached your daily generation limit ({limit} tracks). Try again tomorrow!",
+      "exceeded_concurrent": "⚠️ You already have an active generation in progress. Please wait for it to complete.",
+      "storage_full": "⚠️ Your music storage quota is full ({used} / {limit}). Please delete some tracks to free up space.",
+      "status": "📊 Remaining generations today: {remaining} / {limit}"
+    },
+    "settings": {
+      "title": "⚙️ AI Music Preferences",
+      "saved": "✅ Preferences updated successfully!"
+    }
+  }
+}

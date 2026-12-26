@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+set -e
+
+DATA_ROOT="${DATA_ROOT:-/data}"
+
+# Kalıcı Volume dizinleri (Railway Volume /data olarak bağlanmalı)
+mkdir -p "$DATA_ROOT/bot-data" "$DATA_ROOT/music-data" "$DATA_ROOT/uploads"
+
+# İlk açılışta mevcut data klasör içeriği varsa volume'a taşı (mevcut DB'yi ezmez)
+link_dir() {
+  local target="$1"
+  local link_path="$2"
+  mkdir -p "$(dirname "$link_path")"
+  if [ -d "$link_path" ] && [ ! -L "$link_path" ]; then
+    cp -rn "$link_path"/. "$target"/ 2>/dev/null || true
+    rm -rf "$link_path"
+  fi
+  if [ ! -e "$link_path" ]; then
+    ln -s "$target" "$link_path"
+  fi
+}
+
+link_dir "$DATA_ROOT/bot-data" "/app/src/data"
+link_dir "$DATA_ROOT/music-data" "/app/NexusMusic/src/data"
+link_dir "$DATA_ROOT/uploads" "/app/dashboard/public/uploads"
+
+# Railway servis port'u
+export PORT="${PORT:-3000}"
+
+# 1) NexusConner botu (isteğe bağlı token varsa başlat)
+if [ -n "$DISCORD_TOKEN" ]; then
+  echo "[Railway] NexusConner botu başlatılıyor..."
+  (cd /app && node src/index.js) &
+  BOT_PID=$!
+else
+  echo "[Railway] UYARI: DISCORD_TOKEN tanımlı değil, NexusConner atlandı."
+fi
+
+# 2) NexusMusic botu (MUSIC_DISCORD_TOKEN tanımlıysa başlat)
+if [ -n "$MUSIC_DISCORD_TOKEN" ]; then
+  echo "[Railway] NexusMusic botu başlatılıyor..."
+  (cd /app/NexusMusic && DISCORD_TOKEN="$MUSIC_DISCORD_TOKEN" CLIENT_ID="${MUSIC_CLIENT_ID:-$CLIENT_ID}" node src/index.js) &
+  MUSIC_PID=$!
+else
+  echo "[Railway] Bilgi: MUSIC_DISCORD_TOKEN tanımlı değil, NexusMusic atlandı."
+fi
+
+# 3) Dashboard API backend (Next.js production)
+echo "[Railway] Dashboard API backend başlatılıyor (port $PORT)..."
+cd /app/dashboard
+exec npx next start -H 0.0.0.0 -p "$PORT"

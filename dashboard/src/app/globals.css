@@ -1,0 +1,1410 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-panel: var(--panel);
+  --color-panel-hover: var(--panel-hover);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-discord: #5865F2;
+  --color-discord-dark: #4752C4;
+  --font-sans: var(--font-sans-main);
+}
+
+:root {
+  --background: #090b11;
+  --foreground: #f1f3f7;
+  --panel: #111420;
+  --panel-hover: #171b2b;
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --accent: #10b981;
+  --surface: #131724;
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans-main), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Engineered Surface & Button Utilities ─── */
+@layer utilities {
+  .bg-canvas-mesh {
+    background-color: #090b11;
+    background-image: 
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.12) 0%, transparent 70%),
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 100% 100%, 36px 36px, 36px 36px;
+  }
+
+  
+  .surface-card {
+    background-color: #0f1118;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .surface-card-hover {
+    background-color: #0f1118;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .surface-card-hover:hover {
+    background-color: #141722;
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  /* Tactile engineered button styles */
+  .btn-tactile-primary {
+    background-color: #4f46e5;
+    color: #ffffff;
+    border: 1px solid #4338ca;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.4);
+    transition: background-color 0.15s ease, transform 0.1s ease;
+  }
+  .btn-tactile-primary:hover {
+    background-color: #4338ca;
+  }
+  .btn-tactile-primary:active {
+    transform: translateY(1px);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  .btn-tactile-discord {
+    background-color: #5865F2;
+    color: #ffffff;
+    border: 1px solid #4752C4;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 1px 2px rgba(0, 0, 0, 0.4);
+    transition: background-color 0.15s ease, transform 0.1s ease;
+  }
+  .btn-tactile-discord:hover {
+    background-color: #4752C4;
+  }
+  .btn-tactile-discord:active {
+    transform: translateY(1px);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  .btn-tactile-secondary {
+    background-color: #131622;
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  }
+  .btn-tactile-secondary:hover {
+    background-color: #1a1e2e;
+    border-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+  }
+  .btn-tactile-secondary:active {
+    transform: translateY(1px);
+  }
+}
+
+
+
+/* ─── Animations ─── */
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.02); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes bgTransition {
+  0% { opacity: 0; transform: scale(0.95); filter: blur(100px); }
+  50% { opacity: 0.6; transform: scale(1.05); filter: blur(160px); }
+  100% { opacity: 0.4; transform: scale(1); filter: blur(140px); }
+}
+
+@keyframes pageTransition {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-float-delayed { animation: float 8s ease-in-out infinite; animation-delay: -3s; }
+.animate-pulse-slow { animation: pulse-glow 6s ease-in-out infinite; }
+.animate-shimmer { 
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite; 
+}
+.animate-fadeUp { animation: fadeUp 0.6s ease-out both; }
+.animate-fadeIn { animation: fadeIn 0.4s ease-out both; }
+.animate-slideIn { animation: slideIn 0.4s ease-out both; }
+.animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 4s ease infinite;
+}
+.animate-bgTransition { animation: bgTransition 1.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-pageTransition { animation: pageTransition 0.15s ease-out both; }
+
+/* Stagger delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* ─── Noise texture overlay ─── */
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Card hover shine ─── */
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(139, 92, 246, 0.03) 45%,
+    rgba(139, 92, 246, 0.06) 50%,
+    rgba(139, 92, 246, 0.03) 55%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+.card-shine:hover::after {
+  transform: translateX(100%);
+}
+
+/* Hide Next.js dev indicator */
+nextjs-portal {
+  display: none !important;
+}
+
+/* ─── Music Player Animations ─── */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes equalizer-1 {
+  0%, 100% { height: 4px; }
+  50% { height: 16px; }
+}
+
+@keyframes equalizer-2 {
+  0%, 100% { height: 8px; }
+  50% { height: 20px; }
+}
+
+@keyframes equalizer-3 {
+  0%, 100% { height: 12px; }
+  50% { height: 6px; }
+}
+
+@keyframes progress-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-spin-slow { animation: spin-slow 4s linear infinite; }
+.animate-equalizer-1 { animation: equalizer-1 0.8s ease-in-out infinite; }
+.animate-equalizer-2 { animation: equalizer-2 0.6s ease-in-out infinite 0.2s; }
+.animate-equalizer-3 { animation: equalizer-3 0.7s ease-in-out infinite 0.1s; }
+
+/* Compact now-playing equalizer (bottom-left player) */
+@keyframes eq-mini-1 {
+  0%, 100% { height: 3px; }
+  50% { height: 8px; }
+}
+
+@keyframes eq-mini-2 {
+  0%, 100% { height: 7px; }
+  50% { height: 3px; }
+}
+
+@keyframes eq-mini-3 {
+  0%, 100% { height: 4px; }
+  50% { height: 9px; }
+}
+
+.eq-mini {
+  display: block;
+  width: 2px;
+  border-radius: 999px;
+  background: linear-gradient(to top, #10b981, #67e8f9);
+  transform-origin: bottom;
+}
+
+.eq-mini-1 { height: 4px; animation: eq-mini-1 0.9s ease-in-out infinite; }
+.eq-mini-2 { height: 6px; animation: eq-mini-2 0.7s ease-in-out infinite 0.15s; }
+.eq-mini-3 { height: 5px; animation: eq-mini-3 0.8s ease-in-out infinite 0.3s; }
+.animate-progress-pulse { animation: progress-pulse 2s ease-in-out infinite; }
+.animate-slide-up { animation: slide-up 0.3s ease-out both; }
+.animate-scale-in { animation: scale-in 0.2s ease-out both; }
+
+/* Music Equalizer Bars */
+.equalizer-bar {
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(to top, #10b981, #34d399);
+  transform-origin: bottom;
+}
+
+/* Music green glow */
+.glow-music {
+  box-shadow: 0 0 40px rgba(16, 185, 129, 0.15), 0 0 80px rgba(16, 185, 129, 0.05);
+}
+
+/* Music progress bar style */
+.music-progress::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #10b981;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+}
+
+.music-progress::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PREMIUM SPOTIFY LYRICS VIEW (Matching Screenshots)
+   - Left: Square Album Cover with on-hover pill buttons, giant heart, vertical volume, playback controls, timeline
+   - Right: Smooth flowing synced lyrics with letter-by-letter live lighting
+   - Dynamic ambient blurred album art backdrop
+   - Smooth Swap Nowbar Side animation
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.spotify-lyrics-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: #12100e;
+  animation: lyricsFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes lyricsFadeIn {
+  from { opacity: 0; transform: scale(1.02); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Ambient Background Matching Screenshot Colors */
+.spotify-lyrics-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.spotify-lyrics-bg-art {
+  position: absolute;
+  inset: -30%;
+  filter: blur(110px) saturate(2.4) brightness(0.65);
+  opacity: 0.75;
+  transform: scale(1.35);
+  transition: all 1s ease;
+}
+
+.spotify-lyrics-bg-nebula-left {
+  position: absolute;
+  bottom: -15%;
+  left: -10%;
+  width: 750px;
+  height: 750px;
+  background: radial-gradient(circle, var(--accent-bg-glow, rgba(220, 35, 35, 0.65)) 0%, var(--accent-bg-1, rgba(45, 15, 15, 0.45)) 45%, transparent 70%);
+  filter: blur(95px);
+  opacity: 0.9;
+  transition: all 1.2s ease;
+  animation: nebulaBreathe1 8s ease-in-out infinite alternate;
+}
+
+.spotify-lyrics-bg-nebula-right {
+  position: absolute;
+  top: -15%;
+  right: -5%;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, var(--accent-bg-vivid, rgba(200, 30, 30, 0.45)) 0%, var(--accent-bg-2, rgba(20, 10, 10, 0.35)) 50%, transparent 70%);
+  filter: blur(120px);
+  opacity: 0.75;
+  transition: all 1.2s ease;
+  animation: nebulaBreathe2 10s ease-in-out infinite alternate;
+}
+
+@keyframes nebulaBreathe1 {
+  0% { transform: scale(1) translate(0, 0); opacity: 0.75; }
+  100% { transform: scale(1.15) translate(30px, -20px); opacity: 0.95; }
+}
+
+@keyframes nebulaBreathe2 {
+  0% { transform: scale(1) translate(0, 0); opacity: 0.6; }
+  100% { transform: scale(1.1) translate(-20px, 30px); opacity: 0.8; }
+}
+
+.spotify-lyrics-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.65) 100%),
+              linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
+}
+
+.spotify-lyrics-top-corner {
+  position: absolute;
+  top: 18px;
+  left: 24px;
+  z-index: 30;
+  pointer-events: none;
+}
+
+/* Top Right Window Buttons */
+.spotify-lyrics-window-buttons {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.25);
+  border-bottom-left-radius: 8px;
+}
+
+.spotify-window-btn {
+  width: 44px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.spotify-window-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.spotify-window-btn--close:hover {
+  background: #e81123 !important;
+  color: white !important;
+}
+
+/* Two-Column Split Layout */
+.spotify-lyrics-layout {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 40px clamp(30px, 5vw, 80px);
+  gap: clamp(40px, 6vw, 100px);
+  max-width: 1550px;
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spotify-lyrics-layout--swapped {
+  flex-direction: row-reverse;
+}
+
+.spotify-layout-side {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.spotify-layout-side--cover {
+  flex: 0 0 clamp(380px, 30vw, 450px);
+  max-width: 450px;
+  display: flex;
+  justify-content: center;
+}
+
+.spotify-layout-side--lyrics {
+  flex: 1;
+  max-width: 820px;
+  height: 86vh;
+  overflow: hidden;
+}
+
+/* Cover Card & Frame */
+.spotify-lyrics-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 440px;
+  user-select: none;
+}
+
+.spotify-cover-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #08080c;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 10px 30px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.spotify-cover-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Floating Top Pill Action Buttons */
+.spotify-cover-top-actions {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 12px;
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 20;
+}
+
+.spotify-cover-frame:hover .spotify-cover-top-actions {
+  opacity: 1;
+}
+
+.spotify-action-pill {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.spotify-action-pill:hover {
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+  transform: scale(1.1);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.spotify-action-pill:active {
+  transform: scale(0.95);
+}
+
+/* Center Giant Heart Button & Wrapper */
+.spotify-cover-heart-wrapper {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.spotify-cover-heart-btn {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: auto;
+}
+
+/* Visibility: shows on hover, when popping, or when already liked */
+.spotify-cover-frame:hover .spotify-cover-heart-btn,
+.spotify-cover-heart-btn.is-popping {
+  opacity: 1;
+}
+
+.spotify-cover-heart-btn.is-liked {
+  opacity: 0.85;
+}
+
+.spotify-cover-frame:hover .spotify-cover-heart-btn.is-liked {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.spotify-cover-heart-btn:active {
+  transform: scale(0.92);
+}
+
+/* Heart Elastic Bounce Animation */
+.heart-bounce-anim {
+  animation: heartPopSpring 0.85s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes heartPopSpring {
+  0% {
+    transform: scale(0.8);
+  }
+  25% {
+    transform: scale(1.4) rotate(-8deg);
+  }
+  45% {
+    transform: scale(0.9) rotate(5deg);
+  }
+  65% {
+    transform: scale(1.18) rotate(-3deg);
+  }
+  85% {
+    transform: scale(0.98) rotate(1deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Glowing Shockwave Ripple Ring */
+.heart-shockwave-ring {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.7) 0%, rgba(244, 63, 94, 0) 70%);
+  border: 2px solid rgba(244, 63, 94, 0.85);
+  animation: heartShockwaveRing 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes heartShockwaveRing {
+  0% {
+    transform: scale(0.4);
+    opacity: 1;
+    box-shadow: 0 0 25px rgba(244, 63, 94, 0.9), inset 0 0 20px rgba(244, 63, 94, 0.6);
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+    box-shadow: 0 0 50px 15px rgba(244, 63, 94, 0), inset 0 0 35px rgba(244, 63, 94, 0);
+  }
+}
+
+/* Particle Bursts */
+.heart-particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 8px currentColor);
+  animation: sparkleBurstAnim 0.9s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  z-index: 20;
+}
+
+@keyframes sparkleBurstAnim {
+  0% {
+    transform: translate(-50%, -50%) translate(0, 0) scale(0) rotate(0deg);
+    opacity: 1;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(var(--scale, 1)) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+/* Floating Feedback Pill Toast */
+.spotify-heart-toast {
+  position: absolute;
+  bottom: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(12, 10, 15, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 25px rgba(244, 63, 94, 0.35);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: heartToastFloat 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  z-index: 35;
+}
+
+.spotify-heart-toast.is-unliked {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #d1d5db;
+}
+
+@keyframes heartToastFloat {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(12px) scale(0.9);
+  }
+  15% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+  75% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-3px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-14px) scale(0.95);
+  }
+}
+
+/* Right Vertical Volume Slider Pill */
+.spotify-cover-volume-pill {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 140px;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px 6px 4px;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.2s ease;
+  z-index: 30;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  user-select: none;
+  touch-action: none;
+}
+
+.spotify-cover-frame:hover .spotify-cover-volume-pill,
+.spotify-cover-volume-pill:hover,
+.spotify-cover-volume-pill:active {
+  opacity: 1;
+}
+
+.spotify-cover-volume-track {
+  position: relative;
+  flex: 1;
+  width: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: none;
+  transition: width 0.15s ease, background 0.15s ease;
+}
+
+.spotify-cover-volume-track:hover {
+  width: 8px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.spotify-cover-volume-fill {
+  width: 100%;
+  background: linear-gradient(to top, #10b981, #34d399);
+  border-radius: 999px;
+  transition: height 0.05s linear;
+}
+
+.spotify-cover-volume-icon {
+  background: transparent;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.spotify-cover-volume-icon:hover {
+  transform: scale(1.15);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Bottom Floating Playback Controls Bar inside cover */
+.spotify-cover-bottom-controls {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 20;
+}
+
+.spotify-cover-frame:hover .spotify-cover-bottom-controls {
+  opacity: 1;
+}
+
+.spotify-ctrl-icon-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.8));
+}
+
+.spotify-ctrl-icon-btn:hover {
+  transform: scale(1.15);
+  color: white;
+}
+
+.spotify-ctrl-play-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.9));
+}
+
+.spotify-ctrl-play-btn:hover {
+  transform: scale(1.15);
+}
+
+.spotify-ctrl-play-btn:active {
+  transform: scale(0.95);
+}
+
+/* Timeline & Song Info below cover */
+.spotify-timeline-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.spotify-timeline-time {
+  font-size: 11px;
+  font-family: 'SF Mono', 'Cascadia Code', monospace;
+  color: rgba(255, 255, 255, 0.6);
+  min-width: 32px;
+  text-align: center;
+  user-select: none;
+}
+
+.spotify-timeline-bar-wrap {
+  flex: 1;
+  position: relative;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.spotify-timeline-bar-bg {
+  height: 4px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.spotify-timeline-bar-fill {
+  height: 100%;
+  background: #ffffff;
+  border-radius: 999px;
+  transition: width 0.12s linear;
+}
+
+.spotify-timeline-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+}
+
+.spotify-track-meta {
+  text-align: center;
+  margin-top: 12px;
+  width: 100%;
+}
+
+.spotify-track-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spotify-track-artist {
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Synced Lyrics Flow Column */
+.spotify-lyrics-flow-column {
+  height: 100%;
+  overflow-y: auto;
+  padding: 40px 16px 220px 16px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.spotify-lyrics-flow-column::-webkit-scrollbar {
+  display: none;
+}
+
+.spotify-lyrics-state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 20px;
+  gap: 14px;
+}
+
+.spotify-lyrics-lines-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 26vh;
+}
+
+/* Instrumental Intro Banner */
+.spotify-lyric-intro-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  font-weight: 600;
+  width: fit-content;
+  margin-bottom: 12px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: fadeIn 0.3s ease-out both;
+}
+
+.spotify-lyric-intro-icon {
+  font-size: 16px;
+  animation: pulse-glow 2s infinite;
+}
+
+/* Lyric Row */
+.spotify-lyric-row {
+  padding: 10px 24px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  border: 1px solid transparent;
+  width: 100%;
+  max-width: 100%;
+}
+
+.spotify-lyric-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.spotify-lyric-row--active {
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.spotify-lyric-row--active .spotify-lyric-text {
+  font-size: clamp(30px, 3.2vw, 42px);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  text-shadow: 0 0 24px rgba(255, 255, 255, 0.85), 0 0 45px rgba(255, 255, 255, 0.35);
+}
+
+.spotify-lyric-row--past .spotify-lyric-text {
+  font-size: clamp(26px, 2.7vw, 36px);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.4);
+  line-height: 1.34;
+  letter-spacing: -0.01em;
+}
+
+.spotify-lyric-row--past:hover .spotify-lyric-text {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.spotify-lyric-row--future .spotify-lyric-text {
+  font-size: clamp(26px, 2.7vw, 36px);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.35);
+  line-height: 1.34;
+  letter-spacing: -0.01em;
+}
+
+.spotify-lyric-row--future:hover .spotify-lyric-text {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Plain / Non-synced lyrics styling */
+.spotify-lyric-row--plain .spotify-lyric-text {
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.spotify-lyric-row--plain:hover .spotify-lyric-text {
+  color: #ffffff;
+}
+
+.spotify-lyric-section-tag {
+  color: #34d399 !important;
+  font-size: clamp(14px, 1.6vw, 18px) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  opacity: 0.9;
+  margin-top: 12px;
+}
+
+.spotify-lyric-text {
+  margin: 0;
+  transition: color 0.2s ease;
+}
+
+/* Character-by-character live lighting */
+.spotify-char {
+  transition: color 0.18s ease, text-shadow 0.18s ease;
+  display: inline;
+}
+
+.spotify-char--lit {
+  color: #ffffff;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.6), 0 0 36px rgba(255, 255, 255, 0.25);
+}
+
+.spotify-char--edge {
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+}
+
+.spotify-char--dim {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Responsive Mobile view */
+@media (max-width: 900px) {
+  .spotify-lyrics-layout {
+    flex-direction: column;
+    padding: 20px;
+    gap: 24px;
+    overflow-y: auto;
+  }
+
+  .spotify-layout-side--cover {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .spotify-layout-side--lyrics {
+    height: auto;
+    max-width: 100%;
+  }
+
+  .spotify-cover-top-actions,
+  .spotify-cover-heart-btn,
+  .spotify-cover-volume-pill,
+  .spotify-cover-bottom-controls {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   NEXUSMUSIC — SPOTIFY-INSPIRED APPLICATION SHELL
+   Rounded floating panels • Aurora ambience • Glass surfaces
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.music-shell {
+  background-color: #050507;
+  background-image:
+    radial-gradient(ellipse 55% 40% at 12% -8%, rgba(16, 185, 129, 0.10), transparent 62%),
+    radial-gradient(ellipse 55% 42% at 88% -4%, rgba(139, 92, 246, 0.09), transparent 62%),
+    radial-gradient(ellipse 70% 45% at 50% 112%, rgba(6, 182, 212, 0.07), transparent 65%);
+}
+
+.music-panel {
+  background-color: rgba(10, 10, 14, 0.94);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+}
+
+.music-panel-soft {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.026) 0%, rgba(255, 255, 255, 0.008) 42%, transparent 100%);
+}
+
+/* Slim custom scrollbars for inner panels */
+.music-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+.music-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.music-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.music-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+.music-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Ambient aurora blobs inside hero / panels */
+@keyframes aurora-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
+  33% { transform: translate3d(4%, -6%, 0) scale(1.12); opacity: 0.8; }
+  66% { transform: translate3d(-4%, 4%, 0) scale(1.04); opacity: 0.65; }
+}
+
+.animate-aurora {
+  animation: aurora-drift 18s ease-in-out infinite;
+}
+
+.animate-aurora-slow {
+  animation: aurora-drift 26s ease-in-out infinite reverse;
+}
+
+/* Hero surface with fine grid + film grain */
+.music-hero {
+  background-image:
+    linear-gradient(120deg, rgba(16, 185, 129, 0.20) 0%, rgba(13, 148, 136, 0.10) 35%, rgba(139, 92, 246, 0.14) 100%);
+}
+
+.music-hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 85% 80% at 70% 40%, black 10%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 70% 40%, black 10%, transparent 75%);
+}
+
+.music-noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Glass chip / pill */
+.glass-pill {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-pill:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Spotify-style emerald play button */
+.music-play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #34d399 0%, #10b981 48%, #0d9488 100%);
+  color: #04120c;
+  box-shadow: 0 10px 28px -8px rgba(16, 185, 129, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.music-play-btn:hover {
+  transform: scale(1.06);
+  filter: brightness(1.07);
+  box-shadow: 0 14px 34px -8px rgba(16, 185, 129, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.music-play-btn:active {
+  transform: scale(0.95);
+}
+
+/* Cover sheen sweep on hover */
+.music-cover-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.music-cover-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.16) 50%, transparent 62%);
+  transform: translateX(-120%);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.group:hover .music-cover-sheen::after {
+  transform: translateX(120%);
+}
+
+/* Animated conic ring for the sidebar "now playing" badge */
+@keyframes music-ring-spin {
+  to { transform: rotate(360deg); }
+}
+
+.music-ring {
+  position: relative;
+}
+
+.music-ring::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from 0deg, rgba(52, 211, 153, 0.9), rgba(34, 211, 238, 0.25), rgba(139, 92, 246, 0.7), rgba(52, 211, 153, 0.9));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: music-ring-spin 6s linear infinite;
+  pointer-events: none;
+}
+
+/* Soft floating cover collage */
+@keyframes cover-bob {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--tilt, 0deg)); }
+}
+
+.animate-cover-bob {
+  animation: cover-bob 7s ease-in-out infinite;
+}
+
+/* Equalizer used in "now playing" chips */
+.music-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.music-eq span {
+  display: block;
+  width: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  transform-origin: bottom;
+}
+
+.music-eq span:nth-child(1) { height: 5px; animation: eq-mini-1 0.9s ease-in-out infinite; }
+.music-eq span:nth-child(2) { height: 9px; animation: eq-mini-2 0.7s ease-in-out infinite 0.12s; }
+.music-eq span:nth-child(3) { height: 4px; animation: eq-mini-3 0.8s ease-in-out infinite 0.24s; }
+
+/* Fancy thin progress slider thumb (used by player) */
+.music-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.music-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.music-slider:hover::-webkit-slider-thumb,
+.music-slider:focus-visible::-webkit-slider-thumb {
+  opacity: 1;
+}
+
+.music-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff;
+} 
+
+
+

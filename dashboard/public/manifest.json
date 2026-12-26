@@ -1,0 +1,22 @@
+{
+  "name": "Nexus Platform",
+  "short_name": "Nexus",
+  "description": "NexusConner ve NexusMusic Entegre Yönetim Masası",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090b11",
+  "theme_color": "#090b11",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

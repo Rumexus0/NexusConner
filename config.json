@@ -1,0 +1,15 @@
+{
+    "bot": {
+        "prefix": ".",
+        "owners": [
+            "854601422150696960"
+        ]
+    },
+    "settings": {
+        "useSlashCommands": true,
+        "useMessageCommands": true,
+        "autoDeploySlash": true,
+        "autoJoinVoice": true,
+        "voiceChannelId": "1436762671386198079"
+    }
+}

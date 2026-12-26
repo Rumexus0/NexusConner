@@ -1,0 +1,13 @@
+{
+    "bot": {
+        "prefix": "n+",
+        "owners": [
+            "854601422150696960"
+        ]
+    },
+    "settings": {
+        "useSlashCommands": true,
+        "useMessageCommands": true,
+        "autoDeploySlash": true
+    }
+}
