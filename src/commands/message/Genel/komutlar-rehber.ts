@@ -15,7 +15,7 @@ export = {
         const embed = new EmbedBuilder()
             .setColor(0x5865F2)
             .setAuthor({
-                name: '<:nc_book:1586395825846624327> Özel Komut Sistemi Rehberi',
+                name: `${EMOJIS.getEmoji('BOOK')} Özel Komut Sistemi Rehberi`,
                 iconURL: message.client.user.displayAvatarURL()
             })
             .setDescription(`Sunucunuza özel rol veren komutlar oluşturabilirsiniz. Bu sayede belirlediğiniz komutla kullanıcılara kolayca rol verip alabilirsiniz.\n\nİşte özel komut eklemek ve yönetmek için kullanabileceğiniz adımlar:`)

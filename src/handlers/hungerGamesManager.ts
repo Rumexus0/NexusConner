@@ -198,7 +198,7 @@ class HungerGamesManager {
     async handleStartGame(interaction: any) {
         const gameId = parseInt(interaction.customId.split('_')[2]);
         const game = hgDb.getGame(gameId);
-        if (!game || game.status !== 'waiting') return interaction.reply({ content: '<:nc_error:1586389445400076321> Oyun bulunamadı.', flags: 64 });
+        if (!game || game.status !== 'waiting') return interaction.reply({ content: `${EMOJIS.getEmoji('ERROR')} Oyun bulunamadı.`, flags: 64 });
 
         // Yetki kontrolü
         const member = interaction.member;
@@ -495,7 +495,7 @@ class HungerGamesManager {
             if (Math.random() < 0.45) {
                 // ÖLDÜRME — seçilen saldırının kill metni
                 const text = attack.kill.replace(/\{a\}/g, `<@${player.user_id}>`).replace(/\{v\}/g, `<@${targetId}>`);
-                combatLines.push(`<:nc_skull:1586817927167086755> ${text} <:nc_skull:1586817927167086755>`);
+                combatLines.push(`${EMOJIS.getEmoji('SKULL')} ${text} ${EMOJIS.getEmoji('SKULL')}`);
                 deaths.add(targetId);
                 killers.set(targetId, player.user_id);
             } else {

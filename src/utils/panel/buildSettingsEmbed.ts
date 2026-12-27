@@ -14,7 +14,7 @@ function buildSettingsEmbed(guild: Guild, user: User) {
 
     // Ayar satırı oluşturucu
     const line = (enabled: unknown, label: string, value?: string | null) => {
-        const icon = enabled ? '<:nc_success:1586389522743164950>' : '<:nc_error:1586389445400076321>';
+        const icon = enabled ? `${EMOJIS.getEmoji('SUCCESS')}` : `${EMOJIS.getEmoji('ERROR')}`;
         return value !== undefined && value !== null
             ? `${icon} **${label}:** ${value}`
             : `${icon} **${label}**`;

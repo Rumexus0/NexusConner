@@ -37,7 +37,7 @@ export = [
             const getEmoji = (name: any, fb: any) => { const e = message.client.emojis.cache.find((x: any) => x.name === name); return e ? `<${e.animated ? 'a' : ''}:${e.name}:${e.id}>` : fb; };
             const coin = '<:nexuscoin:1523468238217019432>';
 
-            if (!stats || stats.games_played === 0) return message.reply(`<:nc_chart:1586389423766118411> **${targetUser.username}** henüz Açlık Oyunlarına katılmamış.`);
+            if (!stats || stats.games_played === 0) return message.reply(`${EMOJIS.getEmoji('CHART')} **${targetUser.username}** henüz Açlık Oyunlarına katılmamış.`);
 
             const wr = ((stats.wins / stats.games_played) * 100).toFixed(1);
             const kd = stats.deaths > 0 ? (stats.kills / stats.deaths).toFixed(2) : stats.kills.toString();
@@ -66,7 +66,7 @@ export = [
         async execute(message: any, args: any) {
             const sortMap: Record<string, string> = { win: 'wins', wins: 'wins', kazanma: 'wins', kill: 'kills', kills: 'kills', oyun: 'games_played', games: 'games_played', kazanç: 'total_earnings', earnings: 'total_earnings' };
             const sort = sortMap[args[0]?.toLowerCase()] || 'wins';
-            const titles: Record<string, string> = { wins: '<:nc_trophy:1586389542284558511> Kazanma', kills: '⚔️ Kill', games_played: '<:nc_game:1586389456552726688> Oyun', total_earnings: '<:nc_coin:1586389432070701179> Kazanç' };
+            const titles: Record<string, string> = { wins: `${EMOJIS.getEmoji('TROPHY')} Kazanma`, kills: '⚔️ Kill', games_played: `${EMOJIS.getEmoji('GAME')} Oyun`, total_earnings: `${EMOJIS.getEmoji('COIN')} Kazanç` };
             const leaders = hgDb.getLeaderboard(message.guild.id, sort, 10);
             if (!leaders.length) return message.reply(`${EMOJIS.CHART} Henüz istatistik yok.`);
 

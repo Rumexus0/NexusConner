@@ -147,7 +147,7 @@ export = {
                     .addOptions([
                         { label: 'Jail Rolü', description: 'Jail rolünü ayarlar', value: 'set_jail_role', emoji: '<:jail:1521975973325574214>' },
                         { label: 'Jail Log', description: 'Jail log kanalını ayarlar', value: 'set_jail_log', emoji: '<:metin_kanallari:1522213242338934916>' },
-                        { label: 'Jail Gif/Fotoğraf', description: 'Jail görselini özelleştirir', value: 'set_jail_gif', emoji: '<:nc_image:1586395793990881430>' }
+                        { label: 'Jail Gif/Fotoğraf', description: 'Jail görselini özelleştirir', value: 'set_jail_gif', emoji: `${EMOJIS.getEmoji('IMAGE')}` }
                     ]);
 
                 const row1 = new ActionRowBuilder<any>().addComponents(selectMenu);
@@ -231,7 +231,7 @@ export = {
                                             db.deleteJailGif(message.guild.id);
                                             await submit.reply({ content: `${EMOJIS.SUCCESS} Jail görseli **varsayılana sıfırlandı**!`, flags: MessageFlags.Ephemeral });
                                         } else {
-                                            if (!val.startsWith('http')) return submit.reply({ content: '<:nc_error:1586389445400076321> Geçerli bir URL girin!', flags: MessageFlags.Ephemeral });
+                                            if (!val.startsWith('http')) return submit.reply({ content: `${EMOJIS.getEmoji('ERROR')} Geçerli bir URL girin!`, flags: MessageFlags.Ephemeral });
                                             db.setJailGif(message.guild.id, val);
                                             await submit.reply({ content: `${EMOJIS.SUCCESS} Jail görseli **güncellendi**!`, flags: MessageFlags.Ephemeral });
                                         }

@@ -290,7 +290,7 @@ function buildSettingsListEmbed(settings: any, page: any, perPage: any, guildNam
         .setTimestamp();
 
     const lines = pageSettings.map((s: any) => {
-        const status = s.enabled ? '<:nc_success:1586389522743164950>' : '<:nc_error:1586389445400076321>';
+        const status = s.enabled ? `${EMOJIS.getEmoji('SUCCESS')}` : `${EMOJIS.getEmoji('ERROR')}`;
         const parts = [`${status} **\`${s.command_name}\`**`];
         if (s.allowed_roles.length) parts.push(`${EMOJIS.USERS} İzinli: ${s.allowed_roles.length} rol`);
         if (s.denied_roles.length) parts.push(`${EMOJIS.BAN} Yasaklı: ${s.denied_roles.length} rol`);

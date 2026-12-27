@@ -54,7 +54,7 @@ export = {
             const noRecordEmbed = new EmbedBuilder()
                 .setColor(0x2B2D31)
                 .setAuthor({
-                    name: `<:nc_hammer:1586389462466961568> Ban Geçmişi – ${targetUser.username}`,
+                    name: `${EMOJIS.getEmoji('HAMMER')} Ban Geçmişi – ${targetUser.username}`,
                     iconURL: targetUser.displayAvatarURL({ dynamic: true })
                 })
                 .setDescription(`<:online:1522213448765935766> Bu kullanıcının sunucuda herhangi bir **ban kaydı** bulunmuyor. ${EMOJIS.PARTY}`)

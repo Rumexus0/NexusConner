@@ -1,6 +1,7 @@
 import Database = require('better-sqlite3');
 import path = require('path');
 import fs = require('fs');
+import EMOJIS = require('../utils/emojis');
 
 class TicketHandler {
     static instance: TicketHandler;
@@ -71,7 +72,7 @@ class TicketHandler {
                     guild_id TEXT NOT NULL,
                     name TEXT NOT NULL,
                     description TEXT,
-                    emoji TEXT DEFAULT '<:nc_inbox:1586817924109180988>',
+                    emoji TEXT DEFAULT '${EMOJIS.getEmoji('INBOX')}',
                     staff_role_id TEXT,
                     category_channel_id TEXT,
                     naming_scheme TEXT,
@@ -271,7 +272,7 @@ class TicketHandler {
         const result = stmt.run(
             panelId, guildId, name,
             options.description || null,
-            options.emoji || '<:nc_inbox:1586817924109180988>',
+            options.emoji || `${EMOJIS.getEmoji('INBOX')}`,
             options.staffRoleId || null,
             options.categoryChannelId || null,
             options.namingScheme || null,

@@ -1,4 +1,5 @@
 import { SlashCommandBuilder, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } from 'discord.js';
+import EMOJIS = require('../../../utils/emojis');
 
 export = {
     data: new SlashCommandBuilder()
@@ -49,7 +50,7 @@ export = {
                 .setThumbnail(user.displayAvatarURL({ size: 256 }))
                 .addFields(
                     {
-                        name: '<:nc_download:1586817940295127092> **İndirme Seçenekleri**',
+                        name: `${EMOJIS.getEmoji('DOWNLOAD')} **İndirme Seçenekleri**`,
                         value: [
                             `[PNG](${avatarFormats.png}) • [JPG](${avatarFormats.jpg}) • [WEBP](${avatarFormats.webp})`,
                             avatarFormats.gif ? `• [GIF](${avatarFormats.gif}) 🎬` : ''
@@ -58,7 +59,7 @@ export = {
                     }
                 )
                 .setFooter({ 
-                    text: `<:nc_search:1586389509866786860> ${interaction.user.username} tarafından istendi • ${hasBanner ? '<:nc_palette:1586817900877189283> Banner için butona tıkla!' : '<:nc_sparkle:1586389519609892974> Sadece avatar görüntülenebilir'}`, 
+                    text: `${EMOJIS.getEmoji('SEARCH')} ${interaction.user.username} tarafından istendi • ${hasBanner ? `${EMOJIS.getEmoji('PALETTE')} Banner için butona tıkla!` : `${EMOJIS.getEmoji('SPARKLE')} Sadece avatar görüntülenebilir`}`, 
                     iconURL: interaction.user.displayAvatarURL({ dynamic: true }) 
                 })
                 .setTimestamp();
@@ -77,7 +78,7 @@ export = {
                     .setImage(bannerURL)
                     .setThumbnail(user.displayAvatarURL({ size: 256 }))
                     .setFooter({ 
-                        text: `<:nc_palette:1586817900877189283> ${interaction.user.username} tarafından görüntüleniyor • Nitro özelliği`, 
+                        text: `${EMOJIS.getEmoji('PALETTE')} ${interaction.user.username} tarafından görüntüleniyor • Nitro özelliği`, 
                         iconURL: interaction.user.displayAvatarURL({ dynamic: true }) 
                     })
                     .setTimestamp();

@@ -1,4 +1,5 @@
 import db = require('./databaseHandler');
+import EMOJIS = require('../utils/emojis');
 
 class StatsHandler {
     client!: any;
@@ -56,8 +57,8 @@ class StatsHandler {
             const totalCount = guild.memberCount;
 
             const categoryChannel = guild.channels.cache.get(data.category_id);
-            if (categoryChannel && categoryChannel.name !== '<:nc_chart:1586389423766118411> Sunucu İstatistikleri') {
-                await categoryChannel.setName('<:nc_chart:1586389423766118411> Sunucu İstatistikleri').catch(() => {});
+            if (categoryChannel && categoryChannel.name !== `${EMOJIS.getEmoji('CHART')} Sunucu İstatistikleri`) {
+                await categoryChannel.setName(`${EMOJIS.getEmoji('CHART')} Sunucu İstatistikleri`).catch(() => {});
             }
 
             const memberChannel = guild.channels.cache.get(data.member_channel_id);
@@ -67,7 +68,7 @@ class StatsHandler {
 
             const statusChannel = guild.channels.cache.get(data.status_channel_id);
             if (statusChannel) {
-                await statusChannel.setName(`<:nc_dot_green:1586389435451445310> ${onlineCount} <:nc_block:1586817930530652272> ${dndCount} 🌙 ${idleCount}`).catch(() => {});
+                await statusChannel.setName(`${EMOJIS.getEmoji('DOT_GREEN')} ${onlineCount} ${EMOJIS.getEmoji('BLOCK')} ${dndCount} 🌙 ${idleCount}`).catch(() => {});
             }
 
         } catch (error: any) {

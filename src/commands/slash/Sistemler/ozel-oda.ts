@@ -34,13 +34,13 @@ export = {
 
                 // Kategori oluştur
                 const category = await guild.channels.create({
-                    name: '<:nc_lock:1586389487762677760> Özel Oda Sistemi',
+                    name: `${EMOJIS.getEmoji('LOCK')} Özel Oda Sistemi`,
                     type: ChannelType.GuildCategory
                 });
 
                 // Giriş kanalı oluştur
                 const joinChannel = await guild.channels.create({
-                    name: '<:nc_plus:1586395812118663310>Özel Oda Oluştur',
+                    name: `${EMOJIS.getEmoji('PLUS')}Özel Oda Oluştur`,
                     type: ChannelType.GuildVoice,
                     parent: category.id,
                     userLimit: 1

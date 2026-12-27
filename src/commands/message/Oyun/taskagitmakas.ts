@@ -65,7 +65,7 @@ export = {
                     (userChoice === 'kağıt' && botChoice === 'taş') ||
                     (userChoice === 'makas' && botChoice === 'kağıt')
                 ) {
-                    result = '<:nc_party:1586389501301756083> **KAZANDIN!**';
+                    result = `${EMOJIS.getEmoji('PARTY')} **KAZANDIN!**`;
                     resultColor = '#2ECC71';
                 } else {
                     result = '😢 **KAYBETTİN!**';

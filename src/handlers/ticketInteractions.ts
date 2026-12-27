@@ -432,7 +432,7 @@ export = {
 .content{color:#dcddde}
 .attach{color:#00b0f4;font-size:12px}
 </style></head><body>
-<div class="header"><h1><:nc_ticket:1586389528912863255> Ticket #${String(ticket.ticket_number).padStart(4, '0')}</h1>
+<div class="header"><h1>${EMOJIS.getEmoji('TICKET')} Ticket #${String(ticket.ticket_number).padStart(4, '0')}</h1>
 <p>Sunucu: ${guild.name}</p><p>Açan: ${ticket.user_id}</p>
 <p>Toplam Mesaj: ${messages.length}</p></div>${rows}</body></html>`;
     },

@@ -147,7 +147,7 @@ export = {
                 .setDescription(`Seçili veritabanının dosya boyutu, tablo sayısı ve genel konfigürasyon detayları.`)
                 .addFields(
                     {
-                        name: '<:nc_box:1586817887836831806> Tüm Database Dosya Boyutları',
+                        name: `${EMOJIS.getEmoji('BOX')} Tüm Database Dosya Boyutları`,
                         value: allDbSizes,
                         inline: false
                     },

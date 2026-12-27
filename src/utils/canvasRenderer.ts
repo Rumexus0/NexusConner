@@ -7,6 +7,7 @@
 
 import { createCanvas, loadImage, GlobalFonts, type SKRSContext2D, type Image } from '@napi-rs/canvas';
 import path = require('path');
+import EMOJIS = require('./emojis');
 
 const AVATAR_CACHE_TTL_MS = 5 * 60 * 1000;
 const AVATAR_CACHE_MAX = 100;
@@ -72,7 +73,7 @@ const LEADERBOARD_THEMES: Record<number | string, LeaderboardTheme> = {
         glow: 'rgba(226, 163, 54, 0.45)',
         bgGradient: ['#241D10', '#141009'],
         text: '#F5C045',
-        badgeIcon: '<:nc_crown:1586519860618207252>',
+        badgeIcon: `${EMOJIS.getEmoji('CROWN')}`,
         isCrown: true
     },
     2: {
@@ -276,7 +277,7 @@ async function renderLeaderboard({
     // Üst Taç Simgesi
     ctx.textAlign = 'center';
     ctx.font = '30px "Segoe UI Emoji", Arial';
-    ctx.fillText('<:nc_crown:1586519860618207252>', WIDTH / 2, 48);
+    ctx.fillText(`${EMOJIS.getEmoji('CROWN')}`, WIDTH / 2, 48);
 
     // Sol & Sağ İkon Butonları
     // Sol İkon (Mesaj Kabarcığı / Mik)
@@ -293,7 +294,7 @@ async function renderLeaderboard({
 
     ctx.font = '24px "Segoe UI Emoji", Arial';
     ctx.textAlign = 'center';
-    ctx.fillText(isVoice ? '<:nc_voice:1586389554548576348>' : '<:nc_chat:1586389426311929938>', 142, 90);
+    ctx.fillText(isVoice ? `${EMOJIS.getEmoji('VOICE')}` : `${EMOJIS.getEmoji('CHAT')}`, 142, 90);
 
     // Sağ İkon (Şimşek)
     ctx.save();
@@ -308,7 +309,7 @@ async function renderLeaderboard({
     ctx.restore();
 
     ctx.font = '24px "Segoe UI Emoji", Arial';
-    ctx.fillText('<:nc_bolt:1586389414660018260>', WIDTH - 142, 90);
+    ctx.fillText(`${EMOJIS.getEmoji('BOLT')}`, WIDTH - 142, 90);
 
     // Başlık Metni ("MESAJ TOP")
     const titleParts = title.trim().split(' ');
@@ -440,7 +441,7 @@ async function renderLeaderboard({
         // İkon (Sağ Taraf)
         ctx.font = '24px "Segoe UI Emoji", Arial';
         ctx.textAlign = 'right';
-        ctx.fillText(isVoice ? '<:nc_voice:1586389554548576348>' : '<:nc_chat:1586389426311929938>', rightX, centerY + 7);
+        ctx.fillText(isVoice ? `${EMOJIS.getEmoji('VOICE')}` : `${EMOJIS.getEmoji('CHAT')}`, rightX, centerY + 7);
 
         // Sayı (İkonun solunda)
         const valX = rightX - 40;
@@ -477,7 +478,7 @@ async function renderLeaderboard({
     // Orta İkon
     ctx.textAlign = 'center';
     ctx.font = '20px "Segoe UI Emoji", Arial';
-    ctx.fillText(isVoice ? '<:nc_voice:1586389554548576348>' : '<:nc_chat:1586389426311929938>', WIDTH / 2, footerY + 2);
+    ctx.fillText(isVoice ? `${EMOJIS.getEmoji('VOICE')}` : `${EMOJIS.getEmoji('CHAT')}`, WIDTH / 2, footerY + 2);
 
     // Sağ: Tarih & Saat
     const now = new Date();
@@ -489,7 +490,7 @@ async function renderLeaderboard({
     ctx.textAlign = 'right';
     ctx.font = '13px Arial';
     ctx.fillStyle = '#72767D';
-    ctx.fillText(`<:nc_calendar:1586389420800745574> ${dateStr}  |  <:nc_clock:1586389429524631724> ${timeStr}`, WIDTH - PADDING_X - 10, footerY);
+    ctx.fillText(`${EMOJIS.getEmoji('CALENDAR')} ${dateStr}  |  ${EMOJIS.getEmoji('CLOCK')} ${timeStr}`, WIDTH - PADDING_X - 10, footerY);
 
     return canvas.encode('png');
 }
@@ -607,7 +608,7 @@ async function renderUserStatsCard({
 
     ctx.font = '18px "Segoe UI Emoji", Arial';
     ctx.textAlign = 'center';
-    ctx.fillText(isVoice ? '<:nc_voice:1586389554548576348>' : '<:nc_chat:1586389426311929938>', rightX - 146, topY + 53);
+    ctx.fillText(isVoice ? `${EMOJIS.getEmoji('VOICE')}` : `${EMOJIS.getEmoji('CHAT')}`, rightX - 146, topY + 53);
 
     // Type Label ("MESAJ" / "SES")
     ctx.font = 'bold 15px Arial';
@@ -639,7 +640,7 @@ async function renderUserStatsCard({
     // Üst Taç Ayırıcı İkonu ("── 👑 ──")
     ctx.textAlign = 'center';
     ctx.font = '22px "Segoe UI Emoji", Arial';
-    ctx.fillText('<:nc_crown:1586519860618207252>', WIDTH / 2, midY + 25);
+    ctx.fillText(`${EMOJIS.getEmoji('CROWN')}`, WIDTH / 2, midY + 25);
 
     // Taç Yanındaki Çizgiler & Noktalar
     ctx.strokeStyle = 'rgba(139, 92, 246, 0.35)';
@@ -654,9 +655,9 @@ async function renderUserStatsCard({
     // 3 Kolon Hesaplaması
     const colW = midW / 3;
     const cols = [
-        { icon: '<:nc_clock:1586389429524631724>', title: 'TÜM ZAMANLAR', data: stats.total, ref: stats.total.value || 1 },
-        { icon: '<:nc_calendar:1586389420800745574>', title: 'SON 30 GÜN',   data: stats.day30, ref: stats.total.value || 1 },
-        { icon: '<:nc_calendar:1586389420800745574>', title: 'SON 7 GÜN',    data: stats.day7,  ref: stats.total.value || 1 }
+        { icon: `${EMOJIS.getEmoji('CLOCK')}`, title: 'TÜM ZAMANLAR', data: stats.total, ref: stats.total.value || 1 },
+        { icon: `${EMOJIS.getEmoji('CALENDAR')}`, title: 'SON 30 GÜN',   data: stats.day30, ref: stats.total.value || 1 },
+        { icon: `${EMOJIS.getEmoji('CALENDAR')}`, title: 'SON 7 GÜN',    data: stats.day7,  ref: stats.total.value || 1 }
     ];
 
     for (let i = 0; i < cols.length; i++) {
@@ -782,7 +783,7 @@ async function renderUserStatsCard({
 
     ctx.font = '18px "Segoe UI Emoji", Arial';
     ctx.textAlign = 'center';
-    ctx.fillText(isVoice ? '<:nc_voice:1586389554548576348>' : '<:nc_chat:1586389426311929938>', WIDTH / 2, footCenterY + 6);
+    ctx.fillText(isVoice ? `${EMOJIS.getEmoji('VOICE')}` : `${EMOJIS.getEmoji('CHAT')}`, WIDTH / 2, footCenterY + 6);
 
     // Sağ: Son Güncelleme Tarihi
     const now = new Date();
@@ -793,7 +794,7 @@ async function renderUserStatsCard({
     ctx.textAlign = 'right';
     ctx.font = '13px Arial';
     ctx.fillStyle = '#9CA3AF';
-    ctx.fillText(`<:nc_calendar:1586389420800745574>  Son güncelleme: ${dateStr}`, PADDING_X + footW - 25, footCenterY + 4);
+    ctx.fillText(`${EMOJIS.getEmoji('CALENDAR')}  Son güncelleme: ${dateStr}`, PADDING_X + footW - 25, footCenterY + 4);
 
     return canvas.encode('png');
 }

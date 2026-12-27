@@ -51,7 +51,7 @@ export = {
                 }
                 
                 const channel = message.guild.channels.cache.get(currentLog.log_channel_id);
-                const channelExists = channel ? '<:nc_success:1586389522743164950> Aktif' : '<:nc_error:1586389445400076321> Kanal bulunamadı';
+                const channelExists = channel ? `${EMOJIS.getEmoji('SUCCESS')} Aktif` : `${EMOJIS.getEmoji('ERROR')} Kanal bulunamadı`;
                 
                 const infoEmbed = new EmbedBuilder()
                     .setColor('#5865F2')

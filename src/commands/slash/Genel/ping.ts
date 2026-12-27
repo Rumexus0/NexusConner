@@ -1,4 +1,5 @@
 import { SlashCommandBuilder } from 'discord.js';
+import EMOJIS = require('../../../utils/emojis');
 
 export = {
     data: new SlashCommandBuilder().setIntegrationTypes([0, 1]).setContexts([0, 1, 2])
@@ -13,6 +14,6 @@ export = {
         const ping = message.createdTimestamp - interaction.createdTimestamp;
         
         // Mesajı güncelle
-        await interaction.editReply(`<:nc_ping:1586817877871431770> Pong! \n<:nc_signal:1586817881113632798> Bot Gecikmesi: ${ping}ms \n💓 API Gecikmesi: ${interaction.client.ws.ping}ms`);
+        await interaction.editReply(`${EMOJIS.getEmoji('PING')} Pong! \n${EMOJIS.getEmoji('SIGNAL')} Bot Gecikmesi: ${ping}ms \n💓 API Gecikmesi: ${interaction.client.ws.ping}ms`);
     },
 };

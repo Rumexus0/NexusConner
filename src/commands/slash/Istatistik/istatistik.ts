@@ -34,7 +34,7 @@ export = {
 
                 // Kategori Oluştur
                 const category = await guild.channels.create({
-                    name: '<:nc_chart:1586389423766118411> İstatistikler',
+                    name: `${EMOJIS.getEmoji('CHART')} İstatistikler`,
                     type: ChannelType.GuildCategory,
                     permissionOverwrites: [
                         {
@@ -53,7 +53,7 @@ export = {
                 });
 
                 const statusChannel = await guild.channels.create({
-                    name: '<:nc_dot_green:1586389435451445310> 0 <:nc_block:1586817930530652272> 0 🌙 0',
+                    name: `${EMOJIS.getEmoji('DOT_GREEN')} 0 ${EMOJIS.getEmoji('BLOCK')} 0 🌙 0`,
                     type: ChannelType.GuildVoice,
                     parent: category.id
                 });

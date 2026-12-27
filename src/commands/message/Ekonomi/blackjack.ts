@@ -193,9 +193,9 @@ export = {
             const playerScoreText = (pValue === 21) ? `[${pValue}]*` : `[${pValue}]`;
 
             let color = '#2B2D31';
-            let statusText = '-# <:nc_dice:1586817933689229494> ~ oyun devam ediyor';
+            let statusText = `-# ${EMOJIS.getEmoji('DICE')} ~ oyun devam ediyor`;
             if (isContinuedGame && !result) {
-                statusText = '-# <:nc_dice:1586817933689229494> ~ önceki oyuna devam ediliyor';
+                statusText = `-# ${EMOJIS.getEmoji('DICE')} ~ önceki oyuna devam ediliyor`;
             }
 
             if (result) {
@@ -203,7 +203,7 @@ export = {
                 else if (result.type === 'lose') { color = '#ED4245'; statusText = result.detail || `-# **${betAmount.toLocaleString()}** ${nexuscoin} kaybettin...`; }
                 else if (result.type === 'tie') { color = '#FEE75C'; statusText = result.detail || `-# Berabere! Bahsin iade edildi.`; }
                 else if (result.type === 'blackjack') { color = '#FFD700'; statusText = result.detail || `-# 🃏 BLACKJACK! **${(betAmount * 2).toLocaleString()}** ${nexuscoin} kazandın!`; }
-                else if (result.type === 'timeout') { color = '#95A5A6'; statusText = result.detail || `**<:nc_stopwatch:1586817920854528171> |** Bu oturumun süresi doldu. Devam etmek için komutu tekrar yazın.`; }
+                else if (result.type === 'timeout') { color = '#95A5A6'; statusText = result.detail || `**${EMOJIS.getEmoji('STOPWATCH')} |** Bu oturumun süresi doldu. Devam etmek için komutu tekrar yazın.`; }
             }
 
             return new EmbedBuilder()
@@ -244,7 +244,7 @@ export = {
             const finalD = calculateHand(dealerHand);
 
             let result;
-            if (playerBusted) { result = { type: 'lose', detail: `-# <:nc_skull:1586817927167086755> ~ **BATTIN!** **${betAmount.toLocaleString()}** ${nexuscoin} kaybettin...` }; }
+            if (playerBusted) { result = { type: 'lose', detail: `-# ${EMOJIS.getEmoji('SKULL')} ~ **BATTIN!** **${betAmount.toLocaleString()}** ${nexuscoin} kaybettin...` }; }
             else if (finalD > 21) { 
                 result = { type: 'win', detail: `-# 🎰 ~ Kurpiyer **BATTI!** **${(betAmount * 2).toLocaleString()}** ${nexuscoin} kazandın!` }; 
                 await pgDb.addBalance(userId, betAmount * 2);
@@ -277,7 +277,7 @@ export = {
                     result = { type: 'blackjack' }; 
                     await pgDb.addBalance(userId, betAmount * 2);
                 }
-                else { result = { type: 'lose', detail: `-# <:nc_skull:1586817927167086755> ~ Kurpiyer Blackjack yaptı! **${betAmount.toLocaleString()}** ${nexuscoin} kaybettin...` }; }
+                else { result = { type: 'lose', detail: `-# ${EMOJIS.getEmoji('SKULL')} ~ Kurpiyer Blackjack yaptı! **${betAmount.toLocaleString()}** ${nexuscoin} kaybettin...` }; }
                 await message.channel.send({ embeds: [buildEmbed(true, result)] });
                 return;
             }

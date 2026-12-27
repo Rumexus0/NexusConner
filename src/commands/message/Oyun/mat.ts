@@ -128,7 +128,7 @@ export = {
                     inline: false
                 },
                 {
-                    name: '<:nc_numbers:1586817910767362118> Sembol Tablosu',
+                    name: `${EMOJIS.getEmoji('NUMBERS')} Sembol Tablosu`,
                     value: [
                         '`+` → Toplama',
                         '`-` → Çıkarma',

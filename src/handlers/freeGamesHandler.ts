@@ -1,6 +1,7 @@
 import axios = require('axios');
 import { EmbedBuilder } from 'discord.js';
 import DatabaseHandler = require('./databaseHandler');
+import EMOJIS = require('../utils/emojis');
 
 class FreeGamesHandler {
     client!: any;
@@ -114,7 +115,7 @@ class FreeGamesHandler {
             // Platforma göre renk ve emoji belirle
             let platformColor = '#00ff00';
             let platformName = 'Diğer Platform';
-            let platformEmoji = '<:nc_game:1586389456552726688>';
+            let platformEmoji = `${EMOJIS.getEmoji('GAME')}`;
             
             if (game.platforms.toLowerCase().includes('epic')) {
                 platformColor = '#FFFFFF'; // Epic Games Beyaz/Siyah

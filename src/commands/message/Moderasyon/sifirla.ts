@@ -253,7 +253,7 @@ export = {
                     }
                     message.reply({ content: `${EMOJIS.LOADING} Sunucudaki tüm yasaklamalar kaldırılıyor...` }).then(async (msg: any) => {
                         const bans = await message.guild.bans.fetch();
-                        if (bans.size === 0) return msg.edit({ content: '<:nc_error:1586389445400076321> Sunucuda yasaklı kullanıcı bulunmuyor.' });
+                        if (bans.size === 0) return msg.edit({ content: `${EMOJIS.getEmoji('ERROR')} Sunucuda yasaklı kullanıcı bulunmuyor.` });
                         
                         let count = 0;
                         for (const ban of bans.values()) {

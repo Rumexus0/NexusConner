@@ -1,6 +1,7 @@
 import { Events, EmbedBuilder } from 'discord.js';
 import db = require('../handlers/databaseHandler');
 import webhookLogger = require('../utils/webhookLogger');
+import EMOJIS = require('../utils/emojis');
 
 // Debounce için değişkenler
 const roleUpdateQueue = new Map();
@@ -169,7 +170,7 @@ async function processRoleUpdate(oldMember: any, newMember: any, addedRoles: any
             // Tüm eklenen rolleri liste halinde göster
             const addedRolesList = Array.from(addedRoles.values());
             embed.addFields({
-                name: `<:nc_plus:1586395812118663310> Eklenen Roller (${addedRoles.size})`,
+                name: `${EMOJIS.getEmoji('PLUS')} Eklenen Roller (${addedRoles.size})`,
                 value: addedRolesList.map((role: any) => `${role} (\`${role.name}\`)`).join('\n'),
                 inline: false
             });
@@ -180,7 +181,7 @@ async function processRoleUpdate(oldMember: any, newMember: any, addedRoles: any
             // Tüm kaldırılan rolleri liste halinde göster
             const removedRolesList = Array.from(removedRoles.values());
             embed.addFields({
-                name: `<:nc_minus:1586395815126245430> Kaldırılan Roller (${removedRoles.size})`,
+                name: `${EMOJIS.getEmoji('MINUS')} Kaldırılan Roller (${removedRoles.size})`,
                 value: removedRolesList.map((role: any) => `${role} (\`${role.name}\`)`).join('\n'),
                 inline: false
             });

@@ -5,10 +5,10 @@ import EMOJIS = require('./emojis');
  */
 
 const TIME_RANGES = {
-    '24h': { days: 1, label: '24 Saat', emoji: '<:nc_clock:1586389429524631724>' },
+    '24h': { days: 1, label: '24 Saat', emoji: `${EMOJIS.getEmoji('CLOCK')}` },
     '7d':  { days: 7, label: '7 Gün', emoji: `${EMOJIS.CALENDAR}` },
-    '14d': { days: 14, label: '14 Gün', emoji: '<:nc_calendar:1586389420800745574>' },
-    '30d': { days: 30, label: '30 Gün', emoji: '<:nc_calendar:1586389420800745574>' },
+    '14d': { days: 14, label: '14 Gün', emoji: `${EMOJIS.getEmoji('CALENDAR')}` },
+    '30d': { days: 30, label: '30 Gün', emoji: `${EMOJIS.getEmoji('CALENDAR')}` },
     'all': { days: null, label: 'Tüm Zamanlar', emoji: '♾️' }
 };
 

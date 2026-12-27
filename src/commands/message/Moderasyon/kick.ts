@@ -88,7 +88,7 @@ export = {
                 .setCustomId('kick_settings_menu')
                 .setPlaceholder('⚙️ Kick ayarlarını yapılandırmak için seçin')
                 .addOptions([
-                    { label: 'Kick Gif', description: 'Atma görselini özelleştirir', value: 'set_gif', emoji: '<:nc_image:1586395793990881430>' },
+                    { label: 'Kick Gif', description: 'Atma görselini özelleştirir', value: 'set_gif', emoji: `${EMOJIS.getEmoji('IMAGE')}` },
                     { label: 'Kick Yetkili Rol', description: 'Kick yetkilisi rolünü ayarlar', value: 'set_role', emoji: '<:staff:1521966612226248734>' },
                     { label: 'Kick Log', description: 'Kick log kanalını ayarlar', value: 'set_log', emoji: '<:metin_kanallari:1522213242338934916>' },
                     { label: 'Kick Limit', description: 'Sunucudaki kick limitini ayarlar', value: 'set_limit', emoji: '<:timer:1521966586091667646>' }
@@ -242,7 +242,7 @@ export = {
                             db.updateKickSetting(guild.id, 'kick_limit', limitVal);
                             db.updateKickSetting(guild.id, 'kick_limit_duration', durationSeconds);
                             
-                            await submit.reply({ content: `<:nc_success:1586389522743164950> Kick limiti **${limitVal === 0 ? 'kapatıldı' : `${limitVal} kick / ${durValStr} olarak ayarlandı`}**!`, flags: MessageFlags.Ephemeral });
+                            await submit.reply({ content: `${EMOJIS.getEmoji('SUCCESS')} Kick limiti **${limitVal === 0 ? 'kapatıldı' : `${limitVal} kick / ${durValStr} olarak ayarlandı`}**!`, flags: MessageFlags.Ephemeral });
                             await msg.edit({ embeds: [buildEmbed()] }).catch(() => { });
                         } catch (e) { }
                         break;
@@ -273,8 +273,8 @@ export = {
         }
 
         // Korumalar
-        if (target.id === message.author.id) return message.reply({ content: '<:nc_error:1586389445400076321> Kendini atamazsın!' });
-        if (target.id === guild.members.me.id) return message.reply({ content: '<:nc_error:1586389445400076321> Beni atamazsın!' });
+        if (target.id === message.author.id) return message.reply({ content: `${EMOJIS.getEmoji('ERROR')} Kendini atamazsın!` });
+        if (target.id === guild.members.me.id) return message.reply({ content: `${EMOJIS.getEmoji('ERROR')} Beni atamazsın!` });
         if (target.roles.highest.position >= member.roles.highest.position && message.author.id !== guild.ownerId) {
             return message.reply({ content: `${EMOJIS.ERROR} Senden üstün veya aynı yetkide birini atamazsın!` });
         }

@@ -1,6 +1,7 @@
 import { Events, EmbedBuilder } from 'discord.js';
 import db = require('../handlers/databaseHandler');
 import webhookLogger = require('../utils/webhookLogger');
+import EMOJIS = require('../utils/emojis');
 
 export = {
     name: Events.PresenceUpdate,
@@ -20,7 +21,7 @@ export = {
                 // İsim (Username) Değişikliği
                 if (oldPresence.user.username !== newPresence.user.username) {
                     changes.push({
-                        name: '<:nc_user:1586389548668293280> Kullanıcı Adı Değişikliği (Presence)',
+                        name: `${EMOJIS.getEmoji('USER')} Kullanıcı Adı Değişikliği (Presence)`,
                         value: `**Eski:** \`${oldPresence.user.username}\`\n**Yeni:** \`${newPresence.user.username}\``
                     });
                 }
@@ -31,8 +32,8 @@ export = {
                     const newAvatar = newPresence.user.avatarURL({ dynamic: true }) || 'Yok';
                     
                     changes.push({
-                        name: '<:nc_image:1586395793990881430> Avatar Değişikliği (Presence)',
-                        value: `[Eski Avatar](${oldAvatar}) <:nc_right:1586395808801095701> [Yeni Avatar](${newAvatar})`
+                        name: `${EMOJIS.getEmoji('IMAGE')} Avatar Değişikliği (Presence)`,
+                        value: `[Eski Avatar](${oldAvatar}) ${EMOJIS.getEmoji('RIGHT')} [Yeni Avatar](${newAvatar})`
                     });
                 }
             }

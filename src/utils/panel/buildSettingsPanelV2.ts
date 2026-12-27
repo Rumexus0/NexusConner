@@ -69,7 +69,7 @@ function buildSettingsPanel(guild: any, user: any, filter = 'all') {
 
     // ─── BAŞLIK ───
     container.addTextDisplayComponents(
-        new TextDisplayBuilder().setContent(`## <:nc_settings:1586389513272295495> ${guild.name} — Ayarlar`)
+        new TextDisplayBuilder().setContent(`## ${EMOJIS.getEmoji('SETTINGS')} ${guild.name} — Ayarlar`)
     );
 
     container.addSeparatorComponents(
@@ -84,7 +84,7 @@ function buildSettingsPanel(guild: any, user: any, filter = 'all') {
     } else {
         for (const def of defs) {
             const isEnabled = !!settings[def.key];
-            const statusIcon = isEnabled ? '<:nc_success:1586389522743164950>' : '<:nc_error:1586389445400076321>';
+            const statusIcon = isEnabled ? `${EMOJIS.getEmoji('SUCCESS')}` : `${EMOJIS.getEmoji('ERROR')}`;
 
             let label = `${statusIcon} **${def.label}**`;
             if (def.valueKey && isEnabled) {
@@ -217,16 +217,16 @@ function buildSystemCategoryPanel(guild: any, user: any, category: string) {
         case 'genel': {
             const settings = db.getGuildSettings(guildId);
             const lines = [
-                `${EMOJIS.EDIT} **Prefix:** ${settings.prefix_enabled ? `<:nc_success:1586389522743164950> Aktif — \`${settings.prefix_value || '.'}\`` : `${EMOJIS.ERROR} Deaktif`}`,
-                `${EMOJIS.TARGET} **Üye Hedef:** ${settings.member_goal_enabled ? `<:nc_success:1586389522743164950> Aktif — \`${settings.member_goal_value}\`` : `${EMOJIS.ERROR} Deaktif`}`,
+                `${EMOJIS.EDIT} **Prefix:** ${settings.prefix_enabled ? `${EMOJIS.getEmoji('SUCCESS')} Aktif — \`${settings.prefix_value || '.'}\`` : `${EMOJIS.ERROR} Deaktif`}`,
+                `${EMOJIS.TARGET} **Üye Hedef:** ${settings.member_goal_enabled ? `${EMOJIS.getEmoji('SUCCESS')} Aktif — \`${settings.member_goal_value}\`` : `${EMOJIS.ERROR} Deaktif`}`,
                 `${EMOJIS.EDIT} **İsim Düzeltme:** ${settings.nickname_fix_enabled ? `${EMOJIS.SUCCESS} Aktif` : `${EMOJIS.ERROR} Deaktif`}`,
-                `${EMOJIS.BOT} **Oto Rol:** ${settings.auto_role_enabled ? `<:nc_success:1586389522743164950> Aktif — ${settings.auto_role_id ? `<@&${settings.auto_role_id}>` : '\`Atanmamış\`'}` : `${EMOJIS.ERROR} Deaktif`}`,
+                `${EMOJIS.BOT} **Oto Rol:** ${settings.auto_role_enabled ? `${EMOJIS.getEmoji('SUCCESS')} Aktif — ${settings.auto_role_id ? `<@&${settings.auto_role_id}>` : '\`Atanmamış\`'}` : `${EMOJIS.ERROR} Deaktif`}`,
             ];
             container.addTextDisplayComponents(
                 new TextDisplayBuilder().setContent(lines.join('\n'))
             );
             container.addTextDisplayComponents(
-                new TextDisplayBuilder().setContent('> <:nc_idea:1586389468200308737> *Bu ayarlar ana ayarlar panelinden yönetilebilir.*')
+                new TextDisplayBuilder().setContent(`> ${EMOJIS.getEmoji('IDEA')} *Bu ayarlar ana ayarlar panelinden yönetilebilir.*`)
             );
             break;
         }
@@ -586,11 +586,11 @@ function buildBannedListPanel(guild: any, user: any, type: string, selectedCmdNa
     
     if (type === 'channels') {
         isEnabled = settings.banned_channels_enabled;
-        title = '<:nc_block:1586817930530652272> Yasaklı Kanallar';
+        title = `${EMOJIS.getEmoji('BLOCK')} Yasaklı Kanallar`;
         try { list = JSON.parse(settings.banned_channel_ids || '[]'); } catch (e) {}
     } else {
         isEnabled = settings.banned_commands_enabled;
-        title = '<:nc_block:1586817930530652272> Yasaklı Komutlar';
+        title = `${EMOJIS.getEmoji('BLOCK')} Yasaklı Komutlar`;
         // /komut-ayarla sistemi ile entegrasyon: Yasaklı komutlar artık command_settings tablosunda enabled=0 olanlardır.
         const commandSettings = db.getAllCommandSettings(guildId);
         list = commandSettings.filter((cmd: any) => cmd.enabled === 0).map((cmd: any) => ({
@@ -623,7 +623,7 @@ function buildBannedListPanel(guild: any, user: any, type: string, selectedCmdNa
         if (!cmdData) return buildBannedListPanel(guild, user, 'cmds');
         
         container.addTextDisplayComponents(
-            new TextDisplayBuilder().setContent(`### <:nc_settings:1586389513272295495> \`/${selectedCmdName}\` Komutu\n**Durum:** <:nc_block:1586817930530652272> Yasaklı (Devre Dışı)\n\n> Bu komutu yasaklılar listesinden kaldırmak için aşağıdaki butonu kullanabilirsiniz.\n> Daha detaylı kanal/rol ayarları için \`/komut-ayarla\` komutunu kullanabilirsiniz.`)
+            new TextDisplayBuilder().setContent(`### ${EMOJIS.getEmoji('SETTINGS')} \`/${selectedCmdName}\` Komutu\n**Durum:** ${EMOJIS.getEmoji('BLOCK')} Yasaklı (Devre Dışı)\n\n> Bu komutu yasaklılar listesinden kaldırmak için aşağıdaki butonu kullanabilirsiniz.\n> Daha detaylı kanal/rol ayarları için \`/komut-ayarla\` komutunu kullanabilirsiniz.`)
         );
         
         const bottomRow = new ActionRowBuilder<any>().addComponents(
@@ -657,12 +657,12 @@ function buildBannedListPanel(guild: any, user: any, type: string, selectedCmdNa
             let exemptRoles = [];
             try { exemptRoles = JSON.parse(settings.banned_channel_exempt_roles || '[]'); } catch (e) {}
             if (exemptRoles.length > 0) {
-                exemptRolesText = `\n\n### <:nc_shield:1586389516501909554> Muaf Roller:\n` + exemptRoles.map((id: any) => `<@&${id}>`).join('\n');
+                exemptRolesText = `\n\n### ${EMOJIS.getEmoji('SHIELD')} Muaf Roller:\n` + exemptRoles.map((id: any) => `<@&${id}>`).join('\n');
             } else {
-                exemptRolesText = `\n\n### <:nc_shield:1586389516501909554> Muaf Roller:\n> *Muaf rol ayarlanmamış.*`;
+                exemptRolesText = `\n\n### ${EMOJIS.getEmoji('SHIELD')} Muaf Roller:\n> *Muaf rol ayarlanmamış.*`;
             }
         } else {
-            listText = list.map((cmd: any) => `<:nc_block:1586817930530652272> \`/${cmd.name}\` — Devre Dışı`).join('\n');
+            listText = list.map((cmd: any) => `${EMOJIS.getEmoji('BLOCK')} \`/${cmd.name}\` — Devre Dışı`).join('\n');
         }
     }
     
@@ -756,7 +756,7 @@ function buildNicknameFixPanel(guild: any, user: any, selectedUsers: string[] = 
     const container = new ContainerBuilder();
     
     container.addTextDisplayComponents(
-        new TextDisplayBuilder().setContent(`## <:nc_edit:1586389441751031899> İsim Düzeltme (Takma Ad Sıfırlama)`)
+        new TextDisplayBuilder().setContent(`## ${EMOJIS.getEmoji('EDIT')} İsim Düzeltme (Takma Ad Sıfırlama)`)
     );
 
     container.addSeparatorComponents(
@@ -779,7 +779,7 @@ function buildNicknameFixPanel(guild: any, user: any, selectedUsers: string[] = 
     // Seçilenler bilgisi
     if (selectedUsers && selectedUsers.length > 0) {
         container.addTextDisplayComponents(
-            new TextDisplayBuilder().setContent(`\n> <:nc_target:1586389526111330527> Seçilen kullanıcı sayısı: **${selectedUsers.length}**`)
+            new TextDisplayBuilder().setContent(`\n> ${EMOJIS.getEmoji('TARGET')} Seçilen kullanıcı sayısı: **${selectedUsers.length}**`)
         );
     }
 

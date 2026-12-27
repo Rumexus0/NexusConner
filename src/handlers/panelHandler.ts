@@ -857,7 +857,7 @@ async function handleButton(interaction: any, customId: any) {
         const resultEmbed = new EmbedBuilder()
             .setColor(0x2ECC71)
             .setTitle('✅ Seçili Takma Adlar Sıfırlandı')
-            .setDescription(`**${resetCount}** kullanıcının ismi orijinaline döndürüldü.\n${failCount > 0 ? `<:nc_warn:1586389557107101698> **${failCount}** kullanıcı atlandı (Botun yetkisi yetmiyor veya ismi zaten yok).` : ''}`);
+            .setDescription(`**${resetCount}** kullanıcının ismi orijinaline döndürüldü.\n${failCount > 0 ? `${EMOJIS.getEmoji('WARN')} **${failCount}** kullanıcı atlandı (Botun yetkisi yetmiyor veya ismi zaten yok).` : ''}`);
 
         const row = new ActionRowBuilder<any>().addComponents(
             new ButtonBuilder()
@@ -1050,7 +1050,7 @@ async function handleButton(interaction: any, customId: any) {
         await interaction.deferUpdate();
         try {
             const category = await guild.channels.create({
-                name: '<:nc_list:1586389478086541334> Sunucu Logları',
+                name: `${EMOJIS.getEmoji('LIST')} Sunucu Logları`,
                 type: 4, // GuildCategory
                 permissionOverwrites: [
                     { id: guild.roles.everyone.id, deny: [PermissionFlagsBits.ViewChannel] }
@@ -1246,7 +1246,7 @@ async function handleButton(interaction: any, customId: any) {
         const resultEmbed = new EmbedBuilder()
             .setColor(0x2ECC71)
             .setTitle('✅ Takma Adlar Sıfırlandı')
-            .setDescription(`**${resetCount}** üyenin takma adı sıfırlandı.${failCount > 0 ? `\n<:nc_error:1586389445400076321> **${failCount}** üye sıfırlanamadı (yetki eksikliği).` : ''}`)
+            .setDescription(`**${resetCount}** üyenin takma adı sıfırlandı.${failCount > 0 ? `\n${EMOJIS.getEmoji('ERROR')} **${failCount}** üye sıfırlanamadı (yetki eksikliği).` : ''}`)
             .setTimestamp();
 
         // Ana panele dön butonu

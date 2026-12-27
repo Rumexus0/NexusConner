@@ -61,7 +61,7 @@ export = {
                 const totalPerms = Object.keys(PermissionsBitField.Flags).length;
                 const allowedPerms = role.permissions.toArray().length;
                 const deniedPerms = totalPerms - allowedPerms;
-                permsDisplay = `<:nc_dot_green:1586389435451445310> ${allowedPerms} 🔘 ${deniedPerms}`;
+                permsDisplay = `${EMOJIS.getEmoji('DOT_GREEN')} ${allowedPerms} 🔘 ${deniedPerms}`;
             }
 
             // Üye İstatistikleri
@@ -72,7 +72,7 @@ export = {
             const bots = role.members.filter((m: any) => m.user.bot).size;
             const inVoice = role.members.filter((m: any) => m.voice.channelId).size;
 
-            const memberStats = `🫂 ${memberCount} <:nc_dot_green:1586389435451445310> ${online} <:nc_dot_yellow:1586395818120970260> ${idle} <:nc_dot_red:1586389438551040093> ${dnd} ⚪ ${offline} <:nc_bot:1586389417709539438> ${bots} <:nc_voice:1586389554548576348> ${inVoice}`;
+            const memberStats = `🫂 ${memberCount} ${EMOJIS.getEmoji('DOT_GREEN')} ${online} ${EMOJIS.getEmoji('DOT_YELLOW')} ${idle} ${EMOJIS.getEmoji('DOT_RED')} ${dnd} ⚪ ${offline} ${EMOJIS.getEmoji('BOT')} ${bots} ${EMOJIS.getEmoji('VOICE')} ${inVoice}`;
 
             const infoEmbed = new EmbedBuilder()
                 .setColor(role.color || 0x2B2D31)
@@ -106,9 +106,9 @@ export = {
             .setPlaceholder('⚙️ İşlemler')
             .addOptions([
                 { label: 'Rolü Sil', value: 'delete', emoji: `${EMOJIS.TRASH}` },
-                { label: 'Rolün Adını Değiştir', value: 'rename', emoji: '<:nc_tag:1586395800223613181>' },
-                { label: 'Rolün Rengini Değiştir', value: 'recolor', emoji: '<:nc_palette:1586817900877189283>' },
-                { label: 'Rolün İkonunu Değiştir', value: 'reicon', emoji: '<:nc_image:1586395793990881430>' },
+                { label: 'Rolün Adını Değiştir', value: 'rename', emoji: `${EMOJIS.getEmoji('TAG')}` },
+                { label: 'Rolün Rengini Değiştir', value: 'recolor', emoji: `${EMOJIS.getEmoji('PALETTE')}` },
+                { label: 'Rolün İkonunu Değiştir', value: 'reicon', emoji: `${EMOJIS.getEmoji('IMAGE')}` },
                 { label: 'Rolü Herkese Ver', value: 'giveall', emoji: `${EMOJIS.SHIELD}` },
                 { label: 'Rolü Herkesten Al', value: 'removeall', emoji: `${EMOJIS.BAN}` }
             ]);

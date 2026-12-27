@@ -1,5 +1,6 @@
 import Database = require('better-sqlite3');
 import path = require('path');
+import EMOJIS = require('../utils/emojis');
 
 /**
  * Bot tarafı ayar cache sistemi.
@@ -112,7 +113,7 @@ class SettingsCache {
                                     const res = await this.client.hungerGamesManager.startJoinPhase(channel, action.user_id);
                                     if (res?.error) {
                                         console.warn(`[Dashboard Actions] start_hg hatası (${channel.id}): ${res.error}`);
-                                        await channel.send({ content: `<:nc_warn:1586389557107101698> ${res.error}` }).catch(() => {});
+                                        await channel.send({ content: `${EMOJIS.getEmoji('WARN')} ${res.error}` }).catch(() => {});
                                     }
                                 } else {
                                     console.warn(`[Dashboard Actions] start_hg kanal bulunamadı: ${action.channel_id}`);

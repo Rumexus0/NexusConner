@@ -251,7 +251,7 @@ export = {
             const list = active.map((g: any, index: any) => {
                 const endTs = Math.floor(g.end_time / 1000);
                 const entries = giveawayDb.getEntryCount(g.id);
-                return `**#${index + 1}** — ${g.prize} *(ID: ${g.message_id || 'Yükleniyor'})*\n> <:nc_clock:1586389429524631724> <t:${endTs}:R> • <:nc_users:1586389551587266581> ${entries} katılımcı • <:nc_trophy:1586389542284558511> ${g.winner_count} kazanan`;
+                return `**#${index + 1}** — ${g.prize} *(ID: ${g.message_id || 'Yükleniyor'})*\n> ${EMOJIS.getEmoji('CLOCK')} <t:${endTs}:R> • ${EMOJIS.getEmoji('USERS')} ${entries} katılımcı • ${EMOJIS.getEmoji('TROPHY')} ${g.winner_count} kazanan`;
             }).join('\n\n');
 
             const embed = new EmbedBuilder()

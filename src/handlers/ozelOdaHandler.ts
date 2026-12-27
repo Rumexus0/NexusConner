@@ -63,7 +63,7 @@ class OzelOdaHandler {
 
             // Yeni özel oda oluştur
             const voiceChannel = await guild.channels.create({
-                name: `<:nc_lock:1586389487762677760> ${member.displayName}`,
+                name: `${EMOJIS.getEmoji('LOCK')} ${member.displayName}`,
                 type: ChannelType.GuildVoice,
                 parent: ayar.category_id,
                 permissionOverwrites: [
@@ -164,7 +164,7 @@ class OzelOdaHandler {
                     `\`${prefix}v ban&unban <@üye>\` — Üyeyi yasaklar/yasağı kaldırır`,
                     `\`${prefix}v kick <@üye>\` — Üyeyi odadan atar`,
                     `\n${EMOJIS.USERS} **Bulunduğun oda:** ${EMOJIS.VOICE} ${owner}`,
-                    `<:nc_clock:1586389429524631724> **Açılış Tarihi:** <t:${createdAt}:f>`,
+                    `${EMOJIS.getEmoji('CLOCK')} **Açılış Tarihi:** <t:${createdAt}:f>`,
                     `( <t:${createdAt}:R> )`
                 ].join('\n'))
                 .setFooter({ text: `${guild.name} • Özel Oda Sistemi`, iconURL: guild.iconURL() });
@@ -437,7 +437,7 @@ class OzelOdaHandler {
                 return interaction.reply({ content: `${EMOJIS.ERROR} Geçersiz değer! 0-99 arası bir sayı gir.`, flags: 64 });
             }
             await channel.setUserLimit(limitValue).catch(() => {});
-            return interaction.reply({ content: `<:nc_users:1586389551587266581> Kullanıcı limiti **${limitValue === 0 ? 'Limitsiz' : limitValue}** olarak ayarlandı!`, flags: 64 });
+            return interaction.reply({ content: `${EMOJIS.getEmoji('USERS')} Kullanıcı limiti **${limitValue === 0 ? 'Limitsiz' : limitValue}** olarak ayarlandı!`, flags: 64 });
         }
     }
 
@@ -505,7 +505,7 @@ class OzelOdaHandler {
                     const limit = parseInt(args[1]);
                     if (isNaN(limit) || limit < 0 || limit > 99) return message.reply(`${EMOJIS.ERROR} Kullanım: \`.v limit <0-99>\``);
                     await channel.setUserLimit(limit).catch(() => {});
-                    await message.reply(`<:nc_users:1586389551587266581> Kullanıcı limiti **${limit === 0 ? 'Limitsiz' : limit}** olarak ayarlandı!`);
+                    await message.reply(`${EMOJIS.getEmoji('USERS')} Kullanıcı limiti **${limit === 0 ? 'Limitsiz' : limit}** olarak ayarlandı!`);
                     break;
                 }
 
@@ -542,7 +542,7 @@ class OzelOdaHandler {
                 case 'ban': {
                     const targetUser = message.mentions.members.first();
                     if (!targetUser) return message.reply(`${EMOJIS.ERROR} Kullanım: \`.v ban&unban @üye\``);
-                    if (targetUser.id === message.author.id) return message.reply('<:nc_error:1586389445400076321> Kendini yasaklayamazsın!');
+                    if (targetUser.id === message.author.id) return message.reply(`${EMOJIS.getEmoji('ERROR')} Kendini yasaklayamazsın!`);
 
                     const currentPerms = channel.permissionOverwrites.cache.get(targetUser.id);
                     const isBanned = currentPerms?.deny?.has(PermissionFlagsBits.Connect) && currentPerms?.deny?.has(PermissionFlagsBits.ViewChannel);
@@ -567,7 +567,7 @@ class OzelOdaHandler {
                 case 'kick': {
                     const targetUser = message.mentions.members.first();
                     if (!targetUser) return message.reply(`${EMOJIS.ERROR} Kullanım: \`.v kick @üye\``);
-                    if (targetUser.id === message.author.id) return message.reply('<:nc_error:1586389445400076321> Kendini atamazsın!');
+                    if (targetUser.id === message.author.id) return message.reply(`${EMOJIS.getEmoji('ERROR')} Kendini atamazsın!`);
 
                     if (targetUser.voice.channelId === channelId) {
                         await targetUser.voice.disconnect('Özel oda: Atıldı').catch(() => {});

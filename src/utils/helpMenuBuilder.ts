@@ -23,7 +23,7 @@ const CATEGORIES = [
     {
         key: 'main',
         label: 'Ana Sayfa',
-        emoji: '<:nc_home:1586395822856343613>',
+        emoji: `${EMOJIS.getEmoji('HOME')}`,
         description: 'Tüm yardım kategorilerini ve sistem özetlerini gör'
     },
     {

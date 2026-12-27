@@ -80,12 +80,12 @@ export = {
                     let replyText = '';
                     if (message.reference && message.reference.messageId) {
                         const replyUrl = `https://discord.com/channels/${message.guild.id}/${message.channel.id}/${message.reference.messageId}`;
-                        replyText = `\n● <:nc_back:1586395803289784362> [Yanıtlanan Mesaj](${replyUrl})`;
+                        replyText = `\n● ${EMOJIS.getEmoji('BACK')} [Yanıtlanan Mesaj](${replyUrl})`;
                     }
 
                     let rawContent = message.content?.trim() || '';
                     if (rawContent.length === 0 && hasAttachments) {
-                        rawContent = `<:nc_image:1586395793990881430> [Yalnızca Görsel / Dosya Ekli]`;
+                        rawContent = `${EMOJIS.getEmoji('IMAGE')} [Yalnızca Görsel / Dosya Ekli]`;
                     } else if (rawContent.length === 0) {
                         rawContent = `[İçerik Bulunamadı veya Yalnızca Etiket]`;
                     }
@@ -100,7 +100,7 @@ export = {
                         description += `● ${EMOJIS.CHAT} **${dmContent}**\n\n`;
 
                         if (attachmentLinks.length > 0) {
-                            description += `<:nc_image:1586395793990881430> **Silinen Fotoğraf / Ekler (${message.attachments.size}):**\n${attachmentLinks.join('\n')}\n\n`;
+                            description += `${EMOJIS.getEmoji('IMAGE')} **Silinen Fotoğraf / Ekler (${message.attachments.size}):**\n${attachmentLinks.join('\n')}\n\n`;
                         }
 
                         description += `${EMOJIS.INFO} **Mesaj Bilgileri:**\n`;
@@ -134,7 +134,7 @@ export = {
             }
 
             if (content.length === 0 && hasAttachments) {
-                content = '<:nc_image:1586395793990881430> [Yalnızca Görsel / Dosya Ekli]';
+                content = `${EMOJIS.getEmoji('IMAGE')} [Yalnızca Görsel / Dosya Ekli]`;
             }
 
             // Mesaj log kanalını veritabanından al
@@ -176,7 +176,7 @@ export = {
             // Birden fazla ek veya fotoğraf varsa detay alanını ekle
             if (attachmentLinks.length > 0) {
                 embed.addFields({
-                    name: `<:nc_image:1586395793990881430> Silinen Görsel / Ekler (${message.attachments.size})`,
+                    name: `${EMOJIS.getEmoji('IMAGE')} Silinen Görsel / Ekler (${message.attachments.size})`,
                     value: attachmentLinks.join('\n').substring(0, 1024)
                 });
             }

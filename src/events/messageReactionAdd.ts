@@ -1,5 +1,6 @@
 import { Events } from 'discord.js';
 import db = require('../handlers/databaseHandler');
+import EMOJIS = require('../utils/emojis');
 
 export = {
     name: Events.MessageReactionAdd,
@@ -37,9 +38,9 @@ export = {
                         if (logChannel) {
                             let channelName = reaction.message.channel.name;
                             if (reaction.message.channel.parent) {
-                                channelName = `${reaction.message.channel.parent.name} › <:nc_chat:1586389426311929938> ${channelName}`;
+                                channelName = `${reaction.message.channel.parent.name} › ${EMOJIS.getEmoji('CHAT')} ${channelName}`;
                             } else {
-                                channelName = `<:nc_chat:1586389426311929938> ${channelName}`;
+                                channelName = `${EMOJIS.getEmoji('CHAT')} ${channelName}`;
                             }
                             
                             let emojiDisplay = reaction.emoji.id ? `<${reaction.emoji.animated ? 'a' : ''}:${reaction.emoji.name}:${reaction.emoji.id}>` : reaction.emoji.name;

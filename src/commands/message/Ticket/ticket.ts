@@ -53,7 +53,7 @@ export = {
             const target = message.mentions.members.first() || message.guild.members.cache.get(args[1]);
             if (!target) return message.reply(`${EMOJIS.ERROR} Bir kullanıcı etiketleyin.`);
 
-            if (target.id === ticket.user_id) return message.reply('<:nc_error:1586389445400076321> Ticket sahibi çıkarılamaz.');
+            if (target.id === ticket.user_id) return message.reply(`${EMOJIS.getEmoji('ERROR')} Ticket sahibi çıkarılamaz.`);
 
             try {
                 await message.channel.permissionOverwrites.delete(target.id);
@@ -67,7 +67,7 @@ export = {
         // ═══ KAPAT ═══
         else if (sub === 'kapat' || sub === 'close') {
             if (!ticket) return message.reply(`${EMOJIS.ERROR} Bu kanal bir ticket kanalı değil.`);
-            if (ticket.status !== 'open') return message.reply('<:nc_error:1586389445400076321> Bu ticket zaten kapalı.');
+            if (ticket.status !== 'open') return message.reply(`${EMOJIS.getEmoji('ERROR')} Bu ticket zaten kapalı.`);
 
             const reason = args.slice(1).join(' ') || null;
             ticketDb.closeTicket(ticket.id, message.author.id, reason);
@@ -108,7 +108,7 @@ export = {
             if (!newName) return message.reply(`${EMOJIS.ERROR} Yeni bir isim belirtin.`);
             try {
                 await message.channel.setName(newName);
-                message.reply({ embeds: [new EmbedBuilder().setColor('#57F287').setDescription(`<:nc_success:1586389522743164950> Kanal adı **${newName}** olarak değiştirildi.`)] });
+                message.reply({ embeds: [new EmbedBuilder().setColor('#57F287').setDescription(`${EMOJIS.getEmoji('SUCCESS')} Kanal adı **${newName}** olarak değiştirildi.`)] });
             } catch (e) {
                 message.reply(`${EMOJIS.ERROR} İsim değiştirirken hata oluştu.`);
             }
@@ -121,7 +121,7 @@ export = {
             if (!ticket) return message.reply(`${EMOJIS.ERROR} Bu kanal bir ticket kanalı değil.`);
             const category = ticket.category_id ? ticketDb.getCategory(ticket.category_id) : null;
             const participants = ticketDb.getParticipants(ticket.id);
-            const emojis = { low: '<:nc_dot_green:1586389435451445310>', normal: '<:nc_dot_yellow:1586395818120970260>', high: '🟠', urgent: '<:nc_dot_red:1586389438551040093>' };
+            const emojis = { low: `${EMOJIS.getEmoji('DOT_GREEN')}`, normal: `${EMOJIS.getEmoji('DOT_YELLOW')}`, high: '🟠', urgent: `${EMOJIS.getEmoji('DOT_RED')}` };
 
             const embed = new EmbedBuilder()
                 .setColor('#5865F2')
@@ -145,7 +145,7 @@ export = {
                 return message.reply(`${EMOJIS.ERROR} Bu komut için yetkiniz yok.`);
             }
             const openTickets = ticketDb.getAllOpenTickets(message.guild.id);
-            if (openTickets.length === 0) return message.reply('<:nc_list:1586389478086541334> Açık ticket bulunamadı.');
+            if (openTickets.length === 0) return message.reply(`${EMOJIS.getEmoji('LIST')} Açık ticket bulunamadı.`);
 
             const list = openTickets.slice(0, 15).map((t: any) => {
                 return `**#${String(t.ticket_number).padStart(4, '0')}** — <@${t.user_id}> — <#${t.channel_id}>`;

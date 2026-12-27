@@ -1,6 +1,7 @@
 import { Events, EmbedBuilder } from 'discord.js';
 import db = require('../handlers/databaseHandler');
 import webhookLogger = require('../utils/webhookLogger');
+import EMOJIS = require('../utils/emojis');
 
 export = {
     name: Events.UserUpdate,
@@ -36,7 +37,7 @@ export = {
                 
                 changes.push({
                     name: '<:member:1521966645734543570> Avatar Değişikliği',
-                    value: `[Eski Avatar](${oldAvatar}) <:nc_right:1586395808801095701> [Yeni Avatar](${newAvatar})`
+                    value: `[Eski Avatar](${oldAvatar}) ${EMOJIS.getEmoji('RIGHT')} [Yeni Avatar](${newAvatar})`
                 });
             }
 
@@ -47,7 +48,7 @@ export = {
                 
                 changes.push({
                     name: '<:board:1521969761037062355> Banner Değişikliği',
-                    value: `[Eski Banner](${oldBanner}) <:nc_right:1586395808801095701> [Yeni Banner](${newBanner})`
+                    value: `[Eski Banner](${oldBanner}) ${EMOJIS.getEmoji('RIGHT')} [Yeni Banner](${newBanner})`
                 });
             }
 

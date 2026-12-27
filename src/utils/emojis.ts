@@ -6,7 +6,7 @@
  *      .setEmoji() alanlarında render edilir. Embed title/author/footer, modal,
  *      SlashCommandBuilder açıklamaları ve konsol loglarında Unicode emoji korunun.
  */
-export = {
+const EMOJIS = {
     BAN: '<:nc_ban:1586389408523886592>',
     BAN_ID: '1586389408523886592',
     BELL: '<:nc_bell:1586389411749302332>',
@@ -187,3 +187,21 @@ export = {
     HOURGLASS: '<:nc_hourglass:1586817943407431766>',
     HOURGLASS_ID: '1586817943407431766',
 };
+
+const EMOJI_MAP: Record<string, string> = EMOJIS;
+
+/**
+ * Merkezi custom emoji erişim fonksiyonu.
+ * Örnek: getEmoji('UPTIME'), getEmoji('nc_uptime'), getEmoji('ERROR', '❌')
+ */
+function getEmoji(name: string, fallback = ''): string {
+    if (!name) return fallback;
+    const normalized = String(name).trim().toUpperCase().replace(/^NC_/, '');
+    const value = EMOJI_MAP[normalized];
+    if (typeof value === 'string' && value.startsWith('<')) {
+        return value;
+    }
+    return fallback;
+}
+
+export = Object.assign(EMOJIS, { getEmoji });
