@@ -54,7 +54,7 @@ module.exports = {
                         'az yavaş la yetişemiyorum 🏃‍♂️',
                         `oğlum bekle bi saniye ${EMOJIS.CLOCK}`
                     ];
-                    await message.reply(rateLimitResponses[Math.floor(Math.random() * rateLimitResponses.length)]);
+                    await message.reply({ content: rateLimitResponses[Math.floor(Math.random() * rateLimitResponses.length)], noV2: true });
                     return;
                 }
 
@@ -64,14 +64,15 @@ module.exports = {
                         'beynim yandı sonra yaz 🧠',
                         'bi mola vereyim az sonra gelirim ☕'
                     ];
-                    await message.reply(quotaResponses[Math.floor(Math.random() * quotaResponses.length)]);
+                    await message.reply({ content: quotaResponses[Math.floor(Math.random() * quotaResponses.length)], noV2: true });
                     return;
                 }
 
                 if (response.text) {
                     await message.reply({
                         content: response.text,
-                        allowedMentions: { repliedUser: true, parse: [] }
+                        allowedMentions: { repliedUser: true, parse: [] },
+                        noV2: true
                     });
                 }
             }

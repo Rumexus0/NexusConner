@@ -1222,7 +1222,7 @@ module.exports = {
                             'speedrun mı yapıyon kardeşim yavaşla',
                             `olm bot diyoruz ama benim de limitim var sakin ol ${EMOJIS.BOT}`
                         ];
-                        const rateLimitMsg = await message.reply(rateLimitResponses[Math.floor(Math.random() * rateLimitResponses.length)]);
+                        const rateLimitMsg = await message.reply({ content: rateLimitResponses[Math.floor(Math.random() * rateLimitResponses.length)], noV2: true });
                         setTimeout(() => rateLimitMsg.delete().catch(() => { }), 5000);
                         return;
                     }
@@ -1252,7 +1252,7 @@ module.exports = {
                             'bi sigara molası vereyim az sonra gelirim kral 🚬',
                             'olm benim de tatile ihtiyacım var az bekle 🏖️'
                         ];
-                        await message.reply(quotaResponses[Math.floor(Math.random() * quotaResponses.length)]);
+                        await message.reply({ content: quotaResponses[Math.floor(Math.random() * quotaResponses.length)], noV2: true });
                         return;
                     }
 
@@ -1260,13 +1260,15 @@ module.exports = {
                         try {
                             await message.reply({
                                 content: response.text,
-                                allowedMentions: { repliedUser: true, parse: [] }
+                                allowedMentions: { repliedUser: true, parse: [] },
+                                noV2: true
                             });
                         } catch (sendErr) {
                             if (sendErr.code === 50035 || sendErr.message?.includes('REPLIES_CANNOT_REPLY_TO_SYSTEM_MESSAGE')) {
                                 await message.channel.send({
                                     content: response.text,
-                                    allowedMentions: { parse: [] }
+                                    allowedMentions: { parse: [] },
+                                    noV2: true
                                 }).catch(() => {});
                             } else {
                                 throw sendErr;

@@ -543,6 +543,12 @@ function convertToV2(input, ctx = {}) {
             return input;
         }
 
+        // Düz metin (embed/V2 kutusu olmadan) gönderilmesi istenen mesajlar (ör. AI sohbet)
+        if (options.noV2) {
+            delete options.noV2;
+            return options;
+        }
+
         // Halihazırda V2 ise yapısını koru ama temel/eski emojileri yine nc_* ile yükselt
         if (isAlreadyV2(options)) {
             if (options.ephemeral) {
