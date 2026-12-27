@@ -1742,7 +1742,7 @@ class MusicHandler {
 
     _buildSoundcloudFallbackQueries(track: any): string[] {
         const rawTitle = String(track?.title || '')
-            .replace(/[\(\[\{][^\)\]\}]*(official|video|klip|audio|lyric|prod|visualizer|mv|hd|4k)[^\)\]\}]*[\)\]\}]/gi, ' ')
+            .replace(/[\(\[\{][^\)\]\}]*(official|video|klip|audio|lyric|söz|soz|prod|visualizer|mv|hd|4k)[^\)\]\}]*[\)\]\}]/gi, ' ')
             .replace(/\bprod\.?\s*(?:by\s+)?[^\-\(\[\|]+/gi, ' ')
             .replace(/\s*\|\s*.*$/g, ' ')
             .replace(/[^\p{L}\p{N}\s\-]/gu, ' ')
@@ -1753,6 +1753,7 @@ class MusicHandler {
             .replace(/[^\p{L}\p{N}\s]/gu, ' ')
             .replace(/\s+/g, ' ')
             .trim();
+        const isGenericChannel = /lyrics?|music|studio|records|muzik|müzik|production|entertainment|vevo|official|channel|kanal|tv|topic/i.test(rawAuthor);
 
         const queries: string[] = [];
         const add = (q: string) => {
@@ -1760,17 +1761,17 @@ class MusicHandler {
             if (clean.length >= 2 && !queries.includes(clean)) queries.push(clean);
         };
 
-        // 1. Temiz başlık (yazar adı zaten başlıkta geçmiyorsa ekle)
+        // 1. Önce temiz başlık (örn: "UZI - NEON" veya "TAI X KILLOKI - CH DENIM")
         if (rawTitle) {
+            add(rawTitle);
             const normTitle = rawTitle.toLowerCase();
             const authorFirstWord = rawAuthor.split(' ')[0]?.toLowerCase() || '';
-            if (rawAuthor && authorFirstWord.length >= 2 && !normTitle.includes(authorFirstWord)) {
+            if (!isGenericChannel && rawAuthor && authorFirstWord.length >= 2 && !normTitle.includes(authorFirstWord)) {
                 add(`${rawAuthor} ${rawTitle}`);
             }
-            add(rawTitle);
         }
 
-        // 2. "Sanatçı - Şarkı" formatında yalnızca şarkı adı (+ ilk sanatçı kelimesi)
+        // 2. "Sanatçı - Şarkı" formatında sadeleştirilmiş varyasyonlar
         if (rawTitle.includes(' - ')) {
             const parts = rawTitle.split(' - ').map((p) => p.trim()).filter(Boolean);
             if (parts.length >= 2) {
@@ -1785,17 +1786,70 @@ class MusicHandler {
         return queries.slice(0, 3);
     }
 
-    async _streamFromSoundcloud(queue: any, track: any, query: string | string[]): Promise<void> {
+    async _resolveSoundcloudUrls(query: string, targetDurationSec = 0): Promise<string[]> {
+        const { execFile } = require('child_process');
+        const ytdlPath = this._resolveYtdlpPath();
+        return new Promise((resolve) => {
+            execFile(
+                ytdlPath,
+                [`scsearch5:${query}`, '--dump-json', '--flat-playlist', '--no-warnings'],
+                { timeout: 12000, maxBuffer: 4 * 1024 * 1024 },
+                (err: any, stdout: string) => {
+                    if (err || !stdout) return resolve([]);
+                    const urls: string[] = [];
+                    const lines = stdout.trim().split(/\r?\n/);
+                    for (const line of lines) {
+                        try {
+                            const j = JSON.parse(line);
+                            const url = j?.url || j?.webpage_url;
+                            const dur = Number(j?.duration || 0);
+                            if (!url) continue;
+                            // 30 sn'lik SoundCloud Go+ önizlemelerini atla
+                            if (targetDurationSec >= 60 && dur > 0 && dur < 45) continue;
+                            urls.push(url);
+                        } catch {}
+                    }
+                    resolve(urls);
+                }
+            );
+        });
+    }
+
+    async _streamFromSoundcloud(queue: any, track: any, query: string | string[], directUrls?: string[]): Promise<void> {
         if (!queue || queue._destroyed || !queue.audioPlayer) {
             throw new Error('Kuyruk aktif değil');
         }
-        const candidates = (Array.isArray(query) ? query : [query])
-            .map((q) => String(q || '').replace(/[^\p{L}\p{N}\s\-_.]/gu, ' ').replace(/\s+/g, ' ').trim())
-            .filter((q) => q.length >= 2);
-        if (candidates.length === 0) throw new Error('Geçersiz arama sorgusu');
 
-        const activeQuery = candidates[0];
-        const remainingQueries = candidates.slice(1);
+        let urlsToTry = Array.isArray(directUrls) ? [...directUrls] : [];
+        let remainingQueries = Array.isArray(query) ? [...query] : [query];
+        const targetDurSec = track?.durationMs ? Math.round(track.durationMs / 1000) : 0;
+
+        // Eğer doğrudan aday URL listesi yoksa önce scsearch5 ile URL'leri çöz
+        while (urlsToTry.length === 0 && remainingQueries.length > 0) {
+            const nextQuery = String(remainingQueries.shift() || '')
+                .replace(/[^\p{L}\p{N}\s\-_.]/gu, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+            if (nextQuery.length < 2) continue;
+            const found = await this._resolveSoundcloudUrls(nextQuery, targetDurSec);
+            if (found.length > 0) {
+                urlsToTry = found;
+                break;
+            }
+            console.warn(`[Müzik] SoundCloud araması boş döndü: "${nextQuery}"`);
+        }
+
+        if (urlsToTry.length === 0) {
+            queue._streamFailed = true;
+            this._sendEmbed(
+                queue,
+                0xF59E0B,
+                `${EMOJIS.WARN} YouTube bu sunucu IP'sinden doğrulama istiyor (bot engeli) ve SoundCloud'da da çalınabilir eşleşme bulunamadı. Doğrudan YouTube çalmak için Railway Variables'a \`YT_DLP_COOKIES\` tanımlanmalıdır.`
+            );
+            return;
+        }
+
+        const activeUrl = urlsToTry.shift()!;
 
         queue.killProcess();
         queue._streamFailed = false;
@@ -1807,7 +1861,7 @@ class MusicHandler {
         const ytdlPath = this._resolveYtdlpPath();
 
         const ytdlProc = spawn(ytdlPath, [
-            `scsearch1:${activeQuery}`,
+            activeUrl,
             '-f', 'bestaudio/best',
             '-o', '-',
             '-q',
@@ -1834,16 +1888,16 @@ class MusicHandler {
         ytdlProc.on('close', (code: any) => {
             if (queue._destroyed || !queue.currentProcesses.includes(ytdlProc)) return;
             if ((code && code !== 0) || !gotData) {
-                console.warn(`[Müzik] SoundCloud sorgusu sonuç vermedi ("${activeQuery}", kod=${code}): ${ytdlStderr.trim() || 'boş akış'}`);
-                if (remainingQueries.length > 0 && queue.current === track) {
-                    this._streamFromSoundcloud(queue, track, remainingQueries).catch(() => {});
+                console.warn(`[Müzik] SoundCloud adayı atlandı (${activeUrl}, kod=${code}): ${ytdlStderr.trim() || 'boş akış'}`);
+                if ((urlsToTry.length > 0 || remainingQueries.length > 0) && queue.current === track) {
+                    this._streamFromSoundcloud(queue, track, remainingQueries, urlsToTry).catch(() => {});
                     return;
                 }
                 queue._streamFailed = true;
                 this._sendEmbed(
                     queue,
                     0xF59E0B,
-                    `${EMOJIS.WARN} YouTube bu sunucu IP'sinden doğrulama istiyor (bot engeli) ve SoundCloud'da da eşleşme bulunamadı. Doğrudan YouTube çalmak için Railway Variables'a \`YT_DLP_COOKIES\` tanımlanmalıdır.`
+                    `${EMOJIS.WARN} YouTube bu sunucu IP'sinden doğrulama istiyor (bot engeli) ve SoundCloud'da da çalınabilir eşleşme bulunamadı. Doğrudan YouTube çalmak için Railway Variables'a \`YT_DLP_COOKIES\` tanımlanmalıdır.`
                 );
             }
         });
