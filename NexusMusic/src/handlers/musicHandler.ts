@@ -2514,6 +2514,8 @@ class MusicHandler {
             .replace(/\[\s*(?:Clip\s*Officiel|Video\s*Oficial|Video\s*Clip|Music\s*Video)\s*\]/gi, '')
             .replace(/\(\s*(?:Prod\.?|prod\.?|produced by|beat by|mixed by|remix by|edit by)\s*(?:by)?\s*.*?\)/gi, '')
             .replace(/\[\s*(?:Prod\.?|prod\.?|produced by|beat by|mixed by|remix by|edit by)\s*(?:by)?\s*.*?\]/gi, '')
+            // Parantez dışındaki "prod. X", "produced by X", "beat by X" eklerini de temizle
+            .replace(/\s+(?:prod\.?|produced\s+by|beat\s+by|mixed\s+by)\s+[^\-\(\[\|]+$/gi, '')
             .replace(/【.*?】/g, '')
             .replace(/「.*?」/g, '')
             .replace(/『.*?』/g, '')
@@ -2597,6 +2599,18 @@ class MusicHandler {
 
         // 1. Birincil temizlenmiş başlık ve sanatçı
         addCandidate(cleanTitle, cleanArtist, 'Birincil');
+
+        // 1b. Çoklu sanatçı varsa ("TAI X KILLOKI", "A & B", "A, B") ilk/tekil sanatçılarla dene
+        const splitArtists = cleanArtist
+            .split(/\s+(?:x|×|&|and|ve|ft\.?|feat\.?|featuring)\s+|,\s*/i)
+            .map((a) => a.trim())
+            .filter((a) => a.length >= 2 && a.toLowerCase() !== cleanArtist.toLowerCase());
+        for (const singleArtist of splitArtists) {
+            addCandidate(cleanTitle, singleArtist, 'Tekil Sanatçı');
+            if (searchTitle && searchTitle !== cleanTitle) {
+                addCandidate(searchTitle, singleArtist, 'Tekil Sanatçı (Düetsiz)');
+            }
+        }
 
         // 2. Düetsiz/Featsiz sade başlık
         if (searchTitle && searchTitle !== cleanTitle) {
