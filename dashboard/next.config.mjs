@@ -40,7 +40,7 @@ const nextConfig = {
   allowedDevOrigins,
 
   // Native modülleri bundle etme, harici bırak
-  serverExternalPackages: ['better-sqlite3'],
+  serverExternalPackages: ['better-sqlite3', 'youtube-dl-exec'],
 
   // X-Powered-By: Next.js başlığını kaldır (Information Disclosure önlemi)
   poweredByHeader: false,
