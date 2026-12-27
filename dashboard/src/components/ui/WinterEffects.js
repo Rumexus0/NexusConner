@@ -3,10 +3,12 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Lightweight winter atmosphere: canvas snowfall + subtle gliding Santa sleigh silhouette.
- * Respects prefers-reduced-motion and stays strictly pointer-events-none.
+ * Visible, click-through winter overlay:
+ * - Soft twinkling stars
+ * - Parallax glowing snowflakes (60fps canvas)
+ * - Clearly visible Santa sleigh with glowing Rudolph nose + gold trail
  */
-export function WinterEffects({ density = 58, showSanta = true }) {
+export function WinterEffects({ density = 85, showSanta = true }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -33,33 +35,57 @@ export function WinterEffects({ density = 58, showSanta = true }) {
     const flakes = Array.from({ length: density }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: 0.9 + Math.random() * 2.4,
-      vy: 0.35 + Math.random() * 0.95,
-      vx: -0.25 + Math.random() * 0.5,
+      r: 1.4 + Math.random() * 3.2,
+      vy: 0.45 + Math.random() * 1.35,
+      vx: -0.3 + Math.random() * 0.6,
       wobble: Math.random() * Math.PI * 2,
-      wobbleSpeed: 0.008 + Math.random() * 0.018,
-      alpha: 0.22 + Math.random() * 0.55,
+      wobbleSpeed: 0.01 + Math.random() * 0.022,
+      alpha: 0.42 + Math.random() * 0.52,
+    }));
+
+    const stars = Array.from({ length: 42 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * (height * 0.55),
+      r: 0.8 + Math.random() * 1.4,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.015 + Math.random() * 0.025,
     }));
 
     const tick = () => {
       ctx.clearRect(0, 0, width, height);
+
+      // Twinkling stars in upper sky
+      for (const s of stars) {
+        s.phase += s.speed;
+        const a = 0.25 + (Math.sin(s.phase) * 0.5 + 0.5) * 0.65;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 248, 220, ${a})`;
+        ctx.fill();
+      }
+
+      // Soft glowing snowflakes
       for (const f of flakes) {
         f.wobble += f.wobbleSpeed;
         f.y += f.vy;
-        f.x += f.vx + Math.sin(f.wobble) * 0.35;
+        f.x += f.vx + Math.sin(f.wobble) * 0.45;
 
-        if (f.y > height + 6) {
-          f.y = -6;
+        if (f.y > height + 8) {
+          f.y = -8;
           f.x = Math.random() * width;
         }
-        if (f.x > width + 6) f.x = -6;
-        if (f.x < -6) f.x = width + 6;
+        if (f.x > width + 8) f.x = -8;
+        if (f.x < -8) f.x = width + 8;
 
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(226, 242, 255, ${f.alpha})`;
+        ctx.fillStyle = `rgba(235, 246, 255, ${f.alpha})`;
+        ctx.shadowColor = 'rgba(186, 230, 253, 0.75)';
+        ctx.shadowBlur = f.r > 3 ? 6 : 2;
         ctx.fill();
       }
+      ctx.shadowBlur = 0;
+
       rafId = requestAnimationFrame(tick);
     };
     rafId = requestAnimationFrame(tick);
@@ -71,50 +97,70 @@ export function WinterEffects({ density = 58, showSanta = true }) {
   }, [density]);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[1] overflow-hidden" aria-hidden="true">
-      {/* Subtle frost aurora wash */}
+    <div className="pointer-events-none fixed inset-0 z-[25] overflow-hidden" aria-hidden="true">
+      {/* Visible Northern Lights / Holiday Aurora glow */}
       <div
-        className="absolute inset-x-0 top-0 h-[420px] opacity-70"
+        className="absolute inset-x-0 top-0 h-[440px]"
         style={{
           background:
-            'radial-gradient(60% 70% at 20% 0%, rgba(56, 189, 248, 0.12) 0%, transparent 70%), radial-gradient(50% 60% at 85% 5%, rgba(225, 29, 72, 0.08) 0%, transparent 70%), radial-gradient(45% 55% at 55% 0%, rgba(251, 191, 36, 0.05) 0%, transparent 70%)',
+            'radial-gradient(55% 65% at 15% 5%, rgba(56, 189, 248, 0.18) 0%, transparent 70%), radial-gradient(45% 55% at 85% 8%, rgba(225, 29, 72, 0.15) 0%, transparent 70%), radial-gradient(40% 50% at 50% 0%, rgba(251, 191, 36, 0.10) 0%, transparent 70%)',
         }}
       />
 
-      {/* Falling snow canvas */}
+      {/* Snow & stars canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
 
-      {/* Subtle Santa sleigh silhouette gliding across the upper sky */}
+      {/* Clearly visible Santa sleigh gliding across upper sky */}
       {showSanta && (
-        <div className="santa-sleigh-track absolute top-20 left-0 w-44 opacity-25">
-          <svg viewBox="0 0 220 60" fill="none" className="w-full h-auto text-sky-100">
-            {/* Reindeer 2 */}
-            <g transform="translate(152,18)" fill="currentColor">
-              <ellipse cx="18" cy="14" rx="10" ry="5" />
-              <circle cx="28" cy="8" r="4" />
-              <path d="M29 4l4-5M27 4l-2-5M11 18l-2 9M15 19l-1 8M22 18l2 9M25 18l3 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            </g>
-            {/* Reindeer 1 */}
-            <g transform="translate(112,20)" fill="currentColor">
-              <ellipse cx="18" cy="14" rx="10" ry="5" />
-              <circle cx="28" cy="8" r="4" />
-              <path d="M29 4l4-5M27 4l-2-5M11 18l-2 9M15 19l-1 8M22 18l2 9M25 18l3 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            </g>
-            {/* Reins */}
-            <path d="M74 28 Q 96 34 118 30 M74 28 Q 112 36 158 28" stroke="currentColor" strokeWidth="1" opacity="0.7" />
-            {/* Sleigh + Santa */}
-            <g transform="translate(10,16)" fill="currentColor">
-              <path d="M8 28 C14 34, 48 34, 58 26 L62 18 L54 18 L52 24 C46 28, 18 28, 12 22 Z" />
-              <path d="M4 34 L62 34 C68 34, 70 29, 68 26" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" fill="none" />
-              {/* Santa silhouette */}
-              <circle cx="32" cy="10" r="6" />
-              <path d="M26 7 L34 0 L38 7 Z" />
-              <circle cx="34" cy="0" r="2" fill="#fca5a5" />
-              <rect x="24" y="15" width="16" height="12" rx="4" />
-              {/* Gift sack */}
-              <circle cx="17" cy="19" r="7" opacity="0.9" />
-            </g>
-          </svg>
+        <div className="santa-sleigh-track absolute top-[76px] left-0 w-60">
+          <div className="relative">
+            {/* Golden stardust trail */}
+            <div
+              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-24 h-[3px] w-28 rounded-full"
+              style={{
+                background: 'linear-gradient(90deg, transparent 0%, rgba(251, 191, 36, 0.55) 75%, rgba(255, 255, 255, 0.9) 100%)',
+                filter: 'blur(1px)',
+              }}
+            />
+            <svg
+              viewBox="0 0 240 64"
+              fill="none"
+              className="w-full h-auto drop-shadow-[0_0_12px_rgba(255,255,255,0.45)]"
+            >
+              {/* Reindeer 2 (Rudolph with glowing red nose!) */}
+              <g transform="translate(166,18)" fill="#f8fafc">
+                <ellipse cx="18" cy="15" rx="11" ry="5.5" />
+                <circle cx="30" cy="8" r="4.5" />
+                <circle cx="35.5" cy="9" r="2.6" fill="#ff2d55" />
+                <circle cx="35.5" cy="9" r="5" fill="#ff2d55" opacity="0.35" />
+                <path d="M30 4l5-6M28 4l-2-6M10 19l-2 10M15 20l-1 9M22 19l2 10M26 19l3 9" stroke="#f8fafc" strokeWidth="1.9" strokeLinecap="round" />
+              </g>
+              {/* Reindeer 1 */}
+              <g transform="translate(120,20)" fill="#f8fafc">
+                <ellipse cx="18" cy="15" rx="11" ry="5.5" />
+                <circle cx="30" cy="8" r="4.5" />
+                <path d="M30 4l5-6M28 4l-2-6M10 19l-2 10M15 20l-1 9M22 19l2 10M26 19l3 9" stroke="#f8fafc" strokeWidth="1.9" strokeLinecap="round" />
+              </g>
+              {/* Reins */}
+              <path d="M78 29 Q 102 35 128 31 M78 29 Q 120 38 174 29" stroke="#fbbf24" strokeWidth="1.3" opacity="0.85" />
+              {/* Sleigh + Santa */}
+              <g transform="translate(8,14)">
+                {/* Sleigh body */}
+                <path d="M10 30 C16 37, 54 37, 65 28 L70 19 L61 19 L58 26 C52 30, 20 30, 14 23 Z" fill="#e11d48" />
+                {/* Gold runner */}
+                <path d="M4 38 L66 38 C73 38, 76 32, 73 28" stroke="#fbbf24" strokeWidth="2.8" strokeLinecap="round" fill="none" />
+                {/* Gift sack */}
+                <circle cx="20" cy="20" r="8" fill="#d97706" />
+                {/* Santa */}
+                <circle cx="36" cy="11" r="6" fill="#fde68a" />
+                <rect x="28" y="16" width="16" height="13" rx="4" fill="#e11d48" />
+                {/* Santa hat */}
+                <path d="M29 8 L37 0 L43 8 Z" fill="#e11d48" />
+                <rect x="28" y="7" width="16" height="3" rx="1.5" fill="#f8fafc" />
+                <circle cx="37" cy="0" r="2.2" fill="#f8fafc" />
+              </g>
+            </svg>
+          </div>
         </div>
       )}
     </div>

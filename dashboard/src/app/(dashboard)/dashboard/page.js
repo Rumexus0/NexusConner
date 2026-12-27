@@ -88,11 +88,12 @@ export default function DashboardPage() {
   return (
     <>
       <Navbar />
-      <WinterEffects density={52} showSanta />
+      <WinterEffects density={75} showSanta />
       <main
         className="relative z-10 min-h-screen text-[#eaf2f9] pt-14"
         style={{
-          background: 'linear-gradient(180deg, #071019 0%, #0b1622 50%, #08111a 100%)',
+          background:
+            'radial-gradient(ellipse 80% 45% at 50% 0%, #10243a 0%, #091522 50%, #060d15 100%)',
         }}
       >
         <div className="mx-auto max-w-4xl px-6 py-12">

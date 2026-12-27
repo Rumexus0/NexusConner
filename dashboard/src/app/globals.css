@@ -249,27 +249,27 @@ nextjs-portal {
 /* ─── Winter Theme Animations ─── */
 @keyframes santa-glide {
   0% {
-    transform: translate3d(-220px, 14px, 0) scale(0.95);
+    transform: translate3d(-260px, 14px, 0) scale(0.95);
     opacity: 0;
   }
-  8% {
-    opacity: 0.28;
+  6% {
+    opacity: 0.92;
   }
   50% {
-    transform: translate3d(52vw, -10px, 0) scale(1);
-    opacity: 0.28;
+    transform: translate3d(48vw, -8px, 0) scale(1);
+    opacity: 0.95;
   }
-  92% {
-    opacity: 0.28;
+  94% {
+    opacity: 0.92;
   }
   100% {
-    transform: translate3d(calc(100vw + 220px), 12px, 0) scale(0.95);
+    transform: translate3d(calc(100vw + 260px), 12px, 0) scale(0.95);
     opacity: 0;
   }
 }
 
 .santa-sleigh-track {
-  animation: santa-glide 28s linear infinite;
+  animation: santa-glide 20s linear infinite;
   will-change: transform, opacity;
 }
 

@@ -127,11 +127,12 @@ function LandingContent() {
   return (
     <>
       <Navbar />
-      <WinterEffects density={65} showSanta />
+      <WinterEffects density={90} showSanta />
       <main
         className="relative z-10 min-h-screen text-[#eaf2f9] flex flex-col pt-14 selection:bg-sky-400/20 selection:text-sky-100"
         style={{
-          background: 'linear-gradient(180deg, #071019 0%, #0b1622 48%, #08111a 100%)',
+          background:
+            'radial-gradient(ellipse 80% 45% at 50% 0%, #10243a 0%, #091522 50%, #060d15 100%)',
         }}
       >
         {/* ─── Hero Section ─── */}
