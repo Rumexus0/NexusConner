@@ -49,8 +49,8 @@ export = [
                     { name: `${EMOJIS.GAME} Oyun`, value: `${stats.games_played}`, inline: true },
                     { name: `${EMOJIS.TROPHY} Galibiyet`, value: `${stats.wins}`, inline: true },
                     { name: `${EMOJIS.TREND} Win Rate`, value: `%${wr}`, inline: true },
-                    { name: '⚔️ Kill', value: `${stats.kills}`, inline: true },
-                    { name: '💀 Ölüm', value: `${stats.deaths}`, inline: true },
+                    { name: `${EMOJIS.getEmoji('SWORDS')} Kill`, value: `${stats.kills}`, inline: true },
+                    { name: `${EMOJIS.getEmoji('SKULL')} Ölüm`, value: `${stats.deaths}`, inline: true },
                     { name: `${EMOJIS.CHART} K/D`, value: `${kd}`, inline: true },
                     { name: `${EMOJIS.COIN} Kazanç`, value: `${stats.total_earnings.toLocaleString()} ${coin}`, inline: true },
                     { name: `${EMOJIS.FIRE} Seri`, value: `${stats.current_win_streak} (Maks: ${stats.max_win_streak})`, inline: true },
@@ -66,11 +66,11 @@ export = [
         async execute(message: any, args: any) {
             const sortMap: Record<string, string> = { win: 'wins', wins: 'wins', kazanma: 'wins', kill: 'kills', kills: 'kills', oyun: 'games_played', games: 'games_played', kazanç: 'total_earnings', earnings: 'total_earnings' };
             const sort = sortMap[args[0]?.toLowerCase()] || 'wins';
-            const titles: Record<string, string> = { wins: `${EMOJIS.getEmoji('TROPHY')} Kazanma`, kills: '⚔️ Kill', games_played: `${EMOJIS.getEmoji('GAME')} Oyun`, total_earnings: `${EMOJIS.getEmoji('COIN')} Kazanç` };
+            const titles: Record<string, string> = { wins: `${EMOJIS.getEmoji('TROPHY')} Kazanma`, kills: `${EMOJIS.getEmoji('SWORDS')} Kill`, games_played: `${EMOJIS.getEmoji('GAME')} Oyun`, total_earnings: `${EMOJIS.getEmoji('COIN')} Kazanç` };
             const leaders = hgDb.getLeaderboard(message.guild.id, sort, 10);
             if (!leaders.length) return message.reply(`${EMOJIS.CHART} Henüz istatistik yok.`);
 
-            const medals = ['🥇', '🥈', '🥉'];
+            const medals = [`${EMOJIS.getEmoji('MEDAL_GOLD')}`, `${EMOJIS.getEmoji('MEDAL_SILVER')}`, `${EMOJIS.getEmoji('MEDAL_BRONZE')}`];
             const list = leaders.map((l: any, i: any) => `${medals[i] || `**${i + 1}.**`} <@${l.user_id}> — **${l[sort]}**`).join('\n');
             message.channel.send({ embeds: [new EmbedBuilder().setColor('#FF4500').setTitle(`🏹 HG Sıralaması — ${titles[sort]}`).setDescription(list).setTimestamp()] });
         }

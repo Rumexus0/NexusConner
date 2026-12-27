@@ -245,7 +245,7 @@ class HungerGamesManager {
         const teamEmbed = new EmbedBuilder()
             .setColor('#FF4500')
             .setTitle('🏹 AÇLIK OYUNLARI — TAKIMLAR')
-            .setDescription(`🎺 **AÇLIK OYUNLARI BAŞLADI!**\n**${count}** oyuncu, **${teamNum}** takım halinde arenaya girdi!\n\n**🫂 Takımlar:**\n${teamLines.join('\n')}\n\n> *"Şans her zaman sizden yana olsun."*\n${EMOJIS.LOADING} İlk tur birkaç saniye içinde başlayacak...`)
+            .setDescription(`${EMOJIS.getEmoji('HORN')} **AÇLIK OYUNLARI BAŞLADI!**\n**${count}** oyuncu, **${teamNum}** takım halinde arenaya girdi!\n\n**${EMOJIS.getEmoji('HUG')} Takımlar:**\n${teamLines.join('\n')}\n\n> *"Şans her zaman sizden yana olsun."*\n${EMOJIS.LOADING} İlk tur birkaç saniye içinde başlayacak...`)
             .setTimestamp();
 
         await ch.send({ embeds: [teamEmbed] });
@@ -312,7 +312,7 @@ class HungerGamesManager {
         // DM'leri gönder ve seçimleri topla
         if (actingPlayers.length > 0) {
             const actingMentions = actingPlayers.map(p => `<@${p.user_id}>`).join(', ');
-            await channel.send({ content: `**🧠 Eylem Seçmesi Gereken Oyuncular:**\n${actingMentions}` });
+            await channel.send({ content: `**${EMOJIS.getEmoji('BRAIN')} Eylem Seçmesi Gereken Oyuncular:**\n${actingMentions}` });
         }
         const choices = await this.collectChoices(gameId, turn, alivePlayers, actingPlayers, targets);
 
@@ -354,9 +354,9 @@ class HungerGamesManager {
                             .setCustomId(`hg_action_${gameId}_${turn}`)
                             .setPlaceholder('Bu tur için eylemini seç (sonuç turda açıklanır)')
                             .addOptions(
-                                { label: safeOptions[0], value: `safe_0_${safeOptions[0]}`, emoji: '🌀' },
-                                { label: safeOptions[1], value: `safe_1_${safeOptions[1]}`, emoji: '🌀' },
-                                { label: attackLabel, value: `attack_${target.user_id}_${attackIdx}`, emoji: '🗡️' }
+                                { label: safeOptions[0], value: `safe_0_${safeOptions[0]}`, emoji: `${EMOJIS.getEmoji('PORTAL')}` },
+                                { label: safeOptions[1], value: `safe_1_${safeOptions[1]}`, emoji: `${EMOJIS.getEmoji('PORTAL')}` },
+                                { label: attackLabel, value: `attack_${target.user_id}_${attackIdx}`, emoji: `${EMOJIS.getEmoji('DAGGER')}` }
                             );
 
                         const row = new ActionRowBuilder().addComponents(menu);
@@ -374,8 +374,8 @@ class HungerGamesManager {
                             .setCustomId(`hg_action_${gameId}_${turn}`)
                             .setPlaceholder('Bu tur için eylemini seç')
                             .addOptions(
-                                { label: safeOptions[0], value: `safe_0_${safeOptions[0]}`, emoji: '🌀' },
-                                { label: safeOptions[1], value: `safe_1_${safeOptions[1]}`, emoji: '🌀' }
+                                { label: safeOptions[0], value: `safe_0_${safeOptions[0]}`, emoji: `${EMOJIS.getEmoji('PORTAL')}` },
+                                { label: safeOptions[1], value: `safe_1_${safeOptions[1]}`, emoji: `${EMOJIS.getEmoji('PORTAL')}` }
                             );
 
                         const row = new ActionRowBuilder().addComponents(menu);
@@ -555,13 +555,13 @@ class HungerGamesManager {
             const winnerMentions = teamPlayers.map((p: any) => `<@${p.user_id}>`).join(' & ');
             const topKillers = allPlayers.filter((p: any) => p.kills > 0).sort((a: any, b: any) => b.kills - a.kills).slice(0, 5);
             const killBoard = topKillers.length > 0
-                ? topKillers.map((p: any, i: any) => `${['🥇', '🥈', '🥉', '4️⃣', '5️⃣'][i]} **${p.username}** — ${p.kills} kill`).join('\n')
+                ? topKillers.map((p: any, i: any) => `${[`${EMOJIS.getEmoji('MEDAL_GOLD')}`, `${EMOJIS.getEmoji('MEDAL_SILVER')}`, `${EMOJIS.getEmoji('MEDAL_BRONZE')}`, '4️⃣', '5️⃣'][i]} **${p.username}** — ${p.kills} kill`).join('\n')
                 : '*Kill yapılmadı*';
 
             const winEmbed = new EmbedBuilder()
                 .setColor('#FFD700')
                 .setTitle('🏆 HUNGER GAMES — KAZANAN TAKIM!')
-                .setDescription(`<:kral:1522213023266246666> **Takım ${winningTeam.team_number}** tüm rakiplerini yenip galip ayrıldı!\n\n🫂 ${winnerMentions}\n\n${EMOJIS.USERS} **Oyuncu:** ${game.player_count}\n${EMOJIS.CHART} **Tur:** ${game.current_round}\n\n**🗡️ Kill Sıralaması:**\n${killBoard}`)
+                .setDescription(`<:kral:1522213023266246666> **Takım ${winningTeam.team_number}** tüm rakiplerini yenip galip ayrıldı!\n\n${EMOJIS.getEmoji('HUG')} ${winnerMentions}\n\n${EMOJIS.USERS} **Oyuncu:** ${game.player_count}\n${EMOJIS.CHART} **Tur:** ${game.current_round}\n\n**${EMOJIS.getEmoji('DAGGER')} Kill Sıralaması:**\n${killBoard}`)
                 .setTimestamp();
 
             await channel.send({ embeds: [winEmbed] });
@@ -573,7 +573,7 @@ class HungerGamesManager {
             await channel.send({ content: `${EMOJIS.TROPHY} **HUNGER GAMES — KAZANAN!**\n\n<:kral:1522213023266246666> <@${winner.user_id}> galip ayrıldı!` });
         } else {
             hgDb.endGame(gameId, null, 0, totalKills);
-            await channel.send({ content: '🏹 **AÇLIK OYUNLARI BİTTİ** — Kazanan yok!' });
+            await channel.send({ content: `${EMOJIS.getEmoji('BOW')} **AÇLIK OYUNLARI BİTTİ** — Kazanan yok!` });
         }
         this.turnData.delete(gameId);
     }
