@@ -102,7 +102,7 @@ export = {
         const displayName = message.member ? message.member.displayName : message.author.username;
 
         // Çıktı formatı
-        const text = `🎲 | **${displayName}**, ${randomPrefix} **${selected}**!`;
+        const text = `<:nc_dice:1586817933689229494> | **${displayName}**, ${randomPrefix} **${selected}**!`;
         return message.channel.send(text);
     }
 };

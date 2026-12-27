@@ -29,7 +29,7 @@ export = {
                         }
                     )
                     .setFooter({ 
-                        text: `🏠 ${message.guild.name}`, 
+                        text: `<:nc_home:1586395822856343613> ${message.guild.name}`, 
                         iconURL: message.guild.iconURL() 
                     });
                 
@@ -74,7 +74,7 @@ export = {
                         }
                     )
                     .setFooter({ 
-                        text: `📊 Sunucudaki emoji sayısı: ${message.guild.emojis.cache.size}`, 
+                        text: `<:nc_chart:1586389423766118411> Sunucudaki emoji sayısı: ${message.guild.emojis.cache.size}`, 
                         iconURL: message.guild.iconURL() 
                     });
                 
@@ -108,28 +108,28 @@ export = {
                         name: `${EMOJIS.ID} Temel Bilgiler`,
                         value: `**${emoji} Emoji**\n` +
                                `${EMOJIS.EDIT} **İsim:** \`${emoji.name}\`\n` +
-                               `🔢 **ID:** \`${emoji.id}\`\n` +
+                               `<:nc_numbers:1586817910767362118> **ID:** \`${emoji.id}\`\n` +
                                `🔤 **Format:** \`${emoji.identifier}\``,
                         inline: false
                     },
                     {
                         name: `${EMOJIS.MASK} Emoji Tipi`,
                         value: emoji.animated ? 
-                               '🌀 **Animasyonlu Emoji**\n✨ **Hareketli GIF formatında**' : 
-                               '🖼️ **Statik Emoji**\n🎨 **Sabit PNG formatında**',
+                               '🌀 **Animasyonlu Emoji**\n<:nc_sparkle:1586389519609892974> **Hareketli GIF formatında**' : 
+                               '<:nc_image:1586395793990881430> **Statik Emoji**\n<:nc_palette:1586817900877189283> **Sabit PNG formatında**',
                         inline: false
                     },
                     {
                         name: `${EMOJIS.CALENDAR} Oluşturulma Bilgileri`,
-                        value: `🗓️ **Tarih:** ${formattedDate}\n` +
+                        value: `<:nc_calendar:1586389420800745574> **Tarih:** ${formattedDate}\n` +
                                `${EMOJIS.CLOCK} **Ne zaman:** ${relativeTime}\n` +
-                               `🏠 **Sunucu:** ${emoji.guild.name}`,
+                               `<:nc_home:1586395822856343613> **Sunucu:** ${emoji.guild.name}`,
                         inline: false
                     }
                 )
                 .setImage(emojiURL)
                 .setFooter({ 
-                    text: `👤 ${message.author.tag} • 📊 Emoji Bilgi Sistemi`, 
+                    text: `<:nc_user:1586389548668293280> ${message.author.tag} • <:nc_chart:1586389423766118411> Emoji Bilgi Sistemi`, 
                     iconURL: message.author.displayAvatarURL() 
                 })
                 .setTimestamp();

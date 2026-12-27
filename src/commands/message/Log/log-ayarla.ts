@@ -19,9 +19,9 @@ const logsMap: Record<string, any> = {
     uyarı: { name: 'uyarı-log', emoji: `${EMOJIS.WARN}`, cat: 'genel', get: (g: any) => db.getUyariLogChannel(g)?.log_channel_id, set: (g: any, c: any) => { db.setUyariLogChannel(g, c); db.setUyariLogEnabled(g, true); }, del: (g: any) => db.deleteUyariLogChannel(g) },
     mesaj: { name: 'mesaj-log', emoji: `${EMOJIS.CHAT}`, cat: 'genel', get: (g: any) => db.getMesajLogChannel(g)?.log_channel_id, set: (g: any, c: any) => db.setMesajLogChannel(g, c), del: (g: any) => db.deleteMesajLogChannel(g) },
     profil: { name: 'profil-log', emoji: `${EMOJIS.USER}`, cat: 'genel', get: (g: any) => db.getProfilLogChannel(g)?.log_channel_id, set: (g: any, c: any) => db.setProfilLogChannel(g, c), del: (g: any) => db.deleteProfilLogChannel(g) },
-    ses: { name: 'ses-log', emoji: '🎙️', cat: 'genel', get: (g: any) => db.getSesLogChannel(g)?.log_channel_id, set: (g: any, c: any) => db.setSesLogChannel(g, c), del: (g: any) => db.deleteSesLogChannel(g) },
+    ses: { name: 'ses-log', emoji: '<:nc_mic:1586395797212233808>', cat: 'genel', get: (g: any) => db.getSesLogChannel(g)?.log_channel_id, set: (g: any, c: any) => db.setSesLogChannel(g, c), del: (g: any) => db.deleteSesLogChannel(g) },
     kanal: { name: 'kanal-log', emoji: `${EMOJIS.FOLDER}`, cat: 'genel', get: (g: any) => db.getKanalLogChannel(g)?.log_channel_id, set: (g: any, c: any) => db.setKanalLogChannel(g, c), del: (g: any) => db.deleteKanalLogChannel(g) },
-    uye: { name: 'üye-log', emoji: '📥', cat: 'genel', get: (g: any) => db.getUyeLogChannel(g)?.log_channel_id, set: (g: any, c: any) => db.setUyeLogChannel(g, c), del: (g: any) => db.deleteUyeLogChannel(g) },
+    uye: { name: 'üye-log', emoji: '<:nc_download:1586817940295127092>', cat: 'genel', get: (g: any) => db.getUyeLogChannel(g)?.log_channel_id, set: (g: any, c: any) => db.setUyeLogChannel(g, c), del: (g: any) => db.deleteUyeLogChannel(g) },
     otorol: { name: 'otorol-log', emoji: `${EMOJIS.BOT}`, cat: 'genel', get: (g: any) => db.getOtorolLogChannel(g)?.log_channel_id, set: (g: any, c: any) => db.setOtorolLogChannel(g, c), del: (g: any) => db.deleteOtorolLogChannel(g) },
     durum: { name: 'durum-log', emoji: `${EMOJIS.DOT_GREEN}`, cat: 'genel', get: (g: any) => db.getDurumLogChannel(g)?.log_channel_id, set: (g: any, c: any) => db.setDurumLogChannel(g, c), del: (g: any) => db.deleteDurumLogChannel(g) },
     tepki: { name: 'tepki-log', emoji: '👍', cat: 'genel', get: (g: any) => db.getTepkiLogChannel(g)?.log_channel_id, set: (g: any, c: any) => db.setTepkiLogChannel(g, c), del: (g: any) => db.deleteTepkiLogChannel(g) }
@@ -214,7 +214,7 @@ export = {
                     await interaction.deferUpdate();
                     try {
                         const category = await guild.channels.create({
-                            name: '📋 Sunucu Logları',
+                            name: '<:nc_list:1586389478086541334> Sunucu Logları',
                             type: 4, // GuildCategory
                             permissionOverwrites: [
                                 {
@@ -244,7 +244,7 @@ export = {
                 
                 else if (interaction.customId === 'log_main_remove') {
                     const activeLogs = Object.keys(logsMap).filter(k => logsMap[k].get(guild.id));
-                    if (activeLogs.length === 0) return interaction.reply({ content: '❌ Şu anda aktif olan hiçbir log kanalı bulunmuyor.', flags: MessageFlags.Ephemeral });
+                    if (activeLogs.length === 0) return interaction.reply({ content: '<:nc_error:1586389445400076321> Şu anda aktif olan hiçbir log kanalı bulunmuyor.', flags: MessageFlags.Ephemeral });
 
                     const removeOptions: any[] = activeLogs.map(k => ({
                         label: logsMap[k].name,

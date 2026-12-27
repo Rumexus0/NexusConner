@@ -304,14 +304,14 @@ export = {
 
             // Eğer hiç geçerli rol yoksa
             if (validRoles.length === 0) {
-                let errorMessage = '❌ **Geçerli rol bulunamadı:**\n';
+                let errorMessage = '<:nc_error:1586389445400076321> **Geçerli rol bulunamadı:**\n';
                 
                 if (errors.length > 0) {
                     errorMessage += errors.map(e => `• ${e}`).join('\n');
                 }
                 
                 if (alreadyHasRoles.length > 0) {
-                    errorMessage += `\n\n⚠️ **Kullanıcı zaten şu rollere sahip:**\n${alreadyHasRoles.map(r => `• ${r.name}`).join('\n')}`;
+                    errorMessage += `\n\n<:nc_warn:1586389557107101698> **Kullanıcı zaten şu rollere sahip:**\n${alreadyHasRoles.map(r => `• ${r.name}`).join('\n')}`;
                 }
 
                 const errorEmbed = new EmbedBuilder()

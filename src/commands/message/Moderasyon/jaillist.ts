@@ -131,37 +131,37 @@ export = {
                     if (!member) continue;
                     
                     const jailData = jailedByData[String(userId)];
-                    let info = `👤 **Kullanıcı:** ${member.user}\n`;
+                    let info = `<:nc_user:1586389548668293280> **Kullanıcı:** ${member.user}\n`;
                     
                     if (jailData) {
                         try {
                             const jailedBy = await message.guild.members.fetch(jailData.jailedBy).catch(() => ({ user: { tag: 'Bilinmiyor' } }));
                             info += `👮‍♂️ **Yetkili:** ${jailedBy.user.tag}\n`;
-                            info += `📝 **Sebep:** ${jailData.reason.substring(0, 80)}${jailData.reason.length > 80 ? '...' : ''}\n`;
+                            info += `<:nc_edit:1586389441751031899> **Sebep:** ${jailData.reason.substring(0, 80)}${jailData.reason.length > 80 ? '...' : ''}\n`;
                             
                             if (jailData.duration) {
                                 const durationMs = parseDuration(jailData.duration);
                                 if (durationMs) {
                                     const timeLeft = durationMs - (Date.now() - jailData.jailedAt);
                                     if (timeLeft > 0) {
-                                        info += `⏰ **Kalan Süre:** ${formatTime(timeLeft)}\n`;
+                                        info += `<:nc_clock:1586389429524631724> **Kalan Süre:** ${formatTime(timeLeft)}\n`;
                                     } else {
-                                        info += `⏰ **Süre:** Süre doldu\n`;
+                                        info += `<:nc_clock:1586389429524631724> **Süre:** Süre doldu\n`;
                                     }
                                 } else {
-                                    info += `⏰ **Süre:** ${jailData.duration}\n`;
+                                    info += `<:nc_clock:1586389429524631724> **Süre:** ${jailData.duration}\n`;
                                 }
                             } else {
-                                info += `⏰ **Süre:** Süresiz\n`;
+                                info += `<:nc_clock:1586389429524631724> **Süre:** Süresiz\n`;
                             }
                             
-                            info += `📅 **Atılma:** <t:${Math.floor(jailData.jailedAt / 1000)}:R>`;
+                            info += `<:nc_calendar:1586389420800745574> **Atılma:** <t:${Math.floor(jailData.jailedAt / 1000)}:R>`;
                         } catch (err: any) {
-                            info += `📝 **Durum:** Jail verisi var\n`;
+                            info += `<:nc_edit:1586389441751031899> **Durum:** Jail verisi var\n`;
                         }
                     } else {
-                        info += `📝 **Durum:** Jail rolü var (veri yok)\n`;
-                        info += `🔧 **Not:** Eski sistemle atılmış olabilir`;
+                        info += `<:nc_edit:1586389441751031899> **Durum:** Jail rolü var (veri yok)\n`;
+                        info += `<:nc_tools:1586817907621494954> **Not:** Eski sistemle atılmış olabilir`;
                     }
                     
                     listEmbed.addFields({

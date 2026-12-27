@@ -47,7 +47,7 @@ export = {
 
 async function handleOwoResponse(message: any) {
     // OwO bot'un choose yanıtı formatı: **🎲 | `iRaxsy**, I like **joz3**!
-    if (!message.content.includes('🎲 |')) return;
+    if (!message.content.includes('<:nc_dice:1586817933689229494> |')) return;
 
     // Seçilen ismi çıkar: son **...** arasındaki değer
     const boldMatches = message.content.match(/\*\*([^*]+)\*\*/g);
@@ -69,7 +69,7 @@ async function handleOwoResponse(message: any) {
 
         // Kullanıcı adı eşleşiyor mu (OwO bazen geri ismin bir kısmını veya display name'i yazar)
         if (mentionedName.includes(gameData.displayName) ||
-            gameData.displayName.includes(mentionedName.replace('🎲 |', '').trim())) {
+            gameData.displayName.includes(mentionedName.replace('<:nc_dice:1586817933689229494> |', '').trim())) {
             foundUserId = userId;
             break;
         }

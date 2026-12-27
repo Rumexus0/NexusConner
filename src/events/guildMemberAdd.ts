@@ -37,8 +37,8 @@ export = {
                 // Şüpheli hesap kontrolü (7 günden daha yeni)
                 const isSuspicious = accountAgeDays < 7;
                 const warningText = isSuspicious 
-                    ? '⚠️ **DİKKAT: Bu hesap yeni oluşturulmuş! (Şüpheli)**' 
-                    : '✅ Güvenli Hesap';
+                    ? '<:nc_warn:1586389557107101698> **DİKKAT: Bu hesap yeni oluşturulmuş! (Şüpheli)**' 
+                    : '<:nc_success:1586389522743164950> Güvenli Hesap';
 
                 const embed = new EmbedBuilder()
                     .setColor(isSuspicious ? 0xE74C3C : 0x2ECC71) // Şüpheli ise kırmızı, değilse yeşil

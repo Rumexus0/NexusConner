@@ -101,12 +101,12 @@ async function buildInfoEmbed(guild: Guild, user: User) {
             },
             {
                 name: 'Takma Adlı Üye Sayısı:',
-                value: `🏷️ ${nicknameCount}`,
+                value: `<:nc_tag:1586395800223613181> ${nicknameCount}`,
                 inline: true
             },
             {
                 name: 'Sunucu Kuruluş:',
-                value: `📆 <t:${Math.floor(guild.createdTimestamp / 1000)}:f>`,
+                value: `<:nc_calendar:1586389420800745574> <t:${Math.floor(guild.createdTimestamp / 1000)}:f>`,
                 inline: true
             },
             {
@@ -147,12 +147,12 @@ async function buildInfoEmbed(guild: Guild, user: User) {
             {
                 name: `${EMOJIS.CHART} İstatistikler:`,
                 value: [
-                    `• 📆 150 Gün: **${joinStats.d150}** ${EMOJIS.USER}`,
-                    `• 📆 90 Gün: **${joinStats.d90}** ${EMOJIS.USER}`,
-                    `• 📆 30 Gün: **${joinStats.d30}** ${EMOJIS.USER}`,
-                    `• 📆 14 Gün: **${joinStats.d14}** ${EMOJIS.USER}`,
-                    `• 📆 7 Gün: **${joinStats.d7}** ${EMOJIS.USER}`,
-                    `• 📆 1 Gün: **${joinStats.d1}** ${EMOJIS.USER}`
+                    `• <:nc_calendar:1586389420800745574> 150 Gün: **${joinStats.d150}** ${EMOJIS.USER}`,
+                    `• <:nc_calendar:1586389420800745574> 90 Gün: **${joinStats.d90}** ${EMOJIS.USER}`,
+                    `• <:nc_calendar:1586389420800745574> 30 Gün: **${joinStats.d30}** ${EMOJIS.USER}`,
+                    `• <:nc_calendar:1586389420800745574> 14 Gün: **${joinStats.d14}** ${EMOJIS.USER}`,
+                    `• <:nc_calendar:1586389420800745574> 7 Gün: **${joinStats.d7}** ${EMOJIS.USER}`,
+                    `• <:nc_calendar:1586389420800745574> 1 Gün: **${joinStats.d1}** ${EMOJIS.USER}`
                 ].join('\n'),
                 inline: false
             }

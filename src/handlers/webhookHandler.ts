@@ -46,20 +46,20 @@ class WebhookHandler {
      */
     static get IDENTITIES() {
         return {
-            mesaj:  { name: 'NexusConner 💬 Mesaj Logger',       avatarFile: 'mesaj.png',  color: '#3498DB' },
-            kanal:  { name: 'NexusConner 📁 Kanal Logger',       avatarFile: 'kanal.png',  color: '#2ECC71' },
-            ses:    { name: 'NexusConner 🔊 Ses Logger',         avatarFile: 'ses.png',    color: '#9B59B6' },
-            uye:    { name: 'NexusConner 👤 Üye Logger',         avatarFile: 'uye.png',    color: '#E67E22' },
-            ban:    { name: 'NexusConner 🔨 Ban Logger',         avatarFile: 'ban.png',    color: '#C0392B' },
+            mesaj:  { name: 'NexusConner <:nc_chat:1586389426311929938> Mesaj Logger',       avatarFile: 'mesaj.png',  color: '#3498DB' },
+            kanal:  { name: 'NexusConner <:nc_folder:1586389453486825543> Kanal Logger',       avatarFile: 'kanal.png',  color: '#2ECC71' },
+            ses:    { name: 'NexusConner <:nc_voice:1586389554548576348> Ses Logger',         avatarFile: 'ses.png',    color: '#9B59B6' },
+            uye:    { name: 'NexusConner <:nc_user:1586389548668293280> Üye Logger',         avatarFile: 'uye.png',    color: '#E67E22' },
+            ban:    { name: 'NexusConner <:nc_hammer:1586389462466961568> Ban Logger',         avatarFile: 'ban.png',    color: '#C0392B' },
             kick:   { name: 'NexusConner 👢 Kick Logger',        avatarFile: 'kick.png',   color: '#E67E22' },
-            rol:    { name: 'NexusConner 🎭 Rol Logger',         avatarFile: 'rol.png',    color: '#1ABC9C' },
-            profil: { name: 'NexusConner 🔄 Profil Logger',      avatarFile: 'profil.png', color: '#8E44AD' },
-            mod:    { name: 'NexusConner 🛡️ Moderasyon Logger',  avatarFile: 'mod.png',    color: '#2C3E50' },
-            uyari:  { name: 'NexusConner ⚠️ Uyarı Logger',       avatarFile: 'uyari.png',  color: '#F39C12' },
-            jail:   { name: 'NexusConner 🔒 Jail Logger',        avatarFile: 'jail.png',   color: '#7F8C8D' },
-            ticket: { name: 'NexusConner 🎫 Ticket Logger',      avatarFile: 'ticket.png', color: '#00BCD4' },
-            komut:  { name: 'NexusConner ⚙️ Komut Logger',       avatarFile: 'komut.png',  color: '#34495E' },
-            durum:  { name: 'NexusConner 🟢 Durum Logger',       avatarFile: 'durum.png',  color: '#2ECC71' }
+            rol:    { name: 'NexusConner <:nc_mask:1586389490996617317> Rol Logger',         avatarFile: 'rol.png',    color: '#1ABC9C' },
+            profil: { name: 'NexusConner <:nc_refresh:1586389506972712961> Profil Logger',      avatarFile: 'profil.png', color: '#8E44AD' },
+            mod:    { name: 'NexusConner <:nc_shield:1586389516501909554> Moderasyon Logger',  avatarFile: 'mod.png',    color: '#2C3E50' },
+            uyari:  { name: 'NexusConner <:nc_warn:1586389557107101698> Uyarı Logger',       avatarFile: 'uyari.png',  color: '#F39C12' },
+            jail:   { name: 'NexusConner <:nc_lock:1586389487762677760> Jail Logger',        avatarFile: 'jail.png',   color: '#7F8C8D' },
+            ticket: { name: 'NexusConner <:nc_ticket:1586389528912863255> Ticket Logger',      avatarFile: 'ticket.png', color: '#00BCD4' },
+            komut:  { name: 'NexusConner <:nc_settings:1586389513272295495> Komut Logger',       avatarFile: 'komut.png',  color: '#34495E' },
+            durum:  { name: 'NexusConner <:nc_dot_green:1586389435451445310> Durum Logger',       avatarFile: 'durum.png',  color: '#2ECC71' }
         };
     }
 

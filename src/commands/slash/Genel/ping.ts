@@ -13,6 +13,6 @@ export = {
         const ping = message.createdTimestamp - interaction.createdTimestamp;
         
         // Mesajı güncelle
-        await interaction.editReply(`🏓 Pong! \n📡 Bot Gecikmesi: ${ping}ms \n💓 API Gecikmesi: ${interaction.client.ws.ping}ms`);
+        await interaction.editReply(`<:nc_ping:1586817877871431770> Pong! \n<:nc_signal:1586817881113632798> Bot Gecikmesi: ${ping}ms \n💓 API Gecikmesi: ${interaction.client.ws.ping}ms`);
     },
 };

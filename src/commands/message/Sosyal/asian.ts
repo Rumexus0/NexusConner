@@ -49,7 +49,7 @@ export = {
                 'Uzak Doğu Esintisi... 🏮',
                 'Kusursuz Kıvrımlar & Asya Cazibesi 💖',
                 'Senin İçin Seçilmiş Özel Bir Kare 🌸',
-                'Bu Güzelliğe Şapka Çıkarılır 👑',
+                'Bu Güzelliğe Şapka Çıkarılır <:nc_crown:1586519860618207252>',
                 'Gözlerini Alamazsın 👀',
                 'Doğu\'nun En Tatlı Sürprizi 🎀',
                 `Nefes Kesen Asya Estetiği ${EMOJIS.FIRE}`,

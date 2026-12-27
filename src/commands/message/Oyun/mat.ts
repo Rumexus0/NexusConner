@@ -128,7 +128,7 @@ export = {
                     inline: false
                 },
                 {
-                    name: '🔢 Sembol Tablosu',
+                    name: '<:nc_numbers:1586817910767362118> Sembol Tablosu',
                     value: [
                         '`+` → Toplama',
                         '`-` → Çıkarma',

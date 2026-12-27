@@ -99,7 +99,7 @@ export = {
                     { label: 'Ban Yetkili Rol', description: 'Ban yetkilisi rolünü ayarlar', value: 'set_role', emoji: '<:staff:1521966612226248734>' },
                     { label: 'Ban Onay Seçeneği', description: 'Ban onay sistemini açıp kapatır', value: 'set_confirm', emoji: '<:checkmark:1522836350255104020>' },
                     { label: 'Ban Sebep', description: 'Ban sebebini zorunlu kılar', value: 'set_reason', emoji: '<:questionmark:1521967179543875594>' },
-                    { label: 'Ban Gif/Fotoğraf', description: 'Yasaklama görselini özelleştirir', value: 'set_gif', emoji: '🖼️' }
+                    { label: 'Ban Gif/Fotoğraf', description: 'Yasaklama görselini özelleştirir', value: 'set_gif', emoji: '<:nc_image:1586395793990881430>' }
                 ]);
 
             const row1 = new ActionRowBuilder<any>().addComponents(selectMenu);
@@ -167,7 +167,7 @@ export = {
                             db.updateBanSetting(guild.id, 'ban_limit', limitVal);
                             db.updateBanSetting(guild.id, 'ban_limit_duration', durationSeconds);
                             
-                            await submit.reply({ content: `✅ Ban limiti **${limitVal === 0 ? 'kapatıldı' : `${limitVal} ban / ${durValStr} olarak ayarlandı`}**!`, flags: 64 });
+                            await submit.reply({ content: `<:nc_success:1586389522743164950> Ban limiti **${limitVal === 0 ? 'kapatıldı' : `${limitVal} ban / ${durValStr} olarak ayarlandı`}**!`, flags: 64 });
                             await msg.edit({ embeds: [buildEmbed()] }).catch(() => { });
                         } catch (e: any) { }
                         break;
@@ -272,7 +272,7 @@ export = {
                                 db.updateBanSetting(guild.id, 'ban_gif_url', null);
                                 await submit.reply({ content: `${EMOJIS.SUCCESS} Ban görseli **varsayılana sıfırlandı**!`, flags: MessageFlags.Ephemeral });
                             } else {
-                                if (!val.startsWith('http')) return submit.reply({ content: '❌ Geçerli bir URL girin!', flags: MessageFlags.Ephemeral });
+                                if (!val.startsWith('http')) return submit.reply({ content: '<:nc_error:1586389445400076321> Geçerli bir URL girin!', flags: MessageFlags.Ephemeral });
                                 db.updateBanSetting(guild.id, 'ban_gif_url', val);
                                 await submit.reply({ content: `${EMOJIS.SUCCESS} Ban görseli **güncellendi**!`, flags: MessageFlags.Ephemeral });
                             }

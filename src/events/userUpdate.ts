@@ -36,7 +36,7 @@ export = {
                 
                 changes.push({
                     name: '<:member:1521966645734543570> Avatar Değişikliği',
-                    value: `[Eski Avatar](${oldAvatar}) ➡️ [Yeni Avatar](${newAvatar})`
+                    value: `[Eski Avatar](${oldAvatar}) <:nc_right:1586395808801095701> [Yeni Avatar](${newAvatar})`
                 });
             }
 
@@ -47,7 +47,7 @@ export = {
                 
                 changes.push({
                     name: '<:board:1521969761037062355> Banner Değişikliği',
-                    value: `[Eski Banner](${oldBanner}) ➡️ [Yeni Banner](${newBanner})`
+                    value: `[Eski Banner](${oldBanner}) <:nc_right:1586395808801095701> [Yeni Banner](${newBanner})`
                 });
             }
 

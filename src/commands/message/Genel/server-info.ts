@@ -62,9 +62,9 @@ export = {
                 { name: '<:kategoriler:1522213364552564856> Kategori', type: ChannelType.GuildCategory },
                 { name: '<:duyuru_kanallari:1522213410987704360> Duyuru', type: ChannelType.GuildAnnouncement },
                 { name: '🧵 Thread', type: ChannelType.PublicThread },
-                { name: '🔒 Özel Thread', type: ChannelType.PrivateThread },
+                { name: '<:nc_lock:1586389487762677760> Özel Thread', type: ChannelType.PrivateThread },
                 { name: '🗨️ Forum', type: ChannelType.GuildForum },
-                { name: '🎤 Stage', type: ChannelType.GuildStageVoice }
+                { name: '<:nc_mic:1586395797212233808> Stage', type: ChannelType.GuildStageVoice }
             ];
             
             let channelInfo = '';
@@ -295,6 +295,6 @@ export = {
                         '`.server-info gizli` - Sadece senin görebileceğin şekilde gösterir (30sn sonra silinir)'
         ],
         aliases: ['sunucubilgi', 'sunucu', 'server', 'sunucuinfo', 'serverbilgi', 'serverinfo'],
-        note: '⚠️ Bu komut direkt olarak DETAYLI bilgi gösterir. Gizli mod için "gizli" argümanını kullanın.'
+        note: '<:nc_warn:1586389557107101698> Bu komut direkt olarak DETAYLI bilgi gösterir. Gizli mod için "gizli" argümanını kullanın.'
     }
 };

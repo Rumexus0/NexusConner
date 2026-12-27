@@ -269,7 +269,7 @@ function buildSystemCategoryEmbed(guild: Guild, user: User, category: string) {
             try {
                 const otorolData = db.getOtoRol(guildId);
                 if (otorolData) {
-                    otorolInfo = `✅ Aktif — <@&${otorolData.role_id}>`;
+                    otorolInfo = `<:nc_success:1586389522743164950> Aktif — <@&${otorolData.role_id}>`;
                 }
             } catch (e) {}
 

@@ -204,7 +204,7 @@ export = {
             try {
                 if (interaction.isStringSelectMenu() && customId.startsWith('cmdset_panel_select_')) {
                     const userId = customId.split('_').pop();
-                    if (interaction.user.id !== userId) return interaction.reply({ content: '❌ Bu menüyü sadece komutu kullanan kişi kullanabilir.', flags: 64 });
+                    if (interaction.user.id !== userId) return interaction.reply({ content: '<:nc_error:1586389445400076321> Bu menüyü sadece komutu kullanan kişi kullanabilir.', flags: 64 });
                     
                     const commandName = interaction.values[0];
                     const db = require('../handlers/databaseHandler');
@@ -212,7 +212,7 @@ export = {
                         command_name: commandName, enabled: 1, allowed_roles: [], denied_roles: [], allowed_channels: [], denied_channels: [], cooldown_ms: null
                     };
 
-                    const status = setting.enabled ? '✅ Aktif' : '❌ Pasif';
+                    const status = setting.enabled ? '<:nc_success:1586389522743164950> Aktif' : '<:nc_error:1586389445400076321> Pasif';
                     const embed = new EmbedBuilder()
                         .setColor(setting.enabled ? 0x2ECC71 : 0xE74C3C)
                         .setTitle(`⚙️ Komut Ayarı: \`${commandName}\``)
@@ -239,7 +239,7 @@ export = {
 
                 if (interaction.isButton()) {
                     const [, action, commandName, userId] = customId.split('_');
-                    if (interaction.user.id !== userId && action !== 'list') return interaction.reply({ content: '❌ Bu butonu sadece komutu kullanan kişi kullanabilir.', flags: 64 });
+                    if (interaction.user.id !== userId && action !== 'list') return interaction.reply({ content: '<:nc_error:1586389445400076321> Bu butonu sadece komutu kullanan kişi kullanabilir.', flags: 64 });
                     
                     const db = require('../handlers/databaseHandler');
 
@@ -257,7 +257,7 @@ export = {
                     if (action === 'list') {
                         // Sayfalama (cmdset_list_next_0_userId)
                         const [, , , dir, pageStr, opId] = customId.split('_');
-                        if (interaction.user.id !== opId) return interaction.reply({ content: '❌ Bu butonu sadece komutu kullanan kişi kullanabilir.', flags: 64 });
+                        if (interaction.user.id !== opId) return interaction.reply({ content: '<:nc_error:1586389445400076321> Bu butonu sadece komutu kullanan kişi kullanabilir.', flags: 64 });
                         
                         let page = parseInt(pageStr);
                         if (dir === 'next') page++;
@@ -281,7 +281,7 @@ export = {
                             .setTimestamp();
 
                         const lines = pageSettings.map((s: any) => {
-                            const status = s.enabled ? '✅' : '❌';
+                            const status = s.enabled ? '<:nc_success:1586389522743164950>' : '<:nc_error:1586389445400076321>';
                             const parts = [`${status} **\`${s.command_name}\`**`];
                             if (s.allowed_roles.length) parts.push(`${EMOJIS.USERS} İzinli: ${s.allowed_roles.length} rol`);
                             if (s.denied_roles.length) parts.push(`${EMOJIS.BAN} Yasaklı: ${s.denied_roles.length} rol`);
@@ -316,7 +316,7 @@ export = {
                 // ── Select Menu (Zaman Filtresi) ──
                 if (interaction.isStringSelectMenu() && customId.startsWith(`${prefix}range_`)) {
                     const userId = customId.split('_').pop();
-                    if (interaction.user.id !== userId) return interaction.reply({ content: '❌ Bu menüyü sadece komutu kullanan kişi kullanabilir.', flags: 64 });
+                    if (interaction.user.id !== userId) return interaction.reply({ content: '<:nc_error:1586389445400076321> Bu menüyü sadece komutu kullanan kişi kullanabilir.', flags: 64 });
                     
                     await interaction.deferUpdate();
                     const rangeKey = interaction.values[0];
@@ -367,7 +367,7 @@ export = {
                                 .setColor(0x9B59B6)
                                 .setAuthor({ name: `${interaction.user.displayName} — Ses İstatistikleri`, iconURL: interaction.user.displayAvatarURL({ dynamic: true }) })
                                 .setDescription([
-                                    `🎙️ **Ses Süren:** ${formatDuration(activity.total_seconds)}`,
+                                    `<:nc_mic:1586395797212233808> **Ses Süren:** ${formatDuration(activity.total_seconds)}`,
                                     `${EMOJIS.TROPHY} **Sıran:** ${formatNumberTR(rank.rank)}/${formatNumberTR(rank.total)}`,
                                     `${EMOJIS.CALENDAR} **Zaman Aralığı:** ${TIME_RANGES[rangeKey]?.label || '7 Gün'}`
                                 ].join('\n'))
@@ -383,13 +383,13 @@ export = {
                             return interaction.reply({ content: `${EMOJIS.ERROR} Bu butonu sadece **Yöneticiler** kullanabilir.`, flags: 64 });
                         }
                         return interaction.reply({
-                            content: `⚠️ **Tüm ${type === 'msg' ? 'mesaj' : 'ses'} verilerini sıfırlamak istediğinize emin misiniz?**\nBu işlem geri alınamaz. Onaylamak için \`/veri-sifirla\` komutunu kullanın.`,
+                            content: `<:nc_warn:1586389557107101698> **Tüm ${type === 'msg' ? 'mesaj' : 'ses'} verilerini sıfırlamak istediğinize emin misiniz?**\nBu işlem geri alınamaz. Onaylamak için \`/veri-sifirla\` komutunu kullanın.`,
                             flags: 64
                         });
                     }
 
                     // Sayfalama butonları — sadece komutu kullanan kişi
-                    if (interaction.user.id !== userId) return interaction.reply({ content: '❌ Bu butonu sadece komutu kullanan kişi kullanabilir.', flags: 64 });
+                    if (interaction.user.id !== userId) return interaction.reply({ content: '<:nc_error:1586389445400076321> Bu butonu sadece komutu kullanan kişi kullanabilir.', flags: 64 });
 
                     await interaction.deferUpdate();
                     const days = TIME_RANGES[rangeKey]?.days ?? 7;
@@ -431,7 +431,7 @@ export = {
                 if (action === 'select') {
                     const targetId = parts[2];
                     const operatorId = parts[4];
-                    if (interaction.user.id !== operatorId) return interaction.reply({ content: '❌ Bu menüyü sadece komutu kullanan kişi kullanabilir.', flags: 64 });
+                    if (interaction.user.id !== operatorId) return interaction.reply({ content: '<:nc_error:1586389445400076321> Bu menüyü sadece komutu kullanan kişi kullanabilir.', flags: 64 });
                     
                     // Selected values are stored in memory or processed later? Discord doesn't keep selection state between button clicks automatically unless we store it.
                     // Instead, we will handle deletion immediately when they select! Actually wait, they multi-select, then press "Seçilenleri Sil".
@@ -457,7 +457,7 @@ export = {
                     const currentPage = parseInt(parts[4]);
                     const operatorId = parts[5];
                     
-                    if (interaction.user.id !== operatorId) return interaction.reply({ content: '❌ Bu butonu sadece komutu kullanan kişi kullanabilir.', flags: 64 });
+                    if (interaction.user.id !== operatorId) return interaction.reply({ content: '<:nc_error:1586389445400076321> Bu butonu sadece komutu kullanan kişi kullanabilir.', flags: 64 });
                     
                     let newPage = dir === 'next' ? currentPage + 1 : currentPage - 1;
                     const warnings = db.getWarnings(interaction.guild.id, targetId);
@@ -471,7 +471,7 @@ export = {
                 if (action === 'deleteall') {
                     const targetId = parts[2];
                     const operatorId = parts[3];
-                    if (interaction.user.id !== operatorId) return interaction.reply({ content: '❌ Bu butonu sadece komutu kullanan kişi kullanabilir.', flags: 64 });
+                    if (interaction.user.id !== operatorId) return interaction.reply({ content: '<:nc_error:1586389445400076321> Bu butonu sadece komutu kullanan kişi kullanabilir.', flags: 64 });
                     
                     db.deleteAllWarnings(interaction.guild.id, targetId);
                     const targetUser = await interaction.client.users.fetch(targetId);
@@ -488,7 +488,7 @@ export = {
                 // If they click "Seçilenleri Sil" button directly without selecting:
                 if (action === 'delete') {
                     const operatorId = parts[3];
-                    if (interaction.user.id !== operatorId) return interaction.reply({ content: '❌ Bu butonu sadece komutu kullanan kişi kullanabilir.', flags: 64 });
+                    if (interaction.user.id !== operatorId) return interaction.reply({ content: '<:nc_error:1586389445400076321> Bu butonu sadece komutu kullanan kişi kullanabilir.', flags: 64 });
                     return interaction.reply({ content: `${EMOJIS.ERROR} Lütfen önce yukarıdaki menüden silmek istediğiniz uyarıları seçin (Seçtiğiniz an silinir).`, flags: 64 });
                 }
 
@@ -502,7 +502,7 @@ export = {
             try {
                 if (interaction.isStringSelectMenu() && customId.startsWith('emoji_select_')) {
                     const userId = customId.split('_').pop();
-                    if (interaction.user.id !== userId) return interaction.reply({ content: '❌ Bu menüyü sadece komutu kullanan kişi kullanabilir.', flags: 64 });
+                    if (interaction.user.id !== userId) return interaction.reply({ content: '<:nc_error:1586389445400076321> Bu menüyü sadece komutu kullanan kişi kullanabilir.', flags: 64 });
                     
                     const emojiId = interaction.values[0];
                     const emoji = interaction.guild.emojis.cache.get(emojiId);
@@ -517,13 +517,13 @@ export = {
                 if (interaction.isButton()) {
                     if (customId.startsWith('emoji_delete_')) {
                         const userId = customId.split('_').pop();
-                        if (interaction.user.id !== userId) return interaction.reply({ content: '❌ Bu butonu sadece komutu kullanan kişi kullanabilir.', flags: 64 });
+                        if (interaction.user.id !== userId) return interaction.reply({ content: '<:nc_error:1586389445400076321> Bu butonu sadece komutu kullanan kişi kullanabilir.', flags: 64 });
                         return interaction.message.delete().catch(() => {});
                     }
                     
                     if (customId.startsWith('emoji_zip_')) {
                         const userId = customId.split('_').pop();
-                        if (interaction.user.id !== userId) return interaction.reply({ content: '❌ Bu butonu sadece komutu kullanan kişi kullanabilir.', flags: 64 });
+                        if (interaction.user.id !== userId) return interaction.reply({ content: '<:nc_error:1586389445400076321> Bu butonu sadece komutu kullanan kişi kullanabilir.', flags: 64 });
                         
                         await interaction.deferReply({ flags: 64 });
 

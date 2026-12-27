@@ -388,7 +388,7 @@ export = {
 
             const list = active.slice(0, 10).map((g: any) => {
                 const entries = giveawayDb.getEntryCount(g.id);
-                return `**ID: ${g.id}** | **${g.prize}**\n> ⏰ Bitiş: <t:${Math.floor(g.end_time / 1000)}:R> | 👥 ${entries} katılımcı | Kanal: <#${g.channel_id}>`;
+                return `**ID: ${g.id}** | **${g.prize}**\n> <:nc_clock:1586389429524631724> Bitiş: <t:${Math.floor(g.end_time / 1000)}:R> | <:nc_users:1586389551587266581> ${entries} katılımcı | Kanal: <#${g.channel_id}>`;
             }).join('\n\n');
 
             const embed = new EmbedBuilder()

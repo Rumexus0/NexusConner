@@ -8,7 +8,7 @@ export = {
     
     async execute(message: any, args: any) {
         const result = Math.random() < 0.5 ? 'YAZI' : 'TURA';
-        const emoji = result === 'YAZI' ? '🪙' : '🪙';
+        const emoji = result === 'YAZI' ? '<:nc_coin:1586389432070701179>' : '<:nc_coin:1586389432070701179>';
         
         // Animasyon efekti için
         const msg = await message.channel.send(`${EMOJIS.REFRESH} Para havada...`);
@@ -23,8 +23,8 @@ export = {
                     { name: 'Para', value: emoji, inline: true }
                 )
                 .setThumbnail(result === 'YAZI' 
-                    ? 'https://cdn.discordapp.com/emojis/🪙.png' 
-                    : 'https://cdn.discordapp.com/emojis/🪙.png')
+                    ? 'https://cdn.discordapp.com/emojis/<:nc_coin:1586389432070701179>.png' 
+                    : 'https://cdn.discordapp.com/emojis/<:nc_coin:1586389432070701179>.png')
                 .setFooter({ text: 'Yazı tura atıldı!', iconURL: message.author.displayAvatarURL() })
                 .setTimestamp();
             

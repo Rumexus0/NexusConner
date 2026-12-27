@@ -290,22 +290,22 @@ function buildRolesPanel(guild: any, session: any) {
 const PERM_EMOJIS = {
     Administrator: '<:kral:1522213023266246666>',
     ViewChannel: '👁️',
-    CreateGuildExpressions: '🎭',
-    CreateInstantInvite: '🔗',
-    ChangeNickname: '🏷️',
-    AddReactions: '➕',
-    SendMessages: '💬',
-    EmbedLinks: '🔗',
-    AttachFiles: '🖼️',
+    CreateGuildExpressions: '<:nc_mask:1586389490996617317>',
+    CreateInstantInvite: '<:nc_link:1586389474366066759>',
+    ChangeNickname: '<:nc_tag:1586395800223613181>',
+    AddReactions: '<:nc_plus:1586395812118663310>',
+    SendMessages: '<:nc_chat:1586389426311929938>',
+    EmbedLinks: '<:nc_link:1586389474366066759>',
+    AttachFiles: '<:nc_image:1586395793990881430>',
     ReadMessageHistory: '📄',
     MentionEveryone: '📢',
-    ManageGuild: '⚙️',
-    ManageRoles: '🛡️',
-    ManageChannels: '📁',
+    ManageGuild: '<:nc_settings:1586389513272295495>',
+    ManageRoles: '<:nc_shield:1586389516501909554>',
+    ManageChannels: '<:nc_folder:1586389453486825543>',
     KickMembers: '👢',
-    BanMembers: '🔨',
-    ManageMessages: '🗑️',
-    ModerateMembers: '⏳',
+    BanMembers: '<:nc_hammer:1586389462466961568>',
+    ManageMessages: '<:nc_trash:1586389532234883193>',
+    ModerateMembers: '<:nc_hourglass:1586817943407431766>',
     DEFAULT: '🔹'
 };
 
@@ -356,7 +356,7 @@ function buildStatsPanel(guild: any, session: any) {
     const container = new ContainerBuilder();
     
     container.addTextDisplayComponents(
-        new TextDisplayBuilder().setContent('## 📊 İzin İstatistikleri')
+        new TextDisplayBuilder().setContent('## <:nc_chart:1586389423766118411> İzin İstatistikleri')
     );
     
     container.addSeparatorComponents(new SeparatorBuilder().setDivider(true));
@@ -368,7 +368,7 @@ function buildStatsPanel(guild: any, session: any) {
     } else {
         for (const stat of pagePerms) {
             const emoji = (PERM_EMOJIS as Record<string, string>)[stat.key] || PERM_EMOJIS.DEFAULT;
-            const content = `${emoji} **${stat.name}**\n> @ Rol Sayısı ${stat.roleCount} 👥 Üye Sayısı: ${stat.memberCount}`;
+            const content = `${emoji} **${stat.name}**\n> @ Rol Sayısı ${stat.roleCount} <:nc_users:1586389551587266581> Üye Sayısı: ${stat.memberCount}`;
             
             container.addTextDisplayComponents(
                 new TextDisplayBuilder().setContent(content)
@@ -462,7 +462,7 @@ function buildRoleDetail(role: any, guild: any, interactionUser: any) {
         const totalPerms = Object.keys(PermissionsBitField.Flags).length;
         const allowedPerms = role.permissions.toArray().length;
         const deniedPerms = totalPerms - allowedPerms;
-        permsDisplay = `🟢 ${allowedPerms} 🔘 ${deniedPerms}`;
+        permsDisplay = `<:nc_dot_green:1586389435451445310> ${allowedPerms} 🔘 ${deniedPerms}`;
     }
 
     // Üye İstatistikleri
@@ -473,7 +473,7 @@ function buildRoleDetail(role: any, guild: any, interactionUser: any) {
     const bots = role.members.filter((m: any) => m.user.bot).size;
     const inVoice = role.members.filter((m: any) => m.voice?.channelId).size;
 
-    const memberStats = `🫂 ${memberCount} 🟢 ${online} 🟡 ${idle} 🔴 ${dnd} ⚪ ${offline} 🤖 ${bots} 🔊 ${inVoice}`;
+    const memberStats = `🫂 ${memberCount} <:nc_dot_green:1586389435451445310> ${online} <:nc_dot_yellow:1586395818120970260> ${idle} <:nc_dot_red:1586389438551040093> ${dnd} ⚪ ${offline} <:nc_bot:1586389417709539438> ${bots} <:nc_voice:1586389554548576348> ${inVoice}`;
 
     const infoEmbed = new EmbedBuilder()
         .setColor(role.color || 0x2B2D31)

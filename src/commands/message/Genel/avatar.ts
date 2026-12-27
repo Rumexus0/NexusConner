@@ -63,7 +63,7 @@ export = {
                 .setThumbnail(user.displayAvatarURL({ size: 256 }))
                 .addFields(
                     {
-                        name: '📥 **İndirme Seçenekleri**',
+                        name: '<:nc_download:1586817940295127092> **İndirme Seçenekleri**',
                         value: [
                             `[PNG](${avatarFormats.png}) • [JPG](${avatarFormats.jpg}) • [WEBP](${avatarFormats.webp})`,
                             avatarFormats.gif ? `• [GIF](${avatarFormats.gif}) 🎬` : ''
@@ -72,7 +72,7 @@ export = {
                     }
                 )
                 .setFooter({ 
-                    text: `🔍 ${message.author.username} tarafından istendi • ${hasBanner ? '🎨 Banner için butona tıkla!' : '✨ Sadece avatar görüntülenebilir'}`, 
+                    text: `<:nc_search:1586389509866786860> ${message.author.username} tarafından istendi • ${hasBanner ? '<:nc_palette:1586817900877189283> Banner için butona tıkla!' : '<:nc_sparkle:1586389519609892974> Sadece avatar görüntülenebilir'}`, 
                     iconURL: message.author.displayAvatarURL({ dynamic: true }) 
                 })
                 .setTimestamp();
@@ -91,7 +91,7 @@ export = {
                     .setImage(bannerURL)
                     .setThumbnail(user.displayAvatarURL({ size: 256 }))
                     .setFooter({ 
-                        text: `🎨 ${message.author.username} tarafından görüntüleniyor • Nitro özelliği`, 
+                        text: `<:nc_palette:1586817900877189283> ${message.author.username} tarafından görüntüleniyor • Nitro özelliği`, 
                         iconURL: message.author.displayAvatarURL({ dynamic: true }) 
                     })
                     .setTimestamp();
@@ -266,7 +266,7 @@ export = {
                     }
                 )
                 .setFooter({ 
-                    text: '❌ Hata kodu: ' + (error.code || 'Bilinmiyor'), 
+                    text: '<:nc_error:1586389445400076321> Hata kodu: ' + (error.code || 'Bilinmiyor'), 
                     iconURL: 'https://cdn.discordapp.com/emojis/1117360445732466718.webp' 
                 })
                 .setTimestamp();

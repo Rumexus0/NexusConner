@@ -646,7 +646,7 @@ class MuteManager {
      */
     getSystemStatus() {
         const timers = this.getActiveTimers();
-        const dbStatus = this.db ? '✅ Bağlı' : '❌ Bağlı Değil';
+        const dbStatus = this.db ? '<:nc_success:1586389522743164950> Bağlı' : '<:nc_error:1586389445400076321> Bağlı Değil';
         
         return {
             database: dbStatus,

@@ -306,7 +306,7 @@ class GiveawayManager {
         if (!gw) return interaction.reply({ content: `${EMOJIS.ERROR} Çekiliş bulunamadı.`, flags: 64 });
 
         const entries = giveawayDb.getEntries(giveawayId);
-        if (entries.length === 0) return interaction.reply({ content: '📋 Henüz katılımcı yok.', flags: 64 });
+        if (entries.length === 0) return interaction.reply({ content: '<:nc_list:1586389478086541334> Henüz katılımcı yok.', flags: 64 });
 
         const list = entries.slice(0, 30).map((e: any, i: any) => `${i + 1}. <@${e.user_id}> — **${e.entries}** katılım hakkı`).join('\n');
         const embed = new EmbedBuilder()

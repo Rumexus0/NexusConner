@@ -298,7 +298,7 @@ export = {
                     }
 
                     fields.push({
-                        name: `📩 Mesaj: \`${mesaj.message_id}\` — ${channelText}`,
+                        name: `<:nc_inbox:1586817924109180988> Mesaj: \`${mesaj.message_id}\` — ${channelText}`,
                         value: rolText,
                         inline: false
                     });

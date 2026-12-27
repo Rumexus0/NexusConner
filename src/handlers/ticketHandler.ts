@@ -71,7 +71,7 @@ class TicketHandler {
                     guild_id TEXT NOT NULL,
                     name TEXT NOT NULL,
                     description TEXT,
-                    emoji TEXT DEFAULT '📩',
+                    emoji TEXT DEFAULT '<:nc_inbox:1586817924109180988>',
                     staff_role_id TEXT,
                     category_channel_id TEXT,
                     naming_scheme TEXT,
@@ -271,7 +271,7 @@ class TicketHandler {
         const result = stmt.run(
             panelId, guildId, name,
             options.description || null,
-            options.emoji || '📩',
+            options.emoji || '<:nc_inbox:1586817924109180988>',
             options.staffRoleId || null,
             options.categoryChannelId || null,
             options.namingScheme || null,

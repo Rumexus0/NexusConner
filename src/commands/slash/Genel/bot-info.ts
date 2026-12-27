@@ -86,7 +86,7 @@ export = {
                 if (emoji) return `<${emoji.animated ? 'a' : ''}:${emoji.name}:${emoji.id}>`;
                 return fallback;
             };
-            const boxEmoji = '📦';
+            const boxEmoji = EMOJIS.BOX;
             
             // Modern ve detaylı embed
             const embed = new EmbedBuilder()
@@ -100,27 +100,27 @@ export = {
                         value: [
                             `**${EMOJIS.USER} Bot Adı:** ${client.user.tag}`,
                             `**${EMOJIS.SETTINGS} Prefix:** \`${botPrefix}\``,
-                            `**<:kral:1522213023266246666> Kurucu(lar):** ${botOwners}`,
-                            `**🆙 Çalışma Süresi:** ${uptimeString}`,
-                            `**🏓 Ping:** \`${ping}ms\``,
-                            `**📡 API Ping:** \`${client.ws.ping}ms\``
+                            `**${EMOJIS.CROWN} Kurucu(lar):** ${botOwners}`,
+                            `**${EMOJIS.UPTIME} Çalışma Süresi:** ${uptimeString}`,
+                            `**${EMOJIS.PING} Ping:** \`${ping}ms\``,
+                            `**${EMOJIS.SIGNAL} API Ping:** \`${client.ws.ping}ms\``
                         ].join('\n'),
                         inline: false
                     },
                     {
                         name: `${EMOJIS.GLOBE} İstatistikler`,
                         value: [
-                            `**🏰 Sunucular:** \`${totalGuilds}\``,
+                            `**${EMOJIS.SERVER} Sunucular:** \`${totalGuilds}\``,
                             `**${EMOJIS.USERS} Üyeler:** \`${totalUsers.toLocaleString()}\``,
                             `**${EMOJIS.CHART} Toplam Komut:** \`${commandCount + slashCommandCount}\``
                         ].join('\n'),
                         inline: false
                     },
                     {
-                        name: '📚 Teknik Bilgi',
+                        name: `${EMOJIS.BOOK} Teknik Bilgi`,
                         value: [
                             `**${boxEmoji} Discord.js:** \`v${djsVersion}\``,
-                            `**🌳 Node.js:** \`v${nodeVersion}\``,
+                            `**${EMOJIS.NODE} Node.js:** \`v${nodeVersion}\``,
                             `**${EMOJIS.CLOCK} Açık Kalma Süresi:** \`${uptimeString}\``,
                             `**${EMOJIS.LIST} Komut Türleri:** \`Prefix: ${commandCount} • Slash: ${slashCommandCount}\``
                         ].join('\n'),
@@ -137,10 +137,10 @@ export = {
 
             // Bot durumu
             const statusEmoji = {
-                online: '🟢 Çevrimiçi',
-                idle: '🟡 Boşta',
-                dnd: '🔴 Rahatsız Etmeyin',
-                offline: '⚫ Çevrimdışı'
+                online: `${EMOJIS.DOT_GREEN} Çevrimiçi`,
+                idle: `${EMOJIS.DOT_YELLOW} Boşta`,
+                dnd: `${EMOJIS.DOT_RED} Rahatsız Etmeyin`,
+                offline: `${EMOJIS.DOT_GRAY} Çevrimdışı`
             };
 
             const botStatus = client.user.presence?.status || 'offline';
@@ -154,14 +154,14 @@ export = {
             const memoryUsage = process.memoryUsage();
             const usedMemory = Math.round(memoryUsage.heapUsed / 1024 / 1024);
             embed.addFields({
-                name: '💾 RAM Kullanımı',
+                name: `${EMOJIS.RAM} RAM Kullanımı`,
                 value: `\`${usedMemory}MB\``,
                 inline: true
             });
 
             // Links
             const links = [
-                `[${EMOJIS.BOT} ${client.user.username} Davet Et](https://discord.com/api/oauth2/authorize?client_id=${client.user.id}&permissions=8&scope=bot%20applications.commands)`
+                `${EMOJIS.BOT} [${client.user.username} Davet Et](https://discord.com/api/oauth2/authorize?client_id=${client.user.id}&permissions=8&scope=bot%20applications.commands)`
             ].join(' • ');
 
             embed.addFields({

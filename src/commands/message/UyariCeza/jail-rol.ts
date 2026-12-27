@@ -51,7 +51,7 @@ export = {
                 }
                 
                 const role = message.guild.roles.cache.get(currentRole.role_id);
-                const roleExists = role ? '✅ Aktif' : '❌ Rol bulunamadı';
+                const roleExists = role ? '<:nc_success:1586389522743164950> Aktif' : '<:nc_error:1586389445400076321> Rol bulunamadı';
                 
                 const infoEmbed = new EmbedBuilder()
                     .setColor('#5865F2')

@@ -11,7 +11,7 @@ export = {
     permissions: ['ManageRoles'],
     
     async execute(message: any, args: any) {
-        const { guild, member, author, client } = message; // ✅ client'ı message'dan al
+        const { guild, member, author, client } = message; // <:nc_success:1586389522743164950> client'ı message'dan al
         
         if (!member.permissions.has(PermissionFlagsBits.ModerateMembers)) {
             return message.reply(`${EMOJIS.ERROR} Bu komutu kullanmak için **Üyeleri Yasakla** iznine sahip olmalısın!`);

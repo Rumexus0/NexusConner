@@ -25,9 +25,9 @@ const LOG_TYPES: Record<string, LogTypeEntry> = {
     uyari:  { name: 'Uyarı Log',      emoji: `${EMOJIS.WARN}`, cat: 'genel', get: (g) => db.getUyariLogChannel(g)?.log_channel_id,         set: (g, c) => { db.setUyariLogChannel(g, c); db.setUyariLogEnabled(g, true); }, del: (g) => db.deleteUyariLogChannel(g) },
     mesaj:  { name: 'Mesaj Log',      emoji: `${EMOJIS.CHAT}`, cat: 'genel', get: (g) => db.getMesajLogChannel(g)?.log_channel_id,         set: (g, c) => db.setMesajLogChannel(g, c), del: (g) => db.deleteMesajLogChannel(g) },
     profil: { name: 'Profil Log',     emoji: `${EMOJIS.USER}`, cat: 'genel', get: (g) => db.getProfilLogChannel(g)?.log_channel_id,        set: (g, c) => db.setProfilLogChannel(g, c), del: (g) => db.deleteProfilLogChannel(g) },
-    ses:    { name: 'Ses Log',        emoji: '🎙️', cat: 'genel', get: (g) => db.getSesLogChannel(g)?.log_channel_id,           set: (g, c) => db.setSesLogChannel(g, c),   del: (g) => db.deleteSesLogChannel(g) },
+    ses:    { name: 'Ses Log',        emoji: '<:nc_mic:1586395797212233808>', cat: 'genel', get: (g) => db.getSesLogChannel(g)?.log_channel_id,           set: (g, c) => db.setSesLogChannel(g, c),   del: (g) => db.deleteSesLogChannel(g) },
     kanal:  { name: 'Kanal Log',      emoji: `${EMOJIS.FOLDER}`, cat: 'genel', get: (g) => db.getKanalLogChannel(g)?.log_channel_id,         set: (g, c) => db.setKanalLogChannel(g, c), del: (g) => db.deleteKanalLogChannel(g) },
-    uye:    { name: 'Üye Log',        emoji: '📥', cat: 'genel', get: (g) => db.getUyeLogChannel(g)?.log_channel_id,           set: (g, c) => db.setUyeLogChannel(g, c),   del: (g) => db.deleteUyeLogChannel(g) },
+    uye:    { name: 'Üye Log',        emoji: '<:nc_download:1586817940295127092>', cat: 'genel', get: (g) => db.getUyeLogChannel(g)?.log_channel_id,           set: (g, c) => db.setUyeLogChannel(g, c),   del: (g) => db.deleteUyeLogChannel(g) },
     otorol: { name: 'Otorol Log',     emoji: `${EMOJIS.BOT}`, cat: 'genel', get: (g) => db.getOtorolLogChannel(g)?.log_channel_id,        set: (g, c) => db.setOtorolLogChannel(g, c), del: (g) => db.deleteOtorolLogChannel(g) },
     durum:  { name: 'Durum Log',      emoji: `${EMOJIS.DOT_GREEN}`, cat: 'genel', get: (g) => db.getDurumLogChannel(g)?.log_channel_id,         set: (g, c) => db.setDurumLogChannel(g, c), del: (g) => db.deleteDurumLogChannel(g) },
     tepki:  { name: 'Tepki Log',      emoji: '👍', cat: 'genel', get: (g) => db.getTepkiLogChannel(g)?.log_channel_id,         set: (g, c) => db.setTepkiLogChannel(g, c), del: (g) => db.deleteTepkiLogChannel(g) }
@@ -48,7 +48,7 @@ function buildLogSettingsEmbed(guild: Guild, user: User) {
         if (LOG_TYPES[key].cat === 'mod') {
             const log = LOG_TYPES[key];
             const chId = log.get(guildId);
-            const status = chId ? `🟢 <#${chId}>` : '🔘 `Deaktif`';
+            const status = chId ? `<:nc_dot_green:1586389435451445310> <#${chId}>` : '🔘 `Deaktif`';
             modText += `● ${log.emoji} **${log.name}:** ${status}\n`;
         }
     }
@@ -71,7 +71,7 @@ function buildLogSettingsEmbed(guild: Guild, user: User) {
         if (LOG_TYPES[key].cat === 'genel') {
             const log = LOG_TYPES[key];
             const chId = log.get(guildId);
-            const status = chId ? `🟢 <#${chId}>` : '🔘 `Deaktif`';
+            const status = chId ? `<:nc_dot_green:1586389435451445310> <#${chId}>` : '🔘 `Deaktif`';
             embed.addFields({
                 name: `${log.emoji} ${log.name}`,
                 value: status,

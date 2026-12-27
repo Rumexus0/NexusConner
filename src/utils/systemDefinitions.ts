@@ -19,7 +19,7 @@ const SYSTEMS: Record<string, SystemDefinition> = {
     level: {
         name: 'Level Sistemi',
         description: 'XP kazanma, level atlama, sıralama ve level komutları',
-        icon: '📊',
+        icon: '<:nc_chart:1586389423766118411>',
         categories: ['Level'],
         commands: ['level', 'lvl', 'rank', 'xp', 'serverlevel', 'leaderboard', 'sıralama', 'top'],
         features: ['levelHandler'] // Özel handler kontrolü
@@ -27,35 +27,35 @@ const SYSTEMS: Record<string, SystemDefinition> = {
     ekonomi: {
         name: 'Ekonomi Sistemi',
         description: 'Para kazanma, bahis, market ve ekonomi komutları',
-        icon: '💰',
+        icon: '<:nc_coin:1586389432070701179>',
         categories: ['Ekonomi'],
         commands: ['cash', 'bakiye', 'para', 'daily', 'günlük', 'work', 'çalış', 'bj', 'blackjack', 'cf', 'coinflip', 'slot', 'rob', 'soy', 'market', 'shop', 'dükkan', 'pay', 'gönder', 'transfer', 'rulet', 'roulette', 'fish', 'balık', 'envanter', 'inventory']
     },
     moderasyon: {
         name: 'Moderasyon Sistemi',
         description: 'Ban, kick, mute, warn ve moderasyon komutları',
-        icon: '🛡️',
+        icon: '<:nc_shield:1586389516501909554>',
         categories: ['Moderasyon', 'UyariCeza'],
         commands: ['ban', 'kick', 'mute', 'unmute', 'warn', 'uyarı', 'timeout', 'clear', 'purge', 'temizle', 'sil', 'jail', 'unjail', 'slowmode']
     },
     kayit: {
         name: 'Kayıt Sistemi',
         description: 'Üye kayıt, isim güncelleme ve kayıt komutları',
-        icon: '📝',
+        icon: '<:nc_edit:1586389441751031899>',
         categories: ['Kayit'],
         commands: ['kayıt', 'kayit', 'register', 'isim', 'name']
     },
     ticket: {
         name: 'Ticket Sistemi',
         description: 'Destek talebi açma, kapatma ve ticket yönetimi',
-        icon: '🎫',
+        icon: '<:nc_ticket:1586389528912863255>',
         categories: ['Ticket'],
         commands: ['ticket', 'talep', 'destek']
     },
     oyun: {
         name: 'Oyun Sistemi',
         description: 'Kelime türetmece, İngilizce kelime oyunu ve mini oyunlar',
-        icon: '🎮',
+        icon: '<:nc_game:1586389456552726688>',
         categories: ['Oyun'],
         commands: ['kelime-turetmece', 'english-word-game'],
         features: ['kelimeOyun', 'englishWordGame']
@@ -63,41 +63,41 @@ const SYSTEMS: Record<string, SystemDefinition> = {
     log: {
         name: 'Log Sistemi',
         description: 'Sunucu log ayarları ve log komutları',
-        icon: '📋',
+        icon: '<:nc_list:1586389478086541334>',
         categories: ['Log'],
         commands: ['log-ayarla', 'log', 'logayarla']
     },
     rol: {
         name: 'Rol Sistemi',
         description: 'Rol yönetimi, otorol ve rol komutları',
-        icon: '🏷️',
+        icon: '<:nc_tag:1586395800223613181>',
         categories: ['Rol'],
         commands: ['rol', 'role', 'otorol', 'autorole']
     },
     sosyal: {
         name: 'Sosyal Komutlar',
         description: 'Profil, sosyal etkileşim komutları',
-        icon: '👥',
+        icon: '<:nc_users:1586389551587266581>',
         categories: ['Sosyal'],
         commands: ['serverprofile', 'profile']
     },
     ai_sohbet: {
         name: 'AI Sohbet Sistemi',
         description: 'Yapay zeka sohbet ve etiket yanıtlama sistemi',
-        icon: '🤖',
+        icon: '<:nc_bot:1586389417709539438>',
         features: ['aiChat']
     },
     istatistik: {
         name: 'İstatistik Sistemi',
         description: 'Sunucu istatistikleri ve analiz komutları',
-        icon: '📈',
+        icon: '<:nc_trend:1586389535267233973>',
         categories: ['Istatistik'],
         commands: ['stats', 'istatistik']
     },
     davet: {
         name: 'Davet Takip Sistemi',
         description: 'Davet takibi, davet log kanalı ve davet sıralaması',
-        icon: '📩',
+        icon: '<:nc_inbox:1586817924109180988>',
         categories: ['Davet'],
         commands: ['davet', 'invites', 'davet-top', 'davet-kanal', 'davet-sıfırla', 'davetsıfırla'],
         features: ['inviteHandler']

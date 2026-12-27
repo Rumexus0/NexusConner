@@ -158,7 +158,7 @@ export = {
 
             // 4. Mikrofon Susturma / Açma Kontrolü (Kendi kendine)
             if (oldState.selfMute !== newState.selfMute) {
-                const stateText = newState.selfMute ? 'Susturdu 🔇' : 'Susturmasını Açtı 🔊';
+                const stateText = newState.selfMute ? 'Susturdu <:nc_mute:1586389498625916989>' : 'Susturmasını Açtı <:nc_voice:1586389554548576348>';
                 const color = newState.selfMute ? 0xE67E22 : 0x2ECC71;
                 embed.setColor(color)
                     .setTitle('🎙️ Mikrofon Durumu Değişti')
@@ -175,7 +175,7 @@ export = {
 
             // 5. Kulaklık Sağırlaştırma / Açma Kontrolü (Kendi kendine)
             if (oldState.selfDeaf !== newState.selfDeaf) {
-                const stateText = newState.selfDeaf ? 'Sağırlaştırdı 🔇' : 'Sağırlaştırmasını Açtı 🔊';
+                const stateText = newState.selfDeaf ? 'Sağırlaştırdı <:nc_mute:1586389498625916989>' : 'Sağırlaştırmasını Açtı <:nc_voice:1586389554548576348>';
                 const color = newState.selfDeaf ? 0xE67E22 : 0x2ECC71;
                 embed.setColor(color)
                     .setTitle('🎧 Kulaklık Durumu Değişti')
@@ -192,7 +192,7 @@ export = {
 
             // 6. Sunucu Susturması Kontrolü (Server Mute)
             if (oldState.serverMute !== newState.serverMute) {
-                const stateText = newState.serverMute ? 'Sunucu Susturması Verildi 🔴' : 'Sunucu Susturması Kaldırıldı 🟢';
+                const stateText = newState.serverMute ? 'Sunucu Susturması Verildi <:nc_dot_red:1586389438551040093>' : 'Sunucu Susturması Kaldırıldı <:nc_dot_green:1586389435451445310>';
                 const color = newState.serverMute ? 0x9B59B6 : 0x2ECC71;
                 embed.setColor(color)
                     .setTitle('🔇 Sunucu Susturması Güncellemesi')
@@ -209,7 +209,7 @@ export = {
 
             // 7. Sunucu Sağırlaştırması Kontrolü (Server Deaf)
             if (oldState.serverDeaf !== newState.serverDeaf) {
-                const stateText = newState.serverDeaf ? 'Sunucu Sağırlaştırması Verildi 🔴' : 'Sunucu Sağırlaştırması Kaldırıldı 🟢';
+                const stateText = newState.serverDeaf ? 'Sunucu Sağırlaştırması Verildi <:nc_dot_red:1586389438551040093>' : 'Sunucu Sağırlaştırması Kaldırıldı <:nc_dot_green:1586389435451445310>';
                 const color = newState.serverDeaf ? 0x9B59B6 : 0x2ECC71;
                 embed.setColor(color)
                     .setTitle('🎧 Sunucu Sağırlaştırması Güncellemesi')
@@ -226,7 +226,7 @@ export = {
 
             // 8. Ekran Paylaşımı / Yayın (Streaming) Kontrolü
             if (oldState.streaming !== newState.streaming) {
-                const stateText = newState.streaming ? 'Yayın Başlattı 📺' : 'Yayını Sonlandırdı ❌';
+                const stateText = newState.streaming ? 'Yayın Başlattı 📺' : 'Yayını Sonlandırdı <:nc_error:1586389445400076321>';
                 const color = newState.streaming ? 0x9B59B6 : 0x95A5A6;
                 embed.setColor(color)
                     .setTitle('📺 Yayın Durumu Değişti')

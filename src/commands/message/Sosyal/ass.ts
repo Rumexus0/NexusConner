@@ -58,8 +58,8 @@ export = {
                 'Squat\'ın hakkını vermiş! 🏋️‍♀️',
                 'Darısı diğerlerine diyelim 😉',
                 'Nasıl ama? Fazla iyi değil mi? 🥵',
-                'Tablo niyetine asılır 🖼️',
-                'Böyle bir kıvrım yok! 📉'
+                'Tablo niyetine asılır <:nc_image:1586395793990881430>',
+                'Böyle bir kıvrım yok! <:nc_trend_down:1586519850220527727>'
             ];
             const randomTitle = titles[Math.floor(Math.random() * titles.length)];
 

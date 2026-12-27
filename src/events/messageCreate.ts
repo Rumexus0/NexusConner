@@ -98,10 +98,10 @@ async function handleCihazCommand(message: any, args: any) {
         // Durum bilgisi
         const status = member.presence?.status || 'offline';
         const statusMap = {
-            'online': '🟢 Çevrimiçi',
-            'idle': '🟡 Boşta',
-            'dnd': '🔴 Rahatsız Etmeyin',
-            'offline': '⚫ Çevrimdışı'
+            'online': '<:nc_dot_green:1586389435451445310> Çevrimiçi',
+            'idle': '<:nc_dot_yellow:1586395818120970260> Boşta',
+            'dnd': '<:nc_dot_red:1586389438551040093> Rahatsız Etmeyin',
+            'offline': '<:nc_dot_gray:1586817898092036236> Çevrimdışı'
         };
 
         // Embed oluştur
@@ -378,16 +378,16 @@ async function handleCustomCommand(message: any, prefix: any, client: any) {
         if (hasRole) {
             await member.roles.remove(role);
             actionColor = 0xED4245; // Kırmızı
-            actionTitle = '❌ Rol Alındı';
+            actionTitle = '<:nc_error:1586389445400076321> Rol Alındı';
             actionDescription = `**${member.user.tag}** kullanıcısından **${role.name}** rolü alındı!`;
-            actionEmoji = '❌';
+            actionEmoji = '<:nc_error:1586389445400076321>';
             commandData.lastAction = 'removed';
         } else {
             await member.roles.add(role);
             actionColor = 0x57F287; // Yeşil
-            actionTitle = '✅ Rol Verildi';
+            actionTitle = '<:nc_success:1586389522743164950> Rol Verildi';
             actionDescription = `**${member.user.tag}** kullanıcısına **${role.name}** rolü verildi!`;
-            actionEmoji = '✅';
+            actionEmoji = '<:nc_success:1586389522743164950>';
             commandData.lastAction = 'added';
         }
 
@@ -1148,22 +1148,22 @@ export = {
                     'yavaş ol amcık bi dur ya 😤',
                     'lan spam atma bana deli olucam 🤬',
                     'olm bi sakin ol kaç kere etiketliyorsun beni 😡',
-                    'kanka ben bot olabilirim ama sabrımın da sınırı var dur 🛑',
-                    'oğlum parmaklarını kır artık yeter etiketleme beni 💀',
+                    'kanka ben bot olabilirim ama sabrımın da sınırı var dur <:nc_stop:1586817937052799201>',
+                    'oğlum parmaklarını kır artık yeter etiketleme beni <:nc_skull:1586817927167086755>',
                     'dayı bi sus ya kafamı şişirdin etiketleye etiketleye 🤯',
                     'kanka manyak mısın ne bu spam bırak beni rahat 😤',
                     'lan dur bir nefes al etiket yağmuruna tutma beni ☔',
                     `amk çocuğu bi dur kaç kere etiketledin beni saydın mı ${EMOJIS.CHART}`,
                     'olm ne acelen var sakin ol da konuşalım abi 🧘',
                     `etiket spam yapanı banlasam mı acaba ne dersin ${EMOJIS.HAMMER}`,
-                    'dur bi kanka server kasıyor senin yüzünden 📉',
+                    'dur bi kanka server kasıyor senin yüzünden <:nc_trend_down:1586519850220527727>',
                     'lan tamam geldim işte dur etiketleme artık 🏃‍♂️',
                     `beni bi daha spam etiketlersen timeout yedin haberin olsun ${EMOJIS.MUTE}`,
                     'kanka rahat bırak beni ya nefes alamıyorum 😮‍💨',
                     'olm botu kızdırma sonra küser konuşmaz haberin olsun 🤐',
                     `spam atma lan elim ayağım titriyor sinirden ${EMOJIS.BOLT}`,
                     'kardeşim sen normal misin ya bi insan bu kadar etiket atar mı 🤦',
-                    'dayı dur bi saniye her etiketinde bir beyin hücrem ölüyor 🧠💀',
+                    'dayı dur bi saniye her etiketinde bir beyin hücrem ölüyor 🧠<:nc_skull:1586817927167086755>',
                     'amk etiket makinesi misin sen ya biraz sakin ol'
                 ];
                 const spamReply = botSpamResponses[Math.floor(Math.random() * botSpamResponses.length)];
@@ -1215,7 +1215,7 @@ export = {
                             `yangın mı var amk yavaş yaz ${EMOJIS.FIRE}`,
                             `flash mısın sen kanka bu hız ne ${EMOJIS.BOLT}`,
                             'klavyenin tuşları ağlıyor yavaşla bi 😭',
-                            'dayı yetişemiyorum motoru soğut biraz 🛑',
+                            'dayı yetişemiyorum motoru soğut biraz <:nc_stop:1586817937052799201>',
                             `saliseyle mesaj atıyon bekle bi ${EMOJIS.CLOCK}`,
                             'koçum benim yavaş arkandan atlı kovalıyor sanki 🐎',
                             'makineli tüfek misin mübarek yavaşla 🔫',
@@ -1239,11 +1239,11 @@ export = {
                             'kral şu an meşgulüm sonra gel kafa dinliyorum 🚬',
                             'oğlum beynim error verdi bi çay içip gelicem ☕',
                             'bi rahat vermedin amk dur',
-                            'sistem çöktü kanka şu an çekemem seni 📉',
-                            'ram yetmedi amk az bekle 💾',
+                            'sistem çöktü kanka şu an çekemem seni <:nc_trend_down:1586519850220527727>',
+                            'ram yetmedi amk az bekle <:nc_ram:1586817894900174848>',
                             'baba yorgun sonra darlar mısın 🥱',
                             'kanka mesai bitti git sonra gel 🚪',
-                            'şu an kapalıyız kardeşim yallah 🛑',
+                            'şu an kapalıyız kardeşim yallah <:nc_stop:1586817937052799201>',
                             'beynim sulandı lan darlama beni 🤯',
                             'fişimi çektiler kanka şu an yoğum 🔌',
                             'kota doldu dayı cepten yiyoz şu an bi dur 📱',

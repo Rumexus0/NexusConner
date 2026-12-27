@@ -48,7 +48,7 @@ function buildWarningsView(warnings: any, target: any, page: any, operatorId: an
     const lines = pageWarnings.map((w: any, i: any) => {
         const date = new Date(w.created_at).toLocaleDateString('tr-TR');
         const reason = w.reason ? (w.reason.length > 50 ? w.reason.substring(0, 50) + '...' : w.reason) : 'Sebep belirtilmemiş';
-        return `**#${w.id}** — ${reason}\n> 📅 ${date} • Yetkili: <@${w.moderator_id}>`;
+        return `**#${w.id}** — ${reason}\n> <:nc_calendar:1586389420800745574> ${date} • Yetkili: <@${w.moderator_id}>`;
     });
 
     embed.setDescription(lines.join('\n\n') || 'Uyarı bulunamadı.');

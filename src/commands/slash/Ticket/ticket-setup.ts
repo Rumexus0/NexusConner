@@ -193,7 +193,7 @@ export = {
             const panelId = interaction.options.getInteger('panel-id');
             const name = interaction.options.getString('isim');
             const description = interaction.options.getString('açıklama');
-            const emoji = interaction.options.getString('emoji') || '📩';
+            const emoji = interaction.options.getString('emoji') || '<:nc_inbox:1586817924109180988>';
             const staffRole = interaction.options.getRole('yetkili-rol');
 
             const panel = ticketDb.getPanel(panelId);
@@ -393,7 +393,7 @@ export = {
             const stats = ticketDb.getStats(interaction.guild.id);
 
             const ratingStars = stats.avgRating
-                ? '⭐'.repeat(Math.round(stats.avgRating)) + ` (${stats.avgRating}/5)`
+                ? '<:nc_star:1586395828824834240>'.repeat(Math.round(stats.avgRating)) + ` (${stats.avgRating}/5)`
                 : 'Henüz değerlendirme yok';
 
             let staffList = 'Henüz veri yok';

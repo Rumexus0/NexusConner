@@ -92,13 +92,13 @@ export = {
         } catch (error: any) {
             console.error('Emoji ekleme hatası:', error);
             
-            let errorMessage = '❌ Emoji eklenirken bir hata oluştu.';
+            let errorMessage = '<:nc_error:1586389445400076321> Emoji eklenirken bir hata oluştu.';
             
             // Discord API'den dönebilecek yaygın hataları Türkçeleştirip gösterelim
             if (error.code === 30008) {
-                errorMessage = '❌ Hata: Sunucudaki **maksimum emoji sınırına** ulaşıldı! Yeni emoji eklemek için eskileri silmeniz gerekebilir.';
+                errorMessage = '<:nc_error:1586389445400076321> Hata: Sunucudaki **maksimum emoji sınırına** ulaşıldı! Yeni emoji eklemek için eskileri silmeniz gerekebilir.';
             } else if (error.code === 50035) {
-                errorMessage = '❌ Hata: Dosya boyutu çok büyük (Maksimum 256KB olmalı) veya resim formatı geçersiz!';
+                errorMessage = '<:nc_error:1586389445400076321> Hata: Dosya boyutu çok büyük (Maksimum 256KB olmalı) veya resim formatı geçersiz!';
             }
             
             message.channel.send({ content: errorMessage });

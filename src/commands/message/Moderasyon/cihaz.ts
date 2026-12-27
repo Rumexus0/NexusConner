@@ -98,10 +98,10 @@ export = {
             if (member.presence?.activities && member.presence.activities.length > 0) {
                 const activities = member.presence.activities.map((activity: any) => {
                     switch (activity.type) {
-                        case 0: return `🎮 Oynuyor: ${activity.name}`;
+                        case 0: return `<:nc_game:1586389456552726688> Oynuyor: ${activity.name}`;
                         case 2: return `🎧 Dinliyor: ${activity.name}`;
                         case 3: return `📺 İzliyor: ${activity.name}`;
-                        case 4: return `📝 Durum: ${activity.state || ''}`;
+                        case 4: return `<:nc_edit:1586389441751031899> Durum: ${activity.state || ''}`;
                         default: return activity.name;
                     }
                 });
@@ -188,10 +188,10 @@ function getPlatformsText(platforms: any) {
 
 function getStatusText(status: any) {
     const statusMap: Record<string, string> = {
-        'online': '🟢 Çevrimiçi',
-        'idle': '🟡 Boşta',
-        'dnd': '🔴 Rahatsız Etmeyin',
-        'offline': '⚫ Çevrimdışı'
+        'online': '<:nc_dot_green:1586389435451445310> Çevrimiçi',
+        'idle': '<:nc_dot_yellow:1586395818120970260> Boşta',
+        'dnd': '<:nc_dot_red:1586389438551040093> Rahatsız Etmeyin',
+        'offline': '<:nc_dot_gray:1586817898092036236> Çevrimdışı'
     };
     return statusMap[status] || '⚪ Bilinmiyor';
 }

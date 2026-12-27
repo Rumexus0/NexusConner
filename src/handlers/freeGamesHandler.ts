@@ -114,7 +114,7 @@ class FreeGamesHandler {
             // Platforma göre renk ve emoji belirle
             let platformColor = '#00ff00';
             let platformName = 'Diğer Platform';
-            let platformEmoji = '🎮';
+            let platformEmoji = '<:nc_game:1586389456552726688>';
             
             if (game.platforms.toLowerCase().includes('epic')) {
                 platformColor = '#FFFFFF'; // Epic Games Beyaz/Siyah

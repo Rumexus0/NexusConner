@@ -1,27 +1,29 @@
+import EMOJIS = require('./emojis');
+
 interface EmojiEntry {
     id: string | null;
     fallback: string;
 }
 
 const EMOJI_CONFIG: Record<string, EmojiEntry> = {
-    stat_clock:     { id: null, fallback: '⏰' },
-    stat_calendar:  { id: null, fallback: '📅' },
-    stat_calendar2: { id: null, fallback: '📆' },
-    stat_month:     { id: null, fallback: '🗓️' },
-    stat_infinity:  { id: null, fallback: '♾️' },
-    stat_crown:     { id: null, fallback: '👑' },
-    stat_silver:    { id: null, fallback: '🥈' },
-    stat_bronze:    { id: null, fallback: '🥉' },
+    stat_clock:     { id: null, fallback: EMOJIS.CLOCK },
+    stat_calendar:  { id: null, fallback: EMOJIS.CALENDAR },
+    stat_calendar2: { id: null, fallback: EMOJIS.CALENDAR },
+    stat_month:     { id: null, fallback: EMOJIS.CALENDAR },
+    stat_infinity:  { id: null, fallback: EMOJIS.SPARKLE },
+    stat_crown:     { id: null, fallback: EMOJIS.CROWN },
+    stat_silver:    { id: null, fallback: EMOJIS.TROPHY },
+    stat_bronze:    { id: null, fallback: EMOJIS.STAR },
     stat_dot:       { id: null, fallback: '▸' },
-    stat_arrow_up:  { id: null, fallback: '📈' },
+    stat_arrow_up:  { id: null, fallback: EMOJIS.TREND },
     stat_line:      { id: null, fallback: '─' },
 
-    stat_msg:       { id: null, fallback: '💬' },
-    stat_msg_fire:  { id: null, fallback: '🔥' },
+    stat_msg:       { id: null, fallback: EMOJIS.CHAT },
+    stat_msg_fire:  { id: null, fallback: EMOJIS.FIRE },
 
-    stat_mic:       { id: null, fallback: '🎙️' },
-    stat_mic_fire:  { id: null, fallback: '🔥' },
-    stat_headphone: { id: null, fallback: '🎧' },
+    stat_mic:       { id: null, fallback: EMOJIS.MIC },
+    stat_mic_fire:  { id: null, fallback: EMOJIS.FIRE },
+    stat_headphone: { id: null, fallback: EMOJIS.MUSIC },
 };
 
 function getEmoji(name: string): string {

@@ -28,7 +28,7 @@ const roleSelectPatch = `
         const data = buildSystemCategoryPanel(guild, user, category);
         
         await safeUpdate(interaction, data);
-        await interaction.followUp({ content: '✅ Rol ayarı kaydedildi.', flags: 64 });
+        await interaction.followUp({ content: '<:nc_success:1586389522743164950> Rol ayarı kaydedildi.', flags: 64 });
         return;
     }
 
@@ -94,7 +94,7 @@ const stringSelectPatch = `
         const data = buildSystemCategoryPanel(guild, user, 'level');
         
         await safeUpdate(interaction, data);
-        await interaction.followUp({ content: \`✅ Level **\${level}** rolü silindi.\`, flags: 64 });
+        await interaction.followUp({ content: \`<:nc_success:1586389522743164950> Level **\${level}** rolü silindi.\`, flags: 64 });
         return;
     }
 `;
@@ -137,7 +137,7 @@ const channelSelectPatch = `
         const data = buildSystemCategoryPanel(guild, user, category);
         
         await safeUpdate(interaction, data);
-        await interaction.followUp({ content: '✅ Kanal ayarı kaydedildi.', flags: 64 });
+        await interaction.followUp({ content: '<:nc_success:1586389522743164950> Kanal ayarı kaydedildi.', flags: 64 });
         return;
     }
 `;
@@ -189,7 +189,7 @@ const modalPatch = `
         const level = interaction.fields.getTextInputValue('level_input').trim();
         
         if (isNaN(level) || parseInt(level) <= 0) {
-            return interaction.reply({ content: '❌ Level pozitif bir tam sayı olmalıdır.', flags: 64 });
+            return interaction.reply({ content: '<:nc_error:1586389445400076321> Level pozitif bir tam sayı olmalıdır.', flags: 64 });
         }
         
         const guildId = guild.id;
@@ -204,7 +204,7 @@ const modalPatch = `
         const { buildSystemCategoryPanel } = require('../utils/panel/buildSettingsPanelV2');
         const data = buildSystemCategoryPanel(guild, user, 'level');
         await safeUpdate(interaction, data);
-        await interaction.followUp({ content: \`✅ Level **\${level}** için <@&\${roleId}> rolü ayarlandı.\`, flags: 64 });
+        await interaction.followUp({ content: \`<:nc_success:1586389522743164950> Level **\${level}** için <@&\${roleId}> rolü ayarlandı.\`, flags: 64 });
         return;
     }
 `;

@@ -37,9 +37,9 @@ export = {
                         if (logChannel) {
                             let channelName = reaction.message.channel.name;
                             if (reaction.message.channel.parent) {
-                                channelName = `${reaction.message.channel.parent.name} › 💬 ${channelName}`;
+                                channelName = `${reaction.message.channel.parent.name} › <:nc_chat:1586389426311929938> ${channelName}`;
                             } else {
-                                channelName = `💬 ${channelName}`;
+                                channelName = `<:nc_chat:1586389426311929938> ${channelName}`;
                             }
                             
                             let emojiDisplay = reaction.emoji.id ? `<${reaction.emoji.animated ? 'a' : ''}:${reaction.emoji.name}:${reaction.emoji.id}>` : reaction.emoji.name;

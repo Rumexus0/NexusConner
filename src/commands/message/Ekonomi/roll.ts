@@ -144,6 +144,6 @@ function sendEmbedResult(message: any, result: any, min: any, max: any) {
     // Kullanıcının sunucudaki takma adı (yoksa normal adı)
     const displayName = message.member ? message.member.displayName : message.author.username;
 
-    const text = `**🎲 | ${displayName}** ${rollText}.\n**<:blank:1507509619814039632> |**  ${prefix} **${result}**!`;
+    const text = `**<:nc_dice:1586817933689229494> | ${displayName}** ${rollText}.\n**<:blank:1507509619814039632> |**  ${prefix} **${result}**!`;
     return message.channel.send(text);
 }

@@ -207,7 +207,7 @@ export = [
             const embed = new EmbedBuilder()
                 .setColor(0x2ECC71)
                 .setTitle('🛡️ İzin Listesine Eklendi')
-                .setDescription(`✅ ${targetName} koruma izin listesine **eklendi**.\n\nBu ${targetType === 'user' ? 'kişi' : 'role sahip kişiler'} artık koruma sistemi tarafından engellenmeyecek.`)
+                .setDescription(`<:nc_success:1586389522743164950> ${targetName} koruma izin listesine **eklendi**.\n\nBu ${targetType === 'user' ? 'kişi' : 'role sahip kişiler'} artık koruma sistemi tarafından engellenmeyecek.`)
                 .addFields({
                     name: `${EMOJIS.LIST} İzin Listesi (${list.length} kayıt)`,
                     value: list.length > 0

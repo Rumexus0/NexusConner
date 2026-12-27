@@ -90,7 +90,7 @@ export = {
 
                 // Tepki collector'ı
                 const filter = (reaction: any, user: any) => {
-                    return ['⬅️', '➡️', '❌'].includes(reaction.emoji.name) && 
+                    return ['<:nc_left:1586395806158684353>', '<:nc_right:1586395808801095701>', '<:nc_error:1586389445400076321>'].includes(reaction.emoji.name) && 
                            user.id === message.author.id;
                 };
 
@@ -108,11 +108,11 @@ export = {
                         // İzin hatasını görmezden gel
                     }
 
-                    if (reaction.emoji.name === '⬅️' && currentPage > 1) {
+                    if (reaction.emoji.name === '<:nc_left:1586395806158684353>' && currentPage > 1) {
                         currentPage--;
-                    } else if (reaction.emoji.name === '➡️' && currentPage < totalPages) {
+                    } else if (reaction.emoji.name === '<:nc_right:1586395808801095701>' && currentPage < totalPages) {
                         currentPage++;
-                    } else if (reaction.emoji.name === '❌') {
+                    } else if (reaction.emoji.name === '<:nc_error:1586389445400076321>') {
                         collector.stop();
                         return sentMessage.edit({ 
                             content: `${EMOJIS.ERROR} Ban listesi kapatıldı.`, 

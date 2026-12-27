@@ -41,7 +41,7 @@ const LANG_NAMES: Record<string, string> = {
 };
 
 function getFlag(code: any) {
-    return FLAG_EMOJIS[code] || '🌐';
+    return FLAG_EMOJIS[code] || '<:nc_globe:1586389459601981472>';
 }
 
 function getLangName(code: any) {

@@ -36,52 +36,52 @@ const V2_TYPES = new Set([
 
 // V2 TextDisplay içinde özel emojiler başlık/altbilgi dahil her yerde render edilir.
 const HEADING_EMOJI_MAP: [string, string][] = [
-    ['❌', EMOJIS.ERROR], ['✖️', EMOJIS.ERROR],
-    ['✅', EMOJIS.SUCCESS],
-    ['⚠️', EMOJIS.WARN], ['⚠', EMOJIS.WARN],
-    ['ℹ️', EMOJIS.INFO], ['ℹ', EMOJIS.INFO],
-    ['🚫', EMOJIS.BAN], ['⛔', EMOJIS.BAN],
-    ['⏳', EMOJIS.LOADING], ['🔄', EMOJIS.REFRESH],
-    ['✨', EMOJIS.SPARKLE],
-    ['🟢', EMOJIS.DOT_GREEN], ['🔴', EMOJIS.DOT_RED],
-    ['🛡️', EMOJIS.SHIELD], ['🛡', EMOJIS.SHIELD],
-    ['🔨', EMOJIS.HAMMER],
-    ['🔒', EMOJIS.LOCK], ['🔓', EMOJIS.UNLOCK],
-    ['🗑️', EMOJIS.TRASH], ['🗑', EMOJIS.TRASH],
-    ['📝', EMOJIS.EDIT], ['✏️', EMOJIS.EDIT], ['✏', EMOJIS.EDIT],
-    ['🔔', EMOJIS.BELL],
-    ['🔇', EMOJIS.MUTE], ['🔊', EMOJIS.VOICE],
+    ['<:nc_error:1586389445400076321>', EMOJIS.ERROR], ['✖️', EMOJIS.ERROR],
+    ['<:nc_success:1586389522743164950>', EMOJIS.SUCCESS],
+    ['<:nc_warn:1586389557107101698>', EMOJIS.WARN], ['<:nc_warn:1586389557107101698>', EMOJIS.WARN],
+    ['<:nc_info:1586389471149031575>', EMOJIS.INFO], ['<:nc_info:1586389471149031575>', EMOJIS.INFO],
+    ['<:nc_block:1586817930530652272>', EMOJIS.BAN], ['<:nc_block:1586817930530652272>', EMOJIS.BAN],
+    ['<:nc_hourglass:1586817943407431766>', EMOJIS.LOADING], ['<:nc_refresh:1586389506972712961>', EMOJIS.REFRESH],
+    ['<:nc_sparkle:1586389519609892974>', EMOJIS.SPARKLE],
+    ['<:nc_dot_green:1586389435451445310>', EMOJIS.DOT_GREEN], ['<:nc_dot_red:1586389438551040093>', EMOJIS.DOT_RED],
+    ['<:nc_shield:1586389516501909554>', EMOJIS.SHIELD], ['<:nc_shield:1586389516501909554>', EMOJIS.SHIELD],
+    ['<:nc_hammer:1586389462466961568>', EMOJIS.HAMMER],
+    ['<:nc_lock:1586389487762677760>', EMOJIS.LOCK], ['<:nc_unlock:1586389545207988439>', EMOJIS.UNLOCK],
+    ['<:nc_trash:1586389532234883193>', EMOJIS.TRASH], ['<:nc_trash:1586389532234883193>', EMOJIS.TRASH],
+    ['<:nc_edit:1586389441751031899>', EMOJIS.EDIT], ['<:nc_edit:1586389441751031899>', EMOJIS.EDIT], ['<:nc_edit:1586389441751031899>', EMOJIS.EDIT],
+    ['<:nc_bell:1586389411749302332>', EMOJIS.BELL],
+    ['<:nc_mute:1586389498625916989>', EMOJIS.MUTE], ['<:nc_voice:1586389554548576348>', EMOJIS.VOICE],
     ['🆔', EMOJIS.ID],
-    ['👤', EMOJIS.USER], ['👥', EMOJIS.USERS], ['🤖', EMOJIS.BOT],
-    ['📅', EMOJIS.CALENDAR], ['⏰', EMOJIS.CLOCK], ['⏱️', EMOJIS.CLOCK], ['⏱', EMOJIS.CLOCK],
-    ['💬', EMOJIS.CHAT], ['📩', EMOJIS.CHAT],
-    ['🔗', EMOJIS.LINK], ['🌐', EMOJIS.GLOBE],
-    ['📁', EMOJIS.FOLDER], ['📂', EMOJIS.FOLDER],
-    ['📌', EMOJIS.PIN],
-    ['📊', EMOJIS.CHART], ['📈', EMOJIS.TREND], ['📋', EMOJIS.LIST],
-    ['⚙️', EMOJIS.SETTINGS], ['⚙', EMOJIS.SETTINGS], ['🔧', EMOJIS.SETTINGS], ['🛠️', EMOJIS.SETTINGS], ['🛠', EMOJIS.SETTINGS],
-    ['🔍', EMOJIS.SEARCH], ['💡', EMOJIS.IDEA], ['⚡', EMOJIS.BOLT],
-    ['🎫', EMOJIS.TICKET], ['🏆', EMOJIS.TROPHY], ['🏅', EMOJIS.TROPHY],
-    ['💰', EMOJIS.COIN], ['🎉', EMOJIS.PARTY], ['🔥', EMOJIS.FIRE],
-    ['🎮', EMOJIS.GAME], ['🎯', EMOJIS.TARGET], ['🎭', EMOJIS.MASK],
-    ['🎵', EMOJIS.MUSIC], ['🎶', EMOJIS.MUSIC], ['🎹', EMOJIS.MUSIC],
-    ['🖼️', EMOJIS.IMAGE], ['🖼', EMOJIS.IMAGE], ['📸', EMOJIS.IMAGE], ['📷', EMOJIS.IMAGE], ['🎨', EMOJIS.IMAGE],
-    ['🎤', EMOJIS.MIC],
-    ['🏷️', EMOJIS.TAG], ['🏷', EMOJIS.TAG],
-    ['↩️', EMOJIS.BACK], ['↩', EMOJIS.BACK], ['🔙', EMOJIS.BACK],
-    ['⬅️', EMOJIS.LEFT], ['⬅', EMOJIS.LEFT], ['◀️', EMOJIS.LEFT], ['◀', EMOJIS.LEFT],
-    ['➡️', EMOJIS.RIGHT], ['➡', EMOJIS.RIGHT], ['▶️', EMOJIS.RIGHT], ['▶', EMOJIS.RIGHT],
-    ['➕', EMOJIS.PLUS], ['📥', EMOJIS.PLUS],
-    ['➖', EMOJIS.MINUS],
-    ['🟡', EMOJIS.DOT_YELLOW], ['🟠', EMOJIS.DOT_YELLOW],
-    ['🏠', EMOJIS.HOME],
-    ['📖', EMOJIS.BOOK], ['📚', EMOJIS.BOOK], ['📜', EMOJIS.BOOK], ['📄', EMOJIS.BOOK],
-    ['⭐', EMOJIS.STAR], ['🌟', EMOJIS.STAR],
-    ['📆', EMOJIS.CALENDAR], ['🗓️', EMOJIS.CALENDAR], ['🗓', EMOJIS.CALENDAR],
-    ['🕒', EMOJIS.CLOCK], ['🕐', EMOJIS.CLOCK], ['🕰️', EMOJIS.CLOCK],
-    ['🛑', EMOJIS.BAN], ['✋', EMOJIS.BAN],
+    ['<:nc_user:1586389548668293280>', EMOJIS.USER], ['<:nc_users:1586389551587266581>', EMOJIS.USERS], ['<:nc_bot:1586389417709539438>', EMOJIS.BOT],
+    ['<:nc_calendar:1586389420800745574>', EMOJIS.CALENDAR], ['<:nc_clock:1586389429524631724>', EMOJIS.CLOCK], ['<:nc_stopwatch:1586817920854528171>', EMOJIS.CLOCK], ['<:nc_stopwatch:1586817920854528171>', EMOJIS.CLOCK],
+    ['<:nc_chat:1586389426311929938>', EMOJIS.CHAT], ['<:nc_inbox:1586817924109180988>', EMOJIS.CHAT],
+    ['<:nc_link:1586389474366066759>', EMOJIS.LINK], ['<:nc_globe:1586389459601981472>', EMOJIS.GLOBE],
+    ['<:nc_folder:1586389453486825543>', EMOJIS.FOLDER], ['<:nc_folder:1586389453486825543>', EMOJIS.FOLDER],
+    ['<:nc_pin:1586389504510529657>', EMOJIS.PIN],
+    ['<:nc_chart:1586389423766118411>', EMOJIS.CHART], ['<:nc_trend:1586389535267233973>', EMOJIS.TREND], ['<:nc_list:1586389478086541334>', EMOJIS.LIST],
+    ['<:nc_settings:1586389513272295495>', EMOJIS.SETTINGS], ['<:nc_settings:1586389513272295495>', EMOJIS.SETTINGS], ['<:nc_tools:1586817907621494954>', EMOJIS.SETTINGS], ['<:nc_tools:1586817907621494954>', EMOJIS.SETTINGS], ['<:nc_tools:1586817907621494954>', EMOJIS.SETTINGS],
+    ['<:nc_search:1586389509866786860>', EMOJIS.SEARCH], ['<:nc_idea:1586389468200308737>', EMOJIS.IDEA], ['<:nc_bolt:1586389414660018260>', EMOJIS.BOLT],
+    ['<:nc_ticket:1586389528912863255>', EMOJIS.TICKET], ['<:nc_trophy:1586389542284558511>', EMOJIS.TROPHY], ['🏅', EMOJIS.TROPHY],
+    ['<:nc_coin:1586389432070701179>', EMOJIS.COIN], ['<:nc_party:1586389501301756083>', EMOJIS.PARTY], ['<:nc_fire:1586389450316058788>', EMOJIS.FIRE],
+    ['<:nc_game:1586389456552726688>', EMOJIS.GAME], ['<:nc_target:1586389526111330527>', EMOJIS.TARGET], ['<:nc_mask:1586389490996617317>', EMOJIS.MASK],
+    ['<:nc_music:1586389495476125768>', EMOJIS.MUSIC], ['<:nc_music:1586389495476125768>', EMOJIS.MUSIC], ['🎹', EMOJIS.MUSIC],
+    ['<:nc_image:1586395793990881430>', EMOJIS.IMAGE], ['<:nc_image:1586395793990881430>', EMOJIS.IMAGE], ['<:nc_camera:1586817904349806772>', EMOJIS.IMAGE], ['📷', EMOJIS.IMAGE], ['<:nc_palette:1586817900877189283>', EMOJIS.IMAGE],
+    ['<:nc_mic:1586395797212233808>', EMOJIS.MIC],
+    ['<:nc_tag:1586395800223613181>', EMOJIS.TAG], ['<:nc_tag:1586395800223613181>', EMOJIS.TAG],
+    ['<:nc_back:1586395803289784362>', EMOJIS.BACK], ['<:nc_back:1586395803289784362>', EMOJIS.BACK], ['🔙', EMOJIS.BACK],
+    ['<:nc_left:1586395806158684353>', EMOJIS.LEFT], ['<:nc_left:1586395806158684353>', EMOJIS.LEFT], ['<:nc_left:1586395806158684353>', EMOJIS.LEFT], ['<:nc_left:1586395806158684353>', EMOJIS.LEFT],
+    ['<:nc_right:1586395808801095701>', EMOJIS.RIGHT], ['<:nc_right:1586395808801095701>', EMOJIS.RIGHT], ['<:nc_play:1586817916987506802>', EMOJIS.RIGHT], ['<:nc_play:1586817916987506802>', EMOJIS.RIGHT],
+    ['<:nc_plus:1586395812118663310>', EMOJIS.PLUS], ['<:nc_download:1586817940295127092>', EMOJIS.PLUS],
+    ['<:nc_minus:1586395815126245430>', EMOJIS.MINUS],
+    ['<:nc_dot_yellow:1586395818120970260>', EMOJIS.DOT_YELLOW], ['🟠', EMOJIS.DOT_YELLOW],
+    ['<:nc_home:1586395822856343613>', EMOJIS.HOME],
+    ['<:nc_book:1586395825846624327>', EMOJIS.BOOK], ['<:nc_book:1586395825846624327>', EMOJIS.BOOK], ['📜', EMOJIS.BOOK], ['📄', EMOJIS.BOOK],
+    ['<:nc_star:1586395828824834240>', EMOJIS.STAR], ['🌟', EMOJIS.STAR],
+    ['<:nc_calendar:1586389420800745574>', EMOJIS.CALENDAR], ['<:nc_calendar:1586389420800745574>', EMOJIS.CALENDAR], ['<:nc_calendar:1586389420800745574>', EMOJIS.CALENDAR],
+    ['<:nc_clock:1586389429524631724>', EMOJIS.CLOCK], ['<:nc_clock:1586389429524631724>', EMOJIS.CLOCK], ['🕰️', EMOJIS.CLOCK],
+    ['<:nc_stop:1586817937052799201>', EMOJIS.BAN], ['✋', EMOJIS.BAN],
     ['👢', EMOJIS.HAMMER], ['⚔️', EMOJIS.HAMMER], ['⚔', EMOJIS.HAMMER], ['🏹', EMOJIS.TARGET],
-    ['💀', EMOJIS.WARN],
+    ['<:nc_skull:1586817927167086755>', EMOJIS.WARN],
     ['🤍', EMOJIS.SPARKLE],
     // Eski gri/mavi NexusConner custom emojilerini de yeni unified nc_* setine yükselt
     ['<:member:1521966645734543570>', EMOJIS.USER],
@@ -253,11 +253,11 @@ function safeColor(color: any): number | null {
 
 function inferAccentFromText(text: string): number {
     if (!text) return DEFAULT_ACCENT;
-    if (text.includes(EMOJIS.ERROR) || text.includes(EMOJIS.BAN) || text.startsWith('❌') || text.startsWith('🚫')) return 0xED4245;
-    if (text.includes(EMOJIS.SUCCESS) || text.startsWith('✅')) return 0x22C55E;
-    if (text.includes(EMOJIS.WARN) || text.startsWith('⚠')) return 0xF59E0B;
-    if (text.includes(EMOJIS.LOADING) || text.startsWith('⏳')) return 0x6366F1;
-    if (text.includes(EMOJIS.INFO) || text.startsWith('ℹ')) return 0x38BDF8;
+    if (text.includes(EMOJIS.ERROR) || text.includes(EMOJIS.BAN) || text.startsWith('<:nc_error:1586389445400076321>') || text.startsWith('<:nc_block:1586817930530652272>')) return 0xED4245;
+    if (text.includes(EMOJIS.SUCCESS) || text.startsWith('<:nc_success:1586389522743164950>')) return 0x22C55E;
+    if (text.includes(EMOJIS.WARN) || text.startsWith('<:nc_warn:1586389557107101698>')) return 0xF59E0B;
+    if (text.includes(EMOJIS.LOADING) || text.startsWith('<:nc_hourglass:1586817943407431766>')) return 0x6366F1;
+    if (text.includes(EMOJIS.INFO) || text.startsWith('<:nc_info:1586389471149031575>')) return 0x38BDF8;
     return DEFAULT_ACCENT;
 }
 

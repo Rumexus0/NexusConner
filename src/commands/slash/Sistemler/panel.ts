@@ -34,7 +34,7 @@ export = {
         } catch (error) {
             console.error('Panel komutu hatası:', error);
 
-            const errorContent = '❌ Panel oluşturulurken bir hata oluştu.';
+            const errorContent = '<:nc_error:1586389445400076321> Panel oluşturulurken bir hata oluştu.';
             try {
                 if (interaction.deferred || interaction.replied) {
                     await interaction.editReply({ content: errorContent });

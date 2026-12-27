@@ -47,8 +47,8 @@ export = {
 
         const commandList = pageKeys.map((cmd, i) => {
             const data = cmds[cmd];
-            const status = data.lastAction === 'added' ? '✅' :
-                          data.lastAction === 'removed' ? '❌' : '➖';
+            const status = data.lastAction === 'added' ? '<:nc_success:1586389522743164950>' :
+                          data.lastAction === 'removed' ? '<:nc_error:1586389445400076321>' : '<:nc_minus:1586395815126245430>';
             return `\`${startIndex + i + 1}.\` ${status} **${prefix}${cmd}** → <@&${data.roleId}> • \`${data.usageCount}\` kullanım`;
         }).join('\n');
 
