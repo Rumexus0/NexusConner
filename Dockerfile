@@ -2,7 +2,7 @@
 FROM rust:1.83-slim-bookworm AS rust-builder
 WORKDIR /build
 COPY native/nexus-core ./native/nexus-core
-RUN cd native/nexus-core && cargo build --release \
+RUN cd native/nexus-core && CARGO_BUILD_JOBS=1 cargo build --release \
   && mkdir -p /out \
   && cp target/release/libnexus_core.so /out/nexus-core.node
 
@@ -29,15 +29,15 @@ WORKDIR /app
 
 # 1) Ana bot (NexusConner) bağımlılıkları (tsc build için devDependencies dahil)
 COPY package*.json ./
-RUN npm install
+RUN NODE_OPTIONS="--max-old-space-size=1024" npm install --no-audit --no-fund --maxsockets=2 && npm cache clean --force
 
 # 2) Müzik botu (NexusMusic) bağımlılıkları (tsc build için devDependencies dahil)
 COPY NexusMusic/package*.json ./NexusMusic/
-RUN cd NexusMusic && npm install
+RUN cd NexusMusic && NODE_OPTIONS="--max-old-space-size=1024" npm install --no-audit --no-fund --maxsockets=2 && npm cache clean --force
 
 # 3) Dashboard API sunucusu bağımlılıkları
 COPY dashboard/package*.json ./dashboard/
-RUN cd dashboard && npm install
+RUN cd dashboard && NODE_OPTIONS="--max-old-space-size=1024" npm install --no-audit --no-fund --maxsockets=2 && npm cache clean --force
 
 # Proje dosyalarını kopyala
 COPY . .
