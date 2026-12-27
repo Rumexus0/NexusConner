@@ -147,11 +147,11 @@ function LandingContent() {
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.035em] text-white leading-[1.08]">
-              Discord Sunucu Güvenliği ve Müzik Yönetim Merkezi
+              Discord Sunucu Güvenliği ve Yönetim Merkezi
             </h1>
 
             <p className="mt-6 text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
-              NexusConner gelişmiş moderasyon araçları ile NexusMusic ses stüdyosunu tek merkezden yapılandırın.
+              NexusConner gelişmiş moderasyon araçlarını, koruma sistemlerini ve sunucu ayarlarını tek merkezden yapılandırın.
             </p>
 
             {error && (
@@ -233,12 +233,12 @@ function LandingContent() {
         {/* ─── Platform Modules (2 clean balanced columns) ─── */}
         <section className="border-b border-sky-200/[0.08] px-6 py-20">
           <div className="max-w-5xl mx-auto">
-            <div className="mb-10">
-              <div className="text-xs font-mono uppercase tracking-wider text-sky-300 mb-2">Platform Modülleri</div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">İki Bağımsız Sistemin Entegrasyonu</h2>
+            <div className="mb-10 text-center">
+              <div className="text-xs font-mono uppercase tracking-wider text-sky-300 mb-2">Platform Modülü</div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Tek Merkezden Tam Sunucu Yönetimi</h2>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="max-w-2xl mx-auto">
               {/* Module 1: NexusConner */}
               <div className="bg-[#0d1926]/85 backdrop-blur-md rounded-2xl border border-sky-300/20 p-7 flex flex-col justify-between hover:border-sky-300/40 transition-colors">
                 <div>

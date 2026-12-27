@@ -14,8 +14,8 @@ export const viewport = {
 };
 
 export const metadata = {
-  title: "Nexus Platform | Sunucu ve Müzik Yönetimi",
-  description: "NexusConner ve NexusMusic entegre yönetim platformu",
+  title: "Nexus Platform | Sunucu Yönetimi",
+  description: "NexusConner Discord sunucu güvenliği ve yönetim platformu",
   referrer: "no-referrer",
   manifest: "/manifest.json",
   icons: {
