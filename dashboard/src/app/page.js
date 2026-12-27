@@ -3,11 +3,11 @@
 import { useAuth } from '@/components/providers/AuthProvider';
 import { Navbar } from '@/components/layout/Navbar';
 import { Button } from '@/components/ui/Button';
+import { WinterEffects } from '@/components/ui/WinterEffects';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 
-// Custom inline minimal SVG icons
 function ServerIcon(props) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -48,22 +48,6 @@ function LockIcon(props) {
   );
 }
 
-function ShieldCheckIcon(props) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-    </svg>
-  );
-}
-
-function ActivityIcon(props) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-    </svg>
-  );
-}
-
 function CpuIcon(props) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -81,15 +65,6 @@ function CpuIcon(props) {
   );
 }
 
-function ArrowRightIcon(props) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <line x1="5" y1="12" x2="19" y2="12" />
-      <polyline points="12 5 19 12 12 19" />
-    </svg>
-  );
-}
-
 function VolumeIcon(props) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -100,11 +75,11 @@ function VolumeIcon(props) {
   );
 }
 
-function DiscIcon(props) {
+function ArrowRightIcon(props) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <circle cx="12" cy="12" r="10" />
-      <circle cx="12" cy="12" r="3" />
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <line x1="5" y1="12" x2="19" y2="12" />
+      <polyline points="12 5 19 12 12 19" />
     </svg>
   );
 }
@@ -152,33 +127,34 @@ function LandingContent() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-canvas-mesh text-[#eceef2] flex flex-col pt-14 selection:bg-indigo-500/20 selection:text-indigo-200">
-        
+      <WinterEffects density={65} showSanta />
+      <main
+        className="relative z-10 min-h-screen text-[#eaf2f9] flex flex-col pt-14 selection:bg-sky-400/20 selection:text-sky-100"
+        style={{
+          background: 'linear-gradient(180deg, #071019 0%, #0b1622 48%, #08111a 100%)',
+        }}
+      >
         {/* ─── Hero Section ─── */}
-        <section className="relative border-b border-white/[0.08] px-6 py-20 lg:py-28">
+        <section className="relative border-b border-sky-200/[0.08] px-6 py-24 lg:py-32">
           <div className="relative max-w-4xl mx-auto text-center">
-            
-            {/* Top Operational Pill */}
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.12] bg-[#111420]/90 px-4 py-1.5 text-xs text-zinc-300 mb-8 shadow-sm">
-              <span className={`h-2 w-2 rounded-full ${botStatus.bot.online ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
-              <span className="font-mono text-[11px] text-zinc-400">v2.4.0</span>
-              <span className="text-zinc-600">/</span>
-              <span className="font-medium text-zinc-200">{botStatus.bot.name} Çekirdeği</span>
+            {/* Operational winter badge */}
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-sky-200/15 bg-[#0e1b29]/80 backdrop-blur-md px-4 py-1.5 text-xs text-sky-100 mb-8 shadow-sm">
+              <span className={`h-2 w-2 rounded-full ${botStatus.bot.online ? 'bg-emerald-400' : 'bg-rose-400'}`} />
+              <span className="font-mono text-[11px] text-amber-300">Kış Sürümü</span>
+              <span className="text-sky-200/30">/</span>
+              <span className="font-medium text-sky-100">{botStatus.bot.name} Çekirdeği</span>
             </div>
 
-            {/* Main Headline */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.035em] text-white leading-[1.08]">
               Discord Sunucu Güvenliği ve Müzik Yönetim Merkezi
             </h1>
 
-            {/* Subtitle */}
-            <p className="mt-6 text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto leading-relaxed font-normal">
+            <p className="mt-6 text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
               NexusConner gelişmiş moderasyon araçları ile NexusMusic ses stüdyosunu tek merkezden yapılandırın.
             </p>
 
-            {/* OAuth Error Feedback */}
             {error && (
-              <div className="mt-6 max-w-md mx-auto rounded-lg border border-red-500/30 bg-[#191114] p-3 text-xs text-red-300 text-left">
+              <div className="mt-6 max-w-md mx-auto rounded-xl border border-rose-400/30 bg-[#1e1218]/90 p-3 text-xs text-rose-200 text-left">
                 {error === 'access_denied' && 'Giriş işlemi kullanıcı tarafından iptal edildi.'}
                 {error === 'oauth_failed' && 'OAuth2 oturumu açılamadı. Lütfen tekrar deneyin.'}
                 {error === 'unauthorized' && 'Bu bölüme erişmek için giriş yapmalısınız.'}
@@ -187,142 +163,135 @@ function LandingContent() {
               </div>
             )}
 
-            {/* Main Action Bar */}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
               {mounted && !user ? (
-                <div className="flex flex-wrap items-center justify-center gap-3">
-                  <Button 
-                    onClick={login}
-                    isLoading={loading}
-                    variant="discord"
-                    size="lg"
-                    className="h-11 px-7 rounded-lg text-xs font-bold tracking-wide flex items-center gap-2.5"
-                  >
-                    <DiscordLogo className="h-4 w-4" />
-                    <span>Discord ile Giriş Yap</span>
-                  </Button>
-                </div>
+                <Button
+                  onClick={login}
+                  isLoading={loading}
+                  variant="discord"
+                  size="lg"
+                  className="h-11 px-7 rounded-xl text-xs font-bold tracking-wide flex items-center gap-2.5"
+                >
+                  <DiscordLogo className="h-4 w-4" />
+                  <span>Discord ile Giriş Yap</span>
+                </Button>
               ) : mounted && user ? (
-                <div className="flex flex-wrap items-center justify-center gap-3">
+                <>
                   <Link
                     href="/dashboard"
-                    className="btn-tactile-primary h-11 px-6 rounded-lg text-xs font-bold text-white flex items-center gap-2"
+                    className="h-11 px-6 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 border border-sky-300/25 flex items-center gap-2 transition-all shadow-lg shadow-sky-950/50"
                   >
                     <span>Yönetim Paneline Git</span>
-                    <ArrowRightIcon className="h-3.5 w-3.5 text-indigo-300" />
+                    <ArrowRightIcon className="h-3.5 w-3.5" />
                   </Link>
 
                   <Link
                     href="/music"
-                    className="btn-tactile-secondary h-11 px-6 rounded-lg text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-2"
+                    className="h-11 px-6 rounded-xl text-xs font-bold text-emerald-300 hover:text-emerald-200 bg-[#0e1b29]/80 hover:bg-[#132537] border border-sky-200/15 flex items-center gap-2 transition-colors"
                   >
                     <span>NexusMusic</span>
-                    <ArrowRightIcon className="h-3.5 w-3.5 text-emerald-400" />
+                    <ArrowRightIcon className="h-3.5 w-3.5" />
                   </Link>
-                </div>
+                </>
               ) : (
-                <div className="h-11 w-48 rounded-lg bg-white/[0.04] animate-pulse" />
+                <div className="h-11 w-48 rounded-xl bg-white/[0.05] animate-pulse" />
               )}
             </div>
 
-            {/* Telemetry Bar (4 Live Real-Time Cards) */}
-            <div className="mt-14 pt-8 border-t border-white/[0.06] grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
-              <div className="bg-[#10131d] border border-white/[0.08] hover:border-white/[0.14] p-3.5 rounded-lg transition-colors">
-                <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500 uppercase tracking-wider">
+            {/* Live telemetry strip */}
+            <div className="mt-14 pt-8 border-t border-sky-200/[0.08] grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
+              <div className="bg-[#0e1a27]/80 backdrop-blur-md border border-sky-200/[0.10] hover:border-sky-300/30 p-4 rounded-xl transition-colors">
+                <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 uppercase tracking-wider">
                   <span>Bot Durumu</span>
-                  <span className={`inline-block h-1.5 w-1.5 rounded-full ${botStatus.bot.online ? 'bg-emerald-400 animate-pulse' : 'bg-red-400'}`} />
+                  <span className={`inline-block h-2 w-2 rounded-full ${botStatus.bot.online ? 'bg-emerald-400' : 'bg-rose-400'}`} />
                 </div>
-                <div className="text-xs font-semibold text-zinc-200 mt-1 flex items-center gap-1.5">
-                  <span className={botStatus.bot.online ? 'text-emerald-400' : 'text-red-400'}>
+                <div className="text-sm font-semibold mt-1.5 flex items-center gap-1.5">
+                  <span className={botStatus.bot.online ? 'text-emerald-300' : 'text-rose-300'}>
                     {botStatus.bot.online ? 'Çevrimiçi' : 'Çevrimdışı'}
                   </span>
-                  <span className="text-[10px] font-mono text-zinc-500">({botStatus.bot.ping})</span>
+                  <span className="text-[11px] font-mono text-slate-400">({botStatus.bot.ping})</span>
                 </div>
               </div>
 
-              <div className="bg-[#10131d] border border-white/[0.08] hover:border-white/[0.14] p-3.5 rounded-lg transition-colors">
-                <div className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider">Aktif Sunucular</div>
-                <div className="text-xs font-semibold text-indigo-300 mt-1">
+              <div className="bg-[#0e1a27]/80 backdrop-blur-md border border-sky-200/[0.10] hover:border-sky-300/30 p-4 rounded-xl transition-colors">
+                <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Aktif Sunucular</div>
+                <div className="text-sm font-semibold text-sky-300 mt-1.5">
                   {botStatus.servers.count > 0 ? `${botStatus.servers.count} Sunucu` : 'Bağlı Sunucu'}
                 </div>
               </div>
 
-              <div className="bg-[#10131d] border border-white/[0.08] hover:border-white/[0.14] p-3.5 rounded-lg transition-colors">
-                <div className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider">Veritabanı</div>
-                <div className="text-xs font-semibold text-zinc-200 mt-1">
+              <div className="bg-[#0e1a27]/80 backdrop-blur-md border border-sky-200/[0.10] hover:border-amber-300/30 p-4 rounded-xl transition-colors">
+                <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Veritabanı</div>
+                <div className="text-sm font-semibold text-amber-200 mt-1.5">
                   {botStatus.database.engine}
                 </div>
               </div>
 
-              <div className="bg-[#10131d] border border-white/[0.08] hover:border-white/[0.14] p-3.5 rounded-lg transition-colors">
-                <div className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider">Ses Motoru</div>
-                <div className="text-xs font-semibold text-emerald-400 mt-1">
+              <div className="bg-[#0e1a27]/80 backdrop-blur-md border border-sky-200/[0.10] hover:border-emerald-300/30 p-4 rounded-xl transition-colors">
+                <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Ses Motoru</div>
+                <div className="text-sm font-semibold text-emerald-300 mt-1.5">
                   {botStatus.audio.engine}
                 </div>
               </div>
             </div>
-
           </div>
         </section>
 
-        {/* ─── Dual Platform Architecture Showcase (2 Rich Columns) ─── */}
-        <section className="border-b border-white/[0.08] px-6 py-20">
+        {/* ─── Platform Modules (2 clean balanced columns) ─── */}
+        <section className="border-b border-sky-200/[0.08] px-6 py-20">
           <div className="max-w-5xl mx-auto">
-            
             <div className="mb-10">
-              <div className="text-xs font-mono uppercase tracking-wider text-indigo-400 mb-2">Platform Modülleri</div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Üç Bağımsız Sistemin Entegrasyonu</h2>
+              <div className="text-xs font-mono uppercase tracking-wider text-sky-300 mb-2">Platform Modülleri</div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">İki Bağımsız Sistemin Entegrasyonu</h2>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Module 1: NexusConner */}
-              <div className="bg-gradient-to-b from-[#121422] to-[#0c0e18] rounded-xl border border-indigo-500/25 p-7 flex flex-col justify-between hover:border-indigo-500/40 transition-all">
+              <div className="bg-[#0d1926]/85 backdrop-blur-md rounded-2xl border border-sky-300/20 p-7 flex flex-col justify-between hover:border-sky-300/40 transition-colors">
                 <div>
-                  <div className="flex items-center justify-between pb-5 mb-5 border-b border-white/[0.06]">
+                  <div className="flex items-center justify-between pb-5 mb-5 border-b border-sky-200/[0.08]">
                     <div className="flex items-center gap-3">
-                      <div className="p-2.5 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                      <div className="p-2.5 rounded-xl bg-sky-400/10 text-sky-300 border border-sky-300/20">
                         <ServerIcon className="h-5 w-5" />
                       </div>
                       <div>
                         <h3 className="text-base font-bold text-white">NexusConner</h3>
-                        <p className="text-[11px] font-mono text-zinc-500">core.server-protection</p>
+                        <p className="text-[11px] font-mono text-slate-400">core.server-protection</p>
                       </div>
                     </div>
-                    <span className="text-[11px] font-semibold text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-1 rounded">
+                    <span className="text-[11px] font-semibold text-sky-200 bg-sky-400/10 border border-sky-300/20 px-2.5 py-1 rounded-md">
                       Sunucu Yönetimi
                     </span>
                   </div>
 
-                  <p className="text-xs text-zinc-300 leading-relaxed">
+                  <p className="text-sm text-slate-300 leading-relaxed">
                     Discord sunucunuzun güvenliğini, moderasyon süreçlerini, kayıt sistemini ve istatistiklerini web arayüzünden yapılandırın.
                   </p>
 
-                  {/* Micro telemetry widgets */}
-                  <div className="mt-6 space-y-2 border-t border-white/[0.04] pt-4">
-                    <div className="flex items-center justify-between text-xs text-zinc-300 bg-[#090a12] p-2.5 rounded border border-white/[0.04]">
-                      <span className="text-zinc-400">Güvenlik ve Oto-Mod</span>
-                      <span className="font-mono text-indigo-400 text-[11px] font-semibold">6 Katmanlı Koruma</span>
+                  <div className="mt-6 space-y-2 border-t border-sky-200/[0.06] pt-4">
+                    <div className="flex items-center justify-between text-xs bg-[#08121c] p-2.5 rounded-lg border border-sky-200/[0.06]">
+                      <span className="text-slate-400">Güvenlik ve Oto-Mod</span>
+                      <span className="font-mono text-sky-300 text-[11px] font-semibold">6 Katmanlı Koruma</span>
                     </div>
-                    <div className="flex items-center justify-between text-xs text-zinc-300 bg-[#090a12] p-2.5 rounded border border-white/[0.04]">
-                      <span className="text-zinc-400">Kayıt ve Karşılama</span>
-                      <span className="font-mono text-zinc-300 text-[11px]">Otomatik Rol ve Buton</span>
+                    <div className="flex items-center justify-between text-xs bg-[#08121c] p-2.5 rounded-lg border border-sky-200/[0.06]">
+                      <span className="text-slate-400">Kayıt ve Karşılama</span>
+                      <span className="font-mono text-slate-200 text-[11px]">Otomatik Rol ve Buton</span>
                     </div>
-                    <div className="flex items-center justify-between text-xs text-zinc-300 bg-[#090a12] p-2.5 rounded border border-white/[0.04]">
-                      <span className="text-zinc-400">Bilet ve Çekiliş Motoru</span>
-                      <span className="font-mono text-zinc-300 text-[11px]">Özelleştirilebilir</span>
+                    <div className="flex items-center justify-between text-xs bg-[#08121c] p-2.5 rounded-lg border border-sky-200/[0.06]">
+                      <span className="text-slate-400">Bilet ve Çekiliş Motoru</span>
+                      <span className="font-mono text-slate-200 text-[11px]">Özelleştirilebilir</span>
                     </div>
-                    <div className="flex items-center justify-between text-xs text-zinc-300 bg-[#090a12] p-2.5 rounded border border-white/[0.04]">
-                      <span className="text-zinc-400">Ekonomi ve Seviye Sıralaması</span>
-                      <span className="font-mono text-zinc-300 text-[11px]">Anlık İstatistik</span>
+                    <div className="flex items-center justify-between text-xs bg-[#08121c] p-2.5 rounded-lg border border-sky-200/[0.06]">
+                      <span className="text-slate-400">Ekonomi ve Seviye Sıralaması</span>
+                      <span className="font-mono text-slate-200 text-[11px]">Anlık İstatistik</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-8 pt-4 border-t border-white/[0.06]">
+                <div className="mt-8 pt-4 border-t border-sky-200/[0.08]">
                   <Link
                     href={mounted && user ? '/dashboard' : '/api/auth/login'}
-                    className="btn-tactile-primary w-full py-2.5 px-4 rounded-lg text-xs font-bold flex items-center justify-between"
+                    className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-sky-600 hover:bg-sky-500 border border-sky-300/20 flex items-center justify-between transition-colors"
                   >
                     <span>NexusConner Konsolunu Aç</span>
                     <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -331,146 +300,135 @@ function LandingContent() {
               </div>
 
               {/* Module 2: NexusMusic */}
-              <div className="bg-gradient-to-b from-[#0e1717] to-[#081011] rounded-xl border border-emerald-500/25 p-7 flex flex-col justify-between hover:border-emerald-500/40 transition-all">
+              <div className="bg-[#0d1d22]/85 backdrop-blur-md rounded-2xl border border-emerald-400/20 p-7 flex flex-col justify-between hover:border-emerald-300/40 transition-colors">
                 <div>
-                  <div className="flex items-center justify-between pb-5 mb-5 border-b border-white/[0.06]">
+                  <div className="flex items-center justify-between pb-5 mb-5 border-b border-emerald-200/[0.08]">
                     <div className="flex items-center gap-3">
-                      <div className="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                      <div className="p-2.5 rounded-xl bg-emerald-400/10 text-emerald-300 border border-emerald-300/20">
                         <MusicIcon className="h-5 w-5" />
                       </div>
                       <div>
                         <h3 className="text-base font-bold text-white">NexusMusic</h3>
-                        <p className="text-[11px] font-mono text-zinc-500">core.music-studio</p>
+                        <p className="text-[11px] font-mono text-slate-400">core.music-studio</p>
                       </div>
                     </div>
-                    <span className="text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded">
+                    <span className="text-[11px] font-semibold text-emerald-200 bg-emerald-400/10 border border-emerald-300/20 px-2.5 py-1 rounded-md">
                       Müzik Stüdyosu
                     </span>
                   </div>
 
-                  <p className="text-xs text-zinc-300 leading-relaxed">
+                  <p className="text-sm text-slate-300 leading-relaxed">
                     Kişisel müzik listeleri oluşturun, şarkı arayın, web üzerinden anlık dinleyin ve Discord ses kanalındaki botu yönetin.
                   </p>
 
-                  {/* Micro telemetry widgets with live wave equalizer */}
-                  <div className="mt-6 space-y-2 border-t border-white/[0.04] pt-4">
-                    <div className="flex items-center justify-between text-xs text-zinc-300 bg-[#060c0d] p-2.5 rounded border border-white/[0.04]">
-                      <span className="text-zinc-400">Çalma Listesi Deposu</span>
-                      <span className="font-mono text-emerald-400 text-[11px] font-semibold">Özel SQLite DB</span>
+                  <div className="mt-6 space-y-2 border-t border-emerald-200/[0.06] pt-4">
+                    <div className="flex items-center justify-between text-xs bg-[#071317] p-2.5 rounded-lg border border-emerald-200/[0.06]">
+                      <span className="text-slate-400">Çalma Listesi Deposu</span>
+                      <span className="font-mono text-emerald-300 text-[11px] font-semibold">Özel SQLite DB</span>
                     </div>
-                    <div className="flex items-center justify-between text-xs text-zinc-300 bg-[#060c0d] p-2.5 rounded border border-white/[0.04]">
-                      <span className="text-zinc-400">Arama Kaynakları</span>
-                      <span className="font-mono text-zinc-300 text-[11px]">YouTube / Spotify</span>
+                    <div className="flex items-center justify-between text-xs bg-[#071317] p-2.5 rounded-lg border border-emerald-200/[0.06]">
+                      <span className="text-slate-400">Arama Kaynakları</span>
+                      <span className="font-mono text-slate-200 text-[11px]">YouTube / Spotify</span>
                     </div>
-                    <div className="flex items-center justify-between text-xs text-zinc-300 bg-[#060c0d] p-2.5 rounded border border-white/[0.04]">
-                      <span className="text-zinc-400">Ses İletim Kalitesi</span>
-                      <span className="font-mono text-zinc-300 text-[11px]">320 kbps Opus</span>
+                    <div className="flex items-center justify-between text-xs bg-[#071317] p-2.5 rounded-lg border border-emerald-200/[0.06]">
+                      <span className="text-slate-400">Ses İletim Kalitesi</span>
+                      <span className="font-mono text-slate-200 text-[11px]">320 kbps Opus</span>
                     </div>
-                    <div className="flex items-center justify-between text-xs text-zinc-300 bg-[#060c0d] p-2.5 rounded border border-white/[0.04]">
-                      <span className="text-zinc-400">Web Canlı Dinleme</span>
-                      <span className="font-mono text-emerald-400 text-[11px]">HTML5 Audio Engine</span>
+                    <div className="flex items-center justify-between text-xs bg-[#071317] p-2.5 rounded-lg border border-emerald-200/[0.06]">
+                      <span className="text-slate-400">Web Canlı Dinleme</span>
+                      <span className="font-mono text-emerald-300 text-[11px]">HTML5 Audio Engine</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-8 pt-4 border-t border-white/[0.06]">
+                <div className="mt-8 pt-4 border-t border-emerald-200/[0.08]">
                   <Link
                     href={mounted && user ? '/music' : '/api/auth/login'}
-                    className="btn-tactile-secondary w-full py-2.5 px-4 rounded-lg text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center justify-between"
+                    className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-emerald-200 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-300/20 flex items-center justify-between transition-colors"
                   >
                     <span>NexusMusic Stüdyosunu Aç</span>
-                    <ArrowRightIcon className="h-3.5 w-3.5 text-emerald-400" />
+                    <ArrowRightIcon className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>
-
             </div>
-
           </div>
         </section>
 
-        {/* ─── Technical Engine Details (2x2 Architecture Grid) ─── */}
+        {/* ─── Technical Details ─── */}
         <section className="px-6 py-20">
           <div className="max-w-5xl mx-auto">
-            
             <div className="mb-10">
-              <div className="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-2">Teknik Standartlar</div>
+              <div className="text-xs font-mono uppercase tracking-wider text-amber-300/80 mb-2">Teknik Standartlar</div>
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Altyapı ve Veri İletişimi</h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              
-              <div className="bg-[#10131e] border border-white/[0.08] hover:border-white/[0.14] rounded-lg p-6 transition-colors">
+              <div className="bg-[#0e1a27]/80 backdrop-blur-md border border-sky-200/[0.08] hover:border-sky-300/25 rounded-xl p-6 transition-colors">
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="p-2 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                  <div className="p-2 rounded-lg bg-sky-400/10 text-sky-300 border border-sky-300/20">
                     <DatabaseIcon className="h-4 w-4" />
                   </div>
                   <h3 className="text-xs font-bold text-white uppercase tracking-wider">01. SQLite Veri Mimarisi</h3>
                 </div>
-                <p className="text-xs text-zinc-400 leading-relaxed font-normal">
+                <p className="text-xs text-slate-300 leading-relaxed">
                   Kullanıcı ayarları, log kayıtları ve çalma listeleri yerel veritabanında saklanır. Dış servis gecikmesi olmadan anlık okuma ve yazma sağlanır.
                 </p>
               </div>
 
-              <div className="bg-[#10131e] border border-white/[0.08] hover:border-white/[0.14] rounded-lg p-6 transition-colors">
+              <div className="bg-[#0e1a27]/80 backdrop-blur-md border border-sky-200/[0.08] hover:border-sky-300/25 rounded-xl p-6 transition-colors">
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="p-2 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                  <div className="p-2 rounded-lg bg-sky-400/10 text-sky-300 border border-sky-300/20">
                     <CpuIcon className="h-4 w-4" />
                   </div>
                   <h3 className="text-xs font-bold text-white uppercase tracking-wider">02. Discord REST & Gateway</h3>
                 </div>
-                <p className="text-xs text-zinc-400 leading-relaxed font-normal">
+                <p className="text-xs text-slate-300 leading-relaxed">
                   Discord API v10 üzerinden sunucu verileri, rol hiyerarşisi ve kanal yapılandırmaları dinamik olarak güncellenir.
                 </p>
               </div>
 
-              <div className="bg-[#10131e] border border-white/[0.08] hover:border-white/[0.14] rounded-lg p-6 transition-colors">
+              <div className="bg-[#0e1a27]/80 backdrop-blur-md border border-sky-200/[0.08] hover:border-amber-300/25 rounded-xl p-6 transition-colors">
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="p-2 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                  <div className="p-2 rounded-lg bg-amber-400/10 text-amber-300 border border-amber-300/20">
                     <LockIcon className="h-4 w-4" />
                   </div>
                   <h3 className="text-xs font-bold text-white uppercase tracking-wider">03. Şifrelenmiş Oturum Katmanı</h3>
                 </div>
-                <p className="text-xs text-zinc-400 leading-relaxed font-normal">
+                <p className="text-xs text-slate-300 leading-relaxed">
                   Kullanıcı oturumları güvenli HTTP-only çerezler ve mühürlü oturum şifreleme anahtarları ile korunur.
                 </p>
               </div>
 
-              <div className="bg-[#10131e] border border-white/[0.08] hover:border-white/[0.14] rounded-lg p-6 transition-colors">
+              <div className="bg-[#0e1a27]/80 backdrop-blur-md border border-sky-200/[0.08] hover:border-emerald-300/25 rounded-xl p-6 transition-colors">
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="p-2 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                  <div className="p-2 rounded-lg bg-emerald-400/10 text-emerald-300 border border-emerald-300/20">
                     <VolumeIcon className="h-4 w-4" />
                   </div>
                   <h3 className="text-xs font-bold text-white uppercase tracking-wider">04. Ses Çözümleme Hattı</h3>
                 </div>
-                <p className="text-xs text-zinc-400 leading-relaxed font-normal">
-                  Discord-player v7 motoru, play-dl ve ffmpeg entegrasyonu sayesinde YouTube ve Spotify bağlantılarını kayıpsız dönüştürür.
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  yt-dlp ve ffmpeg entegrasyonu sayesinde YouTube ve Spotify bağlantıları kesintisiz ses akışına dönüştürülür.
                 </p>
               </div>
-
             </div>
-
           </div>
         </section>
 
-        {/* ─── Footer ─── */}
-        <footer className="mt-auto border-t border-white/[0.08] px-6 py-6 bg-[#07080d]">
-          <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <footer className="mt-auto border-t border-sky-200/[0.08] px-6 py-6 bg-[#060d14]/90">
+          <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
             <div className="flex items-center gap-2.5">
               <img src="/logo.png" alt="Nexus" className="h-5 w-5 rounded object-cover" />
-              <span className="font-semibold text-zinc-300">Nexus Platform</span>
-              <span className="text-zinc-600">/</span>
+              <span className="font-semibold text-slate-200">Nexus Platform</span>
+              <span className="text-slate-600">/</span>
               <span className="font-mono text-[11px]">Node.js 22 LTS</span>
             </div>
-            <div className="flex items-center gap-4 text-[11px] font-mono text-zinc-400">
-              <span className="flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                Sistemler Aktif
-              </span>
+            <div className="flex items-center gap-2 text-[11px] font-mono text-slate-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              Sistemler Aktif
             </div>
           </div>
         </footer>
-
       </main>
     </>
   );
@@ -479,8 +437,8 @@ function LandingContent() {
 export default function HomePage() {
   return (
     <Suspense fallback={
-      <div className="flex h-screen items-center justify-center bg-[#08090d]">
-        <div className="h-7 w-7 animate-spin rounded-full border-2 border-zinc-700 border-t-indigo-500" />
+      <div className="flex h-screen items-center justify-center bg-[#071019]">
+        <div className="h-7 w-7 animate-spin rounded-full border-2 border-slate-700 border-t-sky-400" />
       </div>
     }>
       <LandingContent />

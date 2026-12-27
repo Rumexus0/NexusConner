@@ -246,6 +246,39 @@ nextjs-portal {
   display: none !important;
 }
 
+/* ─── Winter Theme Animations ─── */
+@keyframes santa-glide {
+  0% {
+    transform: translate3d(-220px, 14px, 0) scale(0.95);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(52vw, -10px, 0) scale(1);
+    opacity: 0.28;
+  }
+  92% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate3d(calc(100vw + 220px), 12px, 0) scale(0.95);
+    opacity: 0;
+  }
+}
+
+.santa-sleigh-track {
+  animation: santa-glide 28s linear infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .santa-sleigh-track {
+    display: none;
+  }
+}
+
 /* ─── Music Player Animations ─── */
 @keyframes spin-slow {
   from { transform: rotate(0deg); }
