@@ -2,10 +2,12 @@
   "name": "NexusMusic",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "dist/index.js",
   "scripts": {
-    "start": "node src/index.js",
-    "dev": "node src/index.js"
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts"
   },
   "keywords": [],
   "author": "",
@@ -26,5 +28,11 @@
     "tweetnacl": "^1.0.3",
     "youtube-dl-exec": "^3.1.7",
     "yt-search": "^2.13.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   }
 }

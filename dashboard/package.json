@@ -21,6 +21,7 @@
     },
     "files": [
       "electron.cjs",
+      "electron-preload.cjs",
       "public/**/*"
     ],
     "win": {
@@ -39,6 +40,7 @@
     "better-sqlite3": "^12.11.1",
     "clsx": "^2.1.1",
     "cookie": "^2.0.1",
+    "discord-rpc": "^4.0.1",
     "iron-session": "^8.0.4",
     "jose": "^6.2.3",
     "lucide-react": "^1.24.0",
@@ -50,11 +52,16 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "electron": "^43.4.1",
     "electron-builder": "^26.15.3",
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
     "png2icons": "^2.0.1",
-    "tailwindcss": "^4"
+    "tailwindcss": "^4",
+    "typescript": "^6.0.3"
   }
 }

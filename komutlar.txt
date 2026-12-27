@@ -1,0 +1,272 @@
+=== NEXUSCONNER (PREFIX: .) ===
+
+[Ekonomi]
+.bj
+.cash
+.cf
+.daily
+.roll
+.send-cash
+.s
+
+[Geliştirici]
+.bakım aç [sebep] | .bakım kapat | .bakım sistem <sistem_key> aç/kapat [sebep] | .bakım liste
+.db [bot.db / tickets.db / giveaways.db / hungergames.db]
+
+[Genel]
+.afk
+.avatar
+.bot-info
+.davet [kullanıcı] | .davet-top | .davet-kanal #kanal | .davet-sıfırla [kullanıcı/hepsi]
+.emoji-bilgi <emoji>
+.emoji-ekle <emoji> [isim]
+.emoji !emoji
+.komutlar
+.yardım [kategori]
+.owner
+.ping
+.serverprofile
+.say
+.server-info
+.site
+.tl
+
+[Kayit]
+.kayıt
+.kayıtsay
+.kayıtsız
+
+[Level]
+.level-ayar
+.serverlevel
+
+[Log]
+.ban-log #kanal
+.jail-log [#kanal]
+.kanal-log #kanal
+.kick-log #kanal
+.komut-log #kanal
+.log-ayarla
+.mesaj-log #kanal
+.mute-log #kanal
+.mute-log sıfırla
+.mute-log bilgi
+.profil-log #kanal / .profil-log sıfırla
+.rol-log #kanal
+.ses-log #kanal
+.tepki-log #kanal
+.üye-log #kanal
+
+[Moderasyon]
+.ban-affı [onay]
+.ban-bilgi <kullanıcı-id>
+.ban-geçmiş [@kullanıcı/ID]
+.ban-list
+.ban [@kullanıcı/id] <sebep>
+.cihaz [@kullanıcı|ID]
+.giveaway <oluştur|bitir|reroll|liste|sil|iptal> [seçenekler]
+.infaz-kaldır ID
+.infaz @kullanıcı/ID [sebep]
+.isim
+.jail @kullanıcı [süre] [sebep]
+.jaillist
+.kick [@kullanıcı/id] <sebep>
+.koruma
+.lock [kanal] [sebep]
+.mute @kullanıcı <süre> [sebep]
+.sıfırla
+.sil
+.slowmod <saniye> veya .slowmod kapat
+.snipe [numara]
+.temizle
+.unban <kullanıcı-id>
+.unjail @kullanıcı [sebep]
+.unlock [kanal] [sebep]
+.unmute @kullanıcı [sebep]
+
+[Oyun]
+.emoji-bilmece
+.english-word-game <#channel/close>
+.hunger-games
+.kelime-turetmece <#kanal/kapat>
+.mat <işlem> <sayılar>
+.taşkağıtmakas
+.yazıtura
+
+[Rol]
+.komut-ekle <isim> <@rol>
+.komut-izin-ekle <@rol> <@kullanıcı>
+.komut-sil <komutadı>
+.komutlar-genel
+.rol-al-all @rol veya .rol-al-all rol-ismi
+.rol-al @kullanıcı rol-ismi
+.rol-bilgi <@rol veya rol adı>
+.rol-ver @kullanıcı @rol1, @rol2, @rol3
+.rol [bilgi/oluştur/sil/duyuru]
+.roller
+
+[Sosyal]
+.asian [aç/kapat/kanal aç/kanal kapat]
+.aşk-ölçer
+.ass [aç/kapat/kanal aç/kanal kapat]
+.boobs [aç/kapat]
+.çek
+.choose <seçenek1>, <seçenek2>
+.feet [aç/kapat/kanal aç/kanal kapat]
+.git
+.kedi
+.kiss
+.sarıl
+.sik
+
+[Ticket]
+.ticket <ekle|çıkar|kapat|isim|öncelik|bilgi>
+
+[UyariCeza]
+.jail-bilgi <kullanıcı-id>
+.jail-rol [@rol]
+.jail-sıfırla [onay]
+.kick-bilgi <kullanıcı-id>
+.mute-bilgi <kullanıcı-id>
+.mute-log-sıfırla
+.mute-rol @rol
+.uyari-log-ac
+.uyari-log-ayarla #kanal
+.uyari-log-kapat
+.uyari-log-sifirla
+
+=== NEXUSCONNER (SLASH: /) ===
+
+[Genel]
+/avatar [kullanici]
+/bot-info
+/emojiler
+/ping
+/profile [kullanici]
+/server-info [detay] [gizli]
+/yardim [kategori]
+
+[Istatistik]
+/istatistik kur
+/istatistik kapat
+/mesaj-top
+/mesaj [kullanici]
+/ses-top
+/ses [kullanici]
+
+[Kayit]
+/kayit-ayarla kayitsiz-rol
+/kayit-ayarla kayitli-rol
+/kayit-ayarla kayit-kanal
+/kayit-ayarla log-kanal
+/kayit-ayarla yetkili-rol
+/kayit-ayarla isim-tagi
+/kayit-ayarla durum
+/kayit-ayarla sifirla
+
+[Level]
+/set-level <kullanici> <seviye>
+
+[Moderasyon]
+/ban-geçmiş [kullanıcı]
+/giveaway create <duration> <winners> <prize> [channel] [host] [description] [required-role] [requirement-bypass-role] [giveaway-winners-role] [giveaway-create-message] [giveaway-winners-dm-message] [image] [thumbnail] [color] [end-color] [bonus-role]
+/giveaway end
+/giveaway edit <message-id> [prize] [duration] [winners] [image]
+/giveaway reroll <message-id>
+/giveaway cancel
+/giveaway delete
+/giveaway list
+/slowmod [saniye]
+
+[Rol]
+/roller
+
+[Sistemler]
+/davet bilgi
+/davet liderlik
+/davet kanal-ayarla
+/freegames setup <kanal> [rol]
+/hosgeldin-ayarla kanal
+/hosgeldin-ayarla kapat
+/komut-ayarla aktif <komut>
+/komut-ayarla izinli-rol <komut>
+/komut-ayarla yasakli-rol <komut>
+/komut-ayarla izinli-kanal <komut>
+/komut-ayarla yasakli-kanal <komut>
+/komut-ayarla izinli-rol-cikar <komut>
+/komut-ayarla yasakli-rol-cikar <komut>
+/komut-ayarla izinli-kanal-cikar <komut>
+/komut-ayarla yasakli-kanal-cikar <komut>
+/komut-ayarla cooldown <komut>
+/komut-ayarla reset
+/komut-ayarla liste
+/komut-ayarla panel
+/oto-ses ayarla
+/oto-ses kapat
+/otorol-ayarla rol
+/otorol-ayarla kapat
+/ozel-oda kur
+/ozel-oda kapat
+/panel
+/tepki-rol mesaj
+/tepki-rol ekle <emoji> <rol>
+/tepki-rol kaldir <emoji>
+/tepki-rol liste
+/tepki-rol sil
+
+[Ticket]
+/ticket setup <kanal> [başlık] [açıklama] [yetkili-rol] [log-kanal] [transcript-kanal] [kategori] [max-ticket]
+/ticket kategori-ekle <panel-id> <isim> [açıklama] [emoji]
+/ticket panel-gönder
+/ticket paneller
+/ticket sil
+/ticket kara-liste <kullanıcı>
+/ticket istatistik
+
+[UyariCeza]
+/uyari-ver <kullanici> <sebep>
+/uyarilar <kullanici>
+
+=== NEXUSMUSIC (PREFIX: n+) ===
+
+[Genel]
+n+music
+n+ping
+
+=== NEXUSMUSIC (SLASH: /) ===
+
+[Muzik]
+/begenilen liste
+/begenilen cal
+/begenilen ekle
+/begenilen cikar
+/begenilen temizle
+/begenilenler liste
+/begenilenler cal
+/begenilenler ekle
+/begenilenler cikar
+/begenilenler temizle
+/clear
+/loop <mod>
+/lyrics [sarki]
+/music
+/nowplaying
+/pause
+/play <sarki>
+/playlist olustur <isim>
+/playlist adlandir <eski_isim>
+/playlist liste
+/playlist cal [liste_adi]
+/playlist ekle <sarki>
+/playlist sil <sarki_no>
+/playlist temizle
+/queue [sayfa]
+/remove <numara>
+/resume
+/shuffle
+/skip
+/spotify <link_veya_arama>
+/stop
+
+[Genel]
+/ping

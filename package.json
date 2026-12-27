@@ -2,11 +2,13 @@
   "name": "private-bot",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "dist/index.js",
   "scripts": {
-    "start": "node src/index.js",
-    "dev": "node src/index.js",
-    "deploy": "node deploy-commands.js"
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "deploy": "tsx deploy-commands.ts"
   },
   "keywords": [],
   "author": "",
@@ -56,6 +58,11 @@
     "yt-search": "^2.13.1"
   },
   "devDependencies": {
-    "jscodeshift": "^17.3.0"
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/ms": "^2.1.0",
+    "@types/node": "^26.6.12",
+    "jscodeshift": "^17.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   }
 }

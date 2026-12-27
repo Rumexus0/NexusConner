@@ -21,8 +21,9 @@ if [[ ! -f ecosystem.config.js ]]; then
   exit 1
 fi
 
-echo "==> [1/5] Bot bağımlılıkları kuruluyor..."
+echo "==> [1/5] Bot bağımlılıkları kuruluyor ve derleniyor..."
 npm install
+npm run build
 
 echo "==> [2/5] Dashboard bağımlılıkları kuruluyor..."
 (cd dashboard && npm install)
@@ -32,8 +33,8 @@ echo "==> [3/5] Dashboard production build alınıyor..."
 
 echo "==> [4/5] NexusMusic kontrol ediliyor..."
 if [[ -d "NexusMusic" && -f "NexusMusic/package.json" ]]; then
-  echo "   NexusMusic bulundu -> bağımlılıklar kuruluyor..."
-  (cd NexusMusic && npm install)
+  echo "   NexusMusic bulundu -> bağımlılıklar kuruluyor ve derleniyor..."
+  (cd NexusMusic && npm install && npm run build)
 else
   echo "   NexusMusic klasörü yok -> 'nexus-music' PM2 app'i atlanacak."
   # ecosystem.config.js içindeki nexus-music app'i baştan çıkarır; geçici olarak devre dışı bırak.

@@ -6,7 +6,7 @@ echo   NexusConner Bot Baslatiliyor...
 echo ========================================================
 echo.
 
-node src/index.js
+node dist/index.js
 
 if %ERRORLEVEL% NEQ 0 (
     echo.
@@ -15,4 +15,4 @@ if %ERRORLEVEL% NEQ 0 (
     echo   Yukardaki hata mesajlarini kontrol edin.
     echo ========================================================
     pause
-)
+)

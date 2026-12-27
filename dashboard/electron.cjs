@@ -1,4 +1,4 @@
-const { app, BrowserWindow, shell, session } = require('electron');
+const { app, BrowserWindow, shell, session, ipcMain } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const http = require('http');
@@ -8,6 +8,104 @@ const { spawn } = require('child_process');
 let mainWindow;
 let splashWindow;
 let serverProcess = null;
+let rpcClient = null;
+let rpcClientId = null;
+let rpcActive = false;
+
+function buildRpcActivity(cfg) {
+  const activity = {};
+  if (cfg.details && String(cfg.details).trim()) activity.details = String(cfg.details).trim();
+  if (cfg.state && String(cfg.state).trim()) activity.state = String(cfg.state).trim();
+  if (cfg.largeImage && String(cfg.largeImage).trim()) activity.largeImageKey = String(cfg.largeImage).trim();
+  if (cfg.largeText && String(cfg.largeText).trim()) activity.largeImageText = String(cfg.largeText).trim();
+  if (cfg.smallImage && String(cfg.smallImage).trim()) activity.smallImageKey = String(cfg.smallImage).trim();
+  if (cfg.smallText && String(cfg.smallText).trim()) activity.smallImageText = String(cfg.smallText).trim();
+
+  if (cfg.partyEnabled && Number(cfg.partyMax) > 0) {
+    const max = Math.max(1, Number(cfg.partyMax));
+    const size = Math.max(1, Math.min(Number(cfg.partySize) || 1, max));
+    activity.partySize = size;
+    activity.partyMax = max;
+  }
+
+  if (Array.isArray(cfg.buttons)) {
+    const valid = cfg.buttons
+      .filter((b) => b && String(b.label || '').trim() && /^https?:\/\//i.test(String(b.url || '').trim()))
+      .slice(0, 2)
+      .map((b) => ({ label: String(b.label).trim().slice(0, 32), url: String(b.url).trim() }));
+    if (valid.length > 0) activity.buttons = valid;
+  }
+
+  if (cfg.timerMode === 'elapsed') {
+    activity.startTimestamp = Date.now();
+  } else if (cfg.timerMode === 'custom_elapsed') {
+    const offsetSec =
+      Math.max(0, Number(cfg.customHours) || 0) * 3600 +
+      Math.max(0, Number(cfg.customMinutes) || 0) * 60 +
+      Math.max(0, Number(cfg.customSeconds) || 0);
+    activity.startTimestamp = Date.now() - offsetSec * 1000;
+  } else if (cfg.timerMode === 'countdown') {
+    activity.endTimestamp = Date.now() + Math.max(1, Number(cfg.countdownMinutes) || 1) * 60 * 1000;
+  }
+
+  return activity;
+}
+
+async function destroyRpcClient() {
+  if (rpcClient) {
+    try { await rpcClient.clearActivity(); } catch {}
+    try { await rpcClient.destroy(); } catch {}
+  }
+  rpcClient = null;
+  rpcClientId = null;
+  rpcActive = false;
+}
+
+ipcMain.handle('nexus-rpc:status', () => ({
+  active: rpcActive,
+  clientId: rpcClientId,
+}));
+
+ipcMain.handle('nexus-rpc:clear', async () => {
+  await destroyRpcClient();
+  return { ok: true, active: false };
+});
+
+ipcMain.handle('nexus-rpc:set', async (_event, cfg) => {
+  try {
+    const clientId = String(cfg?.clientId || '').trim();
+    if (!clientId) {
+      return { ok: false, error: 'Lütfen bir Application / Client ID girin.' };
+    }
+
+    const RPC = require('discord-rpc');
+    if (!rpcClient || rpcClientId !== clientId) {
+      await destroyRpcClient();
+      const client = new RPC.Client({ transport: 'ipc' });
+      await new Promise((resolve, reject) => {
+        const timeout = setTimeout(() => reject(new Error('Discord Masaüstü bağlantısı zaman aşımına uğradı. Discord açık mı?')), 8000);
+        client.once('ready', () => {
+          clearTimeout(timeout);
+          resolve();
+        });
+        client.login({ clientId }).catch((err) => {
+          clearTimeout(timeout);
+          reject(err);
+        });
+      });
+      rpcClient = client;
+      rpcClientId = clientId;
+    }
+
+    const activity = buildRpcActivity(cfg);
+    await rpcClient.setActivity(activity);
+    rpcActive = true;
+    return { ok: true, active: true, clientId };
+  } catch (err) {
+    await destroyRpcClient();
+    return { ok: false, error: err?.message || 'Discord RPC bağlantısı kurulamadı.' };
+  }
+});
 
 // ─── .env.local / .env yükle (paketlenmemiş uygulama için) ───
 function loadEnvFile(file) {
@@ -273,6 +371,7 @@ async function createWindow() {
       nodeIntegration: false,
       contextIsolation: true,
       sandbox: true,
+      preload: path.join(__dirname, 'electron-preload.cjs'),
       // Performance: Enable back-forward cache and V8 cache
       v8CacheOptions: 'bypassHeatCheck',
       backgroundThrottling: false,
@@ -379,6 +478,7 @@ app.on('activate', () => {
 });
 
 app.on('will-quit', () => {
+  destroyRpcClient();
   if (serverProcess) {
     serverProcess.kill();
   }

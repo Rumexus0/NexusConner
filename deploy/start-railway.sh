@@ -30,7 +30,7 @@ export PORT="${PORT:-3000}"
 # 1) NexusConner botu (isteğe bağlı token varsa başlat)
 if [ -n "$DISCORD_TOKEN" ]; then
   echo "[Railway] NexusConner botu başlatılıyor..."
-  (cd /app && node src/index.js) &
+  (cd /app && node dist/index.js) &
   BOT_PID=$!
 else
   echo "[Railway] UYARI: DISCORD_TOKEN tanımlı değil, NexusConner atlandı."
@@ -39,7 +39,7 @@ fi
 # 2) NexusMusic botu (MUSIC_DISCORD_TOKEN tanımlıysa başlat)
 if [ -n "$MUSIC_DISCORD_TOKEN" ]; then
   echo "[Railway] NexusMusic botu başlatılıyor..."
-  (cd /app/NexusMusic && DISCORD_TOKEN="$MUSIC_DISCORD_TOKEN" CLIENT_ID="${MUSIC_CLIENT_ID:-$CLIENT_ID}" node src/index.js) &
+  (cd /app/NexusMusic && DISCORD_TOKEN="$MUSIC_DISCORD_TOKEN" CLIENT_ID="${MUSIC_CLIENT_ID:-$CLIENT_ID}" node dist/index.js) &
   MUSIC_PID=$!
 else
   echo "[Railway] Bilgi: MUSIC_DISCORD_TOKEN tanımlı değil, NexusMusic atlandı."

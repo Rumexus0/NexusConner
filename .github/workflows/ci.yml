@@ -15,12 +15,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check NexusConner JS syntax
+      - name: Check NexusConner TypeScript
         run: |
-          find src -name '*.js' -print0 | xargs -0 -n1 node --check
-      - name: Check NexusMusic JS syntax
+          npm ci && npx tsc --noEmit && npm run build
+      - name: Check NexusMusic TypeScript
         run: |
-          find NexusMusic/src -name '*.js' -print0 | xargs -0 -n1 node --check
+          cd NexusMusic && npm ci && npx tsc --noEmit && npm run build
 
   build-dashboard:
     name: Dashboard Build

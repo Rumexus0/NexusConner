@@ -2,7 +2,7 @@ module.exports = {
   apps: [
     {
       name: "nexus-bot",
-      script: "src/index.js",
+      script: "dist/index.js",
       watch: false,
       autorestart: true,
       max_memory_restart: "800M",
@@ -15,7 +15,7 @@ module.exports = {
       // NexusMusic klasoru yoksa bu blogu silmeye gerek yok; PM2 sadece bu app'i hata verir,
       // deploy.sh klasor kontrolu ile otomatik atlar.
       name: "nexus-music",
-      script: "src/index.js",
+      script: "dist/index.js",
       cwd: "./NexusMusic",
       watch: false,
       autorestart: true,

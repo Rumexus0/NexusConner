@@ -45,6 +45,9 @@ COPY . .
 # Rust native addon (.node) kopyala (Stage 1'den)
 COPY --from=rust-builder /out/nexus-core.node /app/native/nexus-core/nexus-core.node
 
+# Ana bot (NexusConner) ve Müzik botu (NexusMusic) TypeScript production build
+RUN npm run build && cd NexusMusic && npm run build
+
 # Next.js production build (Railway üzerinde API + uploads backend olarak çalışır)
 RUN cd dashboard && npm run build
 

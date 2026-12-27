@@ -4,6 +4,8 @@ dashboard/node_modules/
 NexusMusic/node_modules/
 
 # Build / cache
+dist/
+NexusMusic/dist/
 .next/
 dashboard/.next/
 dashboard/out/
