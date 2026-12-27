@@ -1,7 +1,13 @@
 import { EmbedBuilder } from 'discord.js';
+import db = require('../../../handlers/databaseHandler');
 
-// AFK verilerini saklamak için
-const afkUsers = new Map();
+// AFK verilerini SQLite veritabanından yükle ve global Map ile senkron tut
+function getAfkStore(): Map<string, any> {
+    if (!global.afkUsers) {
+        global.afkUsers = db.getAfkUsers();
+    }
+    return global.afkUsers as Map<string, any>;
+}
 const afkTimers = new Map();
 
 export = {
@@ -11,6 +17,7 @@ export = {
     category: 'Kullanıcı',
     
     async execute(message: any, args: any) {
+        const afkUsers = getAfkStore();
         const afkKey = `${message.guild.id}-${message.author.id}`;
         
         // ✅ SADECE REAKSİYON
@@ -33,8 +40,9 @@ export = {
                 } catch (err) {}
             }
             
-            // AFK listesinden çıkar
+            // AFK listesinden çıkar (RAM + SQLite)
             afkUsers.delete(afkKey);
+            db.deleteAfkUser(afkKey);
             
         } else {
             // AFK'ya giriş
@@ -46,7 +54,10 @@ export = {
                 reason: reason,
                 time: Date.now(),
                 originalNickname: originalNickname,
-                nicknameChanged: false
+                nicknameChanged: false,
+                userId: message.author.id,
+                guildId: message.guild.id,
+                username: message.author.username
             };
             
             // İsmi değiştirmeyi dene
@@ -56,8 +67,9 @@ export = {
                 afkData.nicknameChanged = true;
             } catch (err) {}
             
-            // AFK listesine ekle
+            // AFK listesine ekle (RAM + SQLite)
             afkUsers.set(afkKey, afkData);
+            db.setAfkUser(afkKey, afkData);
             
             // AFK durum mesajını başlat
             startAFKStatusUpdate(message, afkKey, afkData);
@@ -80,7 +92,7 @@ function startAFKStatusUpdate(message: any, afkKey: any, afkData: any) {
             // Her 5 saniyede bir güncelle
             const timer = setInterval(async () => {
                 try {
-                    if (!afkUsers.has(afkKey)) {
+                    if (!getAfkStore().has(afkKey)) {
                         clearInterval(timer);
                         afkTimers.delete(afkKey);
                         return;
@@ -140,6 +152,6 @@ function calculateTime(startTime: any) {
 }
 
 // Export
-module.exports.afkUsers = afkUsers;
+module.exports.afkUsers = getAfkStore();
 module.exports.afkTimers = afkTimers;
 module.exports.calculateTime = calculateTime;

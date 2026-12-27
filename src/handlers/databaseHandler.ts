@@ -3754,6 +3754,7 @@ class DatabaseHandler {
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             `);
             stmt.run(id, data.reason, data.time, data.originalNickname, data.nicknameChanged ? 1 : 0, data.userId, data.guildId, data.username);
+            try { this.db.pragma('wal_checkpoint(PASSIVE)'); } catch (_) {}
         } catch (error: any) {
             console.error('AFK ekleme hatası:', error);
         }
@@ -3762,6 +3763,7 @@ class DatabaseHandler {
     deleteAfkUser(id: any) {
         try {
             this.db.prepare(`DELETE FROM afk_users WHERE id = ?`).run(id);
+            try { this.db.pragma('wal_checkpoint(PASSIVE)'); } catch (_) {}
         } catch (error: any) {
             console.error('AFK silme hatası:', error);
         }
