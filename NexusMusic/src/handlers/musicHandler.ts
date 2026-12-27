@@ -1740,12 +1740,62 @@ class MusicHandler {
         return args;
     }
 
-    async _streamFromSoundcloud(queue: any, track: any, query: string): Promise<void> {
+    _buildSoundcloudFallbackQueries(track: any): string[] {
+        const rawTitle = String(track?.title || '')
+            .replace(/[\(\[\{][^\)\]\}]*(official|video|klip|audio|lyric|prod|visualizer|mv|hd|4k)[^\)\]\}]*[\)\]\}]/gi, ' ')
+            .replace(/\bprod\.?\s*(?:by\s+)?[^\-\(\[\|]+/gi, ' ')
+            .replace(/\s*\|\s*.*$/g, ' ')
+            .replace(/[^\p{L}\p{N}\s\-]/gu, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+        const rawAuthor = String(track?.author || '')
+            .replace(/\s*-\s*Topic$/i, '')
+            .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+
+        const queries: string[] = [];
+        const add = (q: string) => {
+            const clean = q.replace(/\s+/g, ' ').trim();
+            if (clean.length >= 2 && !queries.includes(clean)) queries.push(clean);
+        };
+
+        // 1. Temiz başlık (yazar adı zaten başlıkta geçmiyorsa ekle)
+        if (rawTitle) {
+            const normTitle = rawTitle.toLowerCase();
+            const authorFirstWord = rawAuthor.split(' ')[0]?.toLowerCase() || '';
+            if (rawAuthor && authorFirstWord.length >= 2 && !normTitle.includes(authorFirstWord)) {
+                add(`${rawAuthor} ${rawTitle}`);
+            }
+            add(rawTitle);
+        }
+
+        // 2. "Sanatçı - Şarkı" formatında yalnızca şarkı adı (+ ilk sanatçı kelimesi)
+        if (rawTitle.includes(' - ')) {
+            const parts = rawTitle.split(' - ').map((p) => p.trim()).filter(Boolean);
+            if (parts.length >= 2) {
+                const artistPart = parts[0];
+                const songPart = parts.slice(1).join(' ');
+                const firstArtist = artistPart.split(/\s+(?:x|&|and|ve|ft\.?|feat\.?)\s+/i)[0]?.trim();
+                if (firstArtist) add(`${firstArtist} ${songPart}`);
+                add(songPart);
+            }
+        }
+
+        return queries.slice(0, 3);
+    }
+
+    async _streamFromSoundcloud(queue: any, track: any, query: string | string[]): Promise<void> {
         if (!queue || queue._destroyed || !queue.audioPlayer) {
             throw new Error('Kuyruk aktif değil');
         }
-        const safeQ = query.replace(/[^\p{L}\p{N}\s\-_.]/gu, ' ').trim();
-        if (!safeQ) throw new Error('Geçersiz arama sorgusu');
+        const candidates = (Array.isArray(query) ? query : [query])
+            .map((q) => String(q || '').replace(/[^\p{L}\p{N}\s\-_.]/gu, ' ').replace(/\s+/g, ' ').trim())
+            .filter((q) => q.length >= 2);
+        if (candidates.length === 0) throw new Error('Geçersiz arama sorgusu');
+
+        const activeQuery = candidates[0];
+        const remainingQueries = candidates.slice(1);
 
         queue.killProcess();
         queue._streamFailed = false;
@@ -1757,7 +1807,7 @@ class MusicHandler {
         const ytdlPath = this._resolveYtdlpPath();
 
         const ytdlProc = spawn(ytdlPath, [
-            `scsearch1:${safeQ}`,
+            `scsearch1:${activeQuery}`,
             '-f', 'bestaudio/best',
             '-o', '-',
             '-q',
@@ -1784,8 +1834,12 @@ class MusicHandler {
         ytdlProc.on('close', (code: any) => {
             if (queue._destroyed || !queue.currentProcesses.includes(ytdlProc)) return;
             if ((code && code !== 0) || !gotData) {
+                console.warn(`[Müzik] SoundCloud sorgusu sonuç vermedi ("${activeQuery}", kod=${code}): ${ytdlStderr.trim() || 'boş akış'}`);
+                if (remainingQueries.length > 0 && queue.current === track) {
+                    this._streamFromSoundcloud(queue, track, remainingQueries).catch(() => {});
+                    return;
+                }
                 queue._streamFailed = true;
-                console.error(`[Müzik] SoundCloud yedeği başarısız (kod=${code}, ${track.title}): ${ytdlStderr.trim() || 'sonuç bulunamadı'}`);
                 this._sendEmbed(
                     queue,
                     0xF59E0B,
@@ -1910,9 +1964,9 @@ class MusicHandler {
                                 const alreadySoundcloud = String(track.url || '').includes('soundcloud.com') || String(track.url || '').startsWith('scsearch');
                                 if (!alreadySoundcloud && !track._scFallbackTried && queue.current === track) {
                                     track._scFallbackTried = true;
-                                    const cleanQuery = `${track.title || ''} ${(track.author || '').replace(/\s*-\s*Topic$/i, '')}`.trim();
-                                    console.warn(`[Müzik] YouTube bot engeli algılandı, SoundCloud yedeği deneniyor: "${cleanQuery}"`);
-                                    this._streamFromSoundcloud(queue, track, cleanQuery).catch(() => {
+                                    const fallbackQueries = this._buildSoundcloudFallbackQueries(track);
+                                    console.warn(`[Müzik] YouTube bot engeli algılandı, SoundCloud yedek sorguları deneniyor:`, fallbackQueries);
+                                    this._streamFromSoundcloud(queue, track, fallbackQueries).catch(() => {
                                         this._sendEmbed(
                                             queue,
                                             0xF59E0B,
