@@ -33,6 +33,21 @@ export function middleware(request) {
     });
   }
 
+  // CSRF Doğrulaması (Durum değiştiren API istekleri)
+  if (isApi && CSRF_CONFIG.protectedMethods.includes(request.method)) {
+    const isExempt = CSRF_CONFIG.exemptPaths.some((p) => url.pathname.startsWith(p));
+    if (!isExempt) {
+      const headerToken = request.headers.get(CSRF_CONFIG.headerName);
+      const origin = request.headers.get('origin');
+      const hostOrigin = request.nextUrl.origin;
+      const validToken = Boolean(headerToken && csrfToken && headerToken === csrfToken);
+      const validSameOrigin = Boolean(origin && origin === hostOrigin);
+      if (!validToken && !validSameOrigin) {
+        return NextResponse.json({ error: 'Invalid CSRF token' }, { status: 403 });
+      }
+    }
+  }
+
   // Dashboard ve Music rotaları için oturum kontrolü
   if (isDashboard || url.pathname.startsWith('/music')) {
     const sessionCookie = request.cookies.get(SESSION_CONFIG.cookieName);

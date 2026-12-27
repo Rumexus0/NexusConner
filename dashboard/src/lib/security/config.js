@@ -218,12 +218,12 @@ export const SECURITY_HEADERS = {
   // Content Security Policy — XSS korumasının temel taşı
   'Content-Security-Policy': [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval'",  // Next.js gereksinimi
+    "script-src 'self' 'unsafe-inline'",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
     "img-src 'self' https://cdn.discordapp.com https://media.discordapp.net https://i.ytimg.com https://*.ytimg.com https://images.unsplash.com https://*.unsplash.com https://*.dzcdn.net https://*.deezer.com https://*.mzstatic.com https://*.scdn.co https://*.spotifycdn.com data: blob: https:",
     "media-src 'self' blob: data: https:",
-    "connect-src 'self' https://discord.com https://discordapp.com https://api.deezer.com https://itunes.apple.com https://*.ngrok-free.app https://*.ngrok-free.dev https://*.ngrok.io https://*.ngrok.app",
+    "connect-src 'self' https://discord.com https://discordapp.com https://api.deezer.com https://itunes.apple.com",
     "frame-ancestors 'none'",         // Clickjacking koruması
     "base-uri 'self'",               // Base tag injection koruması
     "form-action 'self'",            // Form action hijacking koruması

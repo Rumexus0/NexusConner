@@ -3,6 +3,7 @@ import { Readable } from 'stream';
 import path from 'path';
 import fs from 'fs';
 import { getMusicDatabase } from '@/lib/database';
+import { getSession } from '@/lib/session';
 
 export const dynamic = 'force-dynamic';
 
@@ -197,12 +198,12 @@ function resolveDirectAudioUrl(targetUrl, ytdlPath) {
 
   const promise = new Promise((resolve) => {
     const proc = spawn(ytdlPath, [
-      targetUrl,
       '-f', '251/140/bestaudio/best',
       '-g',
       '--no-warnings',
       '--no-playlist',
-      '--no-check-certificates'
+      '--',
+      targetUrl
     ], { stdio: ['ignore', 'pipe', 'ignore'] });
 
     let url = '';
@@ -235,6 +236,11 @@ function resolveDirectAudioUrl(targetUrl, ytdlPath) {
 
 export async function GET(request) {
   try {
+    const session = await getSession();
+    if (!session?.user?.id) {
+      return new Response('Unauthorized', { status: 401 });
+    }
+
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');
     const rawUrl = searchParams.get('url');
@@ -332,13 +338,13 @@ export async function GET(request) {
     resolveDirectAudioUrl(targetUrl, ytdlPath).catch(() => {});
 
     const ytdlProc = spawn(ytdlPath, [
-      targetUrl,
       '-f', '251/140/bestaudio/best',
       '-o', '-',
       '-q',
       '--no-warnings',
       '--no-playlist',
-      '--no-check-certificates'
+      '--',
+      targetUrl
     ], { stdio: ['ignore', 'pipe', 'ignore'] });
 
     let isClosed = false;

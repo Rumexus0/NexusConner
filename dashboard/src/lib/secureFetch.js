@@ -56,7 +56,10 @@ export async function secureFetch(url, options = {}) {
 
     // Otomatik Token Refresh
     if (response.status === 401 && !options._retry) {
-      const refreshResponse = await fetch('/api/auth/refresh', { method: 'POST' });
+      const refreshHeaders = new Headers();
+      const csrfToken = getCookie(CSRF_CONFIG.cookieName);
+      if (csrfToken) refreshHeaders.set(CSRF_CONFIG.headerName, csrfToken);
+      const refreshResponse = await fetch('/api/auth/refresh', { method: 'POST', headers: refreshHeaders });
       
       if (refreshResponse.ok) {
         // Refresh başarılı, asıl isteği tekrar dene

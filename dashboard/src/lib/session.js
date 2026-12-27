@@ -3,8 +3,17 @@ import { getIronSession } from 'iron-session';
 import { SESSION_CONFIG } from './security/config';
 import crypto from 'crypto';
 
+function resolveSessionPassword() {
+  const pw = process.env.SESSION_PASSWORD;
+  if (pw && pw.length >= 32) return pw;
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('SESSION_PASSWORD env variable must be set (min 32 chars) in production.');
+  }
+  return 'dev_only_nexus_session_password_change_me_32chars';
+}
+
 const sessionOptions = {
-  password: process.env.SESSION_PASSWORD || 'complex_password_at_least_32_characters_long',
+  get password() { return resolveSessionPassword(); },
   cookieName: SESSION_CONFIG.cookieName,
   ttl: SESSION_CONFIG.maxAge / 1000,
   cookieOptions: {
