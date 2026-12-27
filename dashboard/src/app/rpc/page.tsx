@@ -6,6 +6,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { useAuth } from '@/components/providers/AuthProvider';
 import { useToast } from '@/components/providers/ToastProvider';
 import { secureFetch } from '@/lib/secureFetch';
+import { parseApiJson } from '@/lib/rpc/client';
 import { RpcStatusBanner } from '@/components/rpc/RpcStatusBanner';
 import { RpcProfileList } from '@/components/rpc/RpcProfileList';
 import { RpcEditor } from '@/components/rpc/RpcEditor';
@@ -140,11 +141,11 @@ export default function RpcDashboardPage() {
           body: JSON.stringify(draft),
         }
       );
-      const data = (await res.json()) as {
+      const data = await parseApiJson<{
         profile?: RpcProfile;
         warnings?: string[];
         error?: string;
-      };
+      }>(res, 'Profil kaydedilemedi.');
       if (!res.ok) throw new Error(data.error || 'Profil kaydedilemedi.');
 
       if (data.profile) {
@@ -171,7 +172,10 @@ export default function RpcDashboardPage() {
       const res = await secureFetch(`/api/rpc/${profile.id}/${action}`, {
         method: 'POST',
       });
-      const data = (await res.json()) as { error?: string; note?: string };
+      const data = await parseApiJson<{ error?: string; note?: string }>(
+        res,
+        'İşlem başarısız.'
+      );
       if (!res.ok) throw new Error(data.error || 'İşlem başarısız.');
 
       await Promise.all([loadProfiles(), loadStatus()]);
@@ -196,7 +200,7 @@ export default function RpcDashboardPage() {
           ? `/api/rpc/${deleteTarget.id}`
           : `/api/rpc/presets/${deleteTarget.id}`;
       const res = await secureFetch(endpoint, { method: 'DELETE' });
-      const data = (await res.json()) as { error?: string };
+      const data = await parseApiJson<{ error?: string }>(res, 'Silinemedi.');
       if (!res.ok) throw new Error(data.error || 'Silinemedi.');
 
       if (deleteTarget.kind === 'profile') {
@@ -255,7 +259,7 @@ export default function RpcDashboardPage() {
           config: configOverride ?? currentConfig,
         }),
       });
-      const data = (await res.json()) as { error?: string };
+      const data = await parseApiJson<{ error?: string }>(res, 'Şablon kaydedilemedi.');
       if (!res.ok) throw new Error(data.error || 'Şablon kaydedilemedi.');
 
       await loadPresets();

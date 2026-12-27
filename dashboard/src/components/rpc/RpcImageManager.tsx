@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import { ImageIcon, Loader2, Trash2, Upload } from 'lucide-react';
 import { secureFetch } from '@/lib/secureFetch';
+import { parseApiJson } from '@/lib/rpc/client';
 
 interface RpcImageFieldProps {
   label: string;
@@ -68,11 +69,11 @@ export function RpcImageField({
         method: 'POST',
         body: formData,
       });
-      const data = (await res.json()) as {
+      const data = await parseApiJson<{
         url?: string;
         error?: string;
         warning?: string | null;
-      };
+      }>(res, 'Görsel yüklenemedi.');
       if (!res.ok || !data.url) {
         throw new Error(data.error || 'Görsel yüklenemedi.');
       }
