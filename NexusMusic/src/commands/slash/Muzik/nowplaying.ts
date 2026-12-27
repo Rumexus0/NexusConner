@@ -2,7 +2,7 @@ import { SlashCommandBuilder, EmbedBuilder, ActionRowBuilder, ButtonBuilder, But
 import EMOJIS = require('../../../utils/emojis');
 import { AudioPlayerStatus } from '@discordjs/voice';
 import { createNowPlayingBannerAttachment, createLyricsBannerAttachment, parseLrc, createEstimatedLrc, formatLiveLyricsEmbed, calculateAutoSyncOffset, parseDurationMs } from '../../../utils/lyricsRenderer';
-import dbHandler = require('../../../handlers/databaseHandler');
+import * as pgDb from '../../../handlers/pgClient';
 
 /**
  * Nowplaying üzerinden özel isimli yeni playlist oluşturtan modal fonksiyonu
@@ -38,19 +38,13 @@ async function showNowplayingPlaylistModal(interaction: any, userId: any, track:
         return submitted.reply({ content: `${EMOJIS.ERROR} Geçersiz playlist adı!`, flags: MessageFlags.Ephemeral });
     }
 
-    const db = dbHandler.db;
-    db.prepare(
-        'INSERT INTO user_playlists (user_id, playlist_name, title, author, url, duration, thumbnail, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-    ).run(
-        userId, 
-        newName, 
-        track.title, 
-        track.author || 'Bilinmiyor', 
-        track.url || track.query || track.title, 
-        track.duration || 'Canlı', 
-        track.thumbnail || null, 
-        Date.now()
-    );
+    await pgDb.addSongToPlaylist(userId, newName, {
+        title: track.title,
+        author: track.author || 'Bilinmiyor',
+        url: track.url || track.query || track.title,
+        duration: track.duration || 'Canlı',
+        thumbnail: track.thumbnail || null,
+    });
 
     const newEmbed = new EmbedBuilder()
         .setColor(0x1DB954)
@@ -119,7 +113,7 @@ export = {
             .setStyle(isPaused ? ButtonStyle.Success : ButtonStyle.Secondary);
 
         // Beğenilen Şarkılar (Spotify Kalp Butonu)
-        const isLiked = dbHandler.isSongLiked(interaction.user.id, track);
+        const isLiked = await pgDb.isSongLiked(interaction.user.id, track);
         const likeBtn = new ButtonBuilder()
             .setCustomId('btn_np_like')
             .setLabel(isLiked ? 'Beğenildi' : 'Beğen')
@@ -133,14 +127,7 @@ export = {
             .setStyle(ButtonStyle.Secondary);
 
         // Playliste Ekle Butonu (Eğer şarkı kullanıcının playlistinde zaten varsa butonu gösterme)
-        const db = dbHandler.db;
-        const isAlreadySaved = !!db.prepare(`
-            SELECT id FROM user_playlists 
-            WHERE user_id = ? AND (
-                (title = ? AND (author = ? OR author IS NULL OR author = 'Bilinmiyor')) OR 
-                (url = ? AND url IS NOT NULL AND url != '')
-            ) LIMIT 1
-        `).get(interaction.user.id, track.title, track.author || 'Bilinmiyor', track.url);
+        const isAlreadySaved = await pgDb.isSongInAnyPlaylist(interaction.user.id, track.title, track.author || 'Bilinmiyor', track.url);
 
         const controlComponents = [pauseResumeBtn, likeBtn, lyricsBtn];
 
@@ -172,7 +159,7 @@ export = {
 
             // Beğenilen Şarkılar Kalp Butonu
             if (i.customId === 'btn_np_like') {
-                const res = dbHandler.toggleLikeSong(i.user.id, track);
+                const res = await pgDb.toggleLikeSong(i.user.id, track);
                 if (i.user.id === interaction.user.id) {
                     likeBtn.setLabel(res.liked ? 'Beğenildi' : 'Beğen')
                            .setEmoji(res.liked ? `${EMOJIS.HEART}` : '🤍')
@@ -198,27 +185,13 @@ export = {
 
             // Playliste Ekle
             if (i.customId === 'btn_np_add_playlist') {
-                const db = dbHandler.db;
                 const userId = i.user.id;
-
-                const existingPlaylists = db.prepare(
-                    'SELECT DISTINCT playlist_name FROM user_playlists WHERE user_id = ? ORDER BY playlist_name ASC'
-                ).all(userId);
-
-                const playlistNames = existingPlaylists.map((p: any) => p.playlist_name);
-
-                // Kullanıcının bu şarkıyı halihazırda içeren listelerini kontrol et
-                const alreadyInLists = db.prepare(`
-                    SELECT DISTINCT playlist_name FROM user_playlists 
-                    WHERE user_id = ? AND (
-                        (title = ? AND (author = ? OR author IS NULL OR author = 'Bilinmiyor')) OR 
-                        (url = ? AND url IS NOT NULL AND url != '')
-                    )
-                `).all(userId, track.title, track.author || 'Bilinmiyor', track.url);
+                const playlistNames = await pgDb.getUserPlaylistNames(userId);
+                const alreadyInLists = await pgDb.getPlaylistNamesContainingSong(userId, track.title, track.author || 'Bilinmiyor', track.url);
 
                 if (playlistNames.length > 0 && alreadyInLists.length >= playlistNames.length) {
                     return i.reply({
-                        content: `${EMOJIS.WARN} **"${track.title}"** zaten tüm oynatma listelerinizde (${alreadyInLists.map((l: any) => '`' + l.playlist_name + '`').join(', ')}) kayıtlı!`,
+                        content: `${EMOJIS.WARN} **"${track.title}"** zaten tüm oynatma listelerinizde (${alreadyInLists.map((l: any) => '`' + l + '`').join(', ')}) kayıtlı!`,
                         flags: MessageFlags.Ephemeral
                     });
                 }
@@ -258,9 +231,13 @@ export = {
 
                         if (bi.customId === 'btn_add_fav_np_direct') {
                             actionTaken = true;
-                            db.prepare(
-                                'INSERT INTO user_playlists (user_id, playlist_name, title, author, url, duration, thumbnail, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-                            ).run(userId, 'Favoriler', track.title, track.author || 'Bilinmiyor', track.url || track.query || track.title, track.duration || 'Canlı', track.thumbnail || null, Date.now());
+                            await pgDb.addSongToPlaylist(userId, 'Favoriler', {
+                                title: track.title,
+                                author: track.author || 'Bilinmiyor',
+                                url: track.url || track.query || track.title,
+                                duration: track.duration || 'Canlı',
+                                thumbnail: track.thumbnail || null,
+                            });
 
                             const successEmbed = new EmbedBuilder()
                                 .setColor(0x1DB954)
@@ -321,9 +298,7 @@ export = {
                         actionTaken = true;
                         const playlistName = si.values[0].replace('existing_', '');
 
-                        const existing = db.prepare(
-                            'SELECT id FROM user_playlists WHERE user_id = ? AND playlist_name = ? AND title = ? AND author = ?'
-                        ).get(userId, playlistName, track.title, track.author || 'Bilinmiyor');
+                        const existing = await pgDb.hasSongInPlaylist(userId, playlistName, track.title, track.author || 'Bilinmiyor');
 
                         if (existing) {
                             await si.update({ content: `${EMOJIS.WARN} **"${track.title}"** zaten **"${playlistName}"** listenizde mevcut!`, embeds: [], components: [] });
@@ -331,9 +306,13 @@ export = {
                             return;
                         }
 
-                        db.prepare(
-                            'INSERT INTO user_playlists (user_id, playlist_name, title, author, url, duration, thumbnail, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-                        ).run(userId, playlistName, track.title, track.author || 'Bilinmiyor', track.url || track.query || track.title, track.duration || 'Canlı', track.thumbnail || null, Date.now());
+                        await pgDb.addSongToPlaylist(userId, playlistName, {
+                            title: track.title,
+                            author: track.author || 'Bilinmiyor',
+                            url: track.url || track.query || track.title,
+                            duration: track.duration || 'Canlı',
+                            thumbnail: track.thumbnail || null,
+                        });
 
                         const addedEmbed = new EmbedBuilder()
                             .setColor(0x1DB954)

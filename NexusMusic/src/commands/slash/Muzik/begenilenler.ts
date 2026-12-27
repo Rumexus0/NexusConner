@@ -9,7 +9,7 @@ import {
     MessageFlags 
 } from 'discord.js';
 import EMOJIS = require('../../../utils/emojis');
-import dbHandler = require('../../../handlers/databaseHandler');
+import * as pgDb from '../../../handlers/pgClient';
 import { createPlaylistBannerAttachment } from '../../../utils/lyricsRenderer';
 
 export = {
@@ -60,7 +60,6 @@ export = {
         }
 
         const userId = interaction.user.id;
-        const db = dbHandler.db;
 
         // ——————————————————————————————————————————————
         // 1. SUBCOMMAND: ÇAL (BEĞENİLENLERİ OYNAT)
@@ -71,7 +70,7 @@ export = {
                 return interaction.editReply({ content: `${EMOJIS.ERROR} Şarkı çalabilmem için önce bir ses kanalına katılmalısın!` });
             }
 
-            const songs = dbHandler.getLikedSongs(userId);
+            const songs = await pgDb.getLikedSongs(userId);
             if (!songs || songs.length === 0) {
                 return interaction.editReply({ 
                     content: `${EMOJIS.ERROR} **Beğenilen Şarkılar** listenizde henüz şarkı yok!\n` +
@@ -132,8 +131,8 @@ export = {
         // 2. SUBCOMMAND: LİSTE (BEĞENİLENLERİ LİSTELE)
         // ——————————————————————————————————————————————
         if (subcommand === 'liste') {
-            const songs = dbHandler.getLikedSongs(userId);
-            const stats = dbHandler.getPlaylistStats(userId, 'Beğenilen Şarkılar');
+            const songs = await pgDb.getLikedSongs(userId);
+            const stats = await pgDb.getPlaylistStats(userId, 'Beğenilen Şarkılar');
 
             if (!songs || songs.length === 0) {
                 const emptyEmbed = new EmbedBuilder()
@@ -171,8 +170,7 @@ export = {
             // Kullanıcının özel kapak resmini kontrol et (website'den yüklenen cover)
             let customCover = null;
             try {
-                const coverRow = db.prepare('SELECT cover_url FROM user_playlist_settings WHERE user_id = ? AND playlist_name = ?').get(userId, 'Beğenilen Şarkılar');
-                if (coverRow && coverRow.cover_url) customCover = coverRow.cover_url;
+                customCover = await pgDb.getPlaylistCover(userId, 'Beğenilen Şarkılar');
             } catch (e: any) {}
             const finalCover = customCover || songs[0]?.thumbnail || null;
 
@@ -433,7 +431,7 @@ export = {
                 if (i.isStringSelectMenu() && i.customId === 'liked_select_remove') {
                     const songId = parseInt(i.values[0].replace('remove_', ''), 10);
                     const target = formattedTracks.find((t: any) => t.id === songId);
-                    db.prepare('DELETE FROM user_playlists WHERE id = ?').run(songId);
+                    await pgDb.deleteSongById(songId);
 
                     return i.update({
                         content: `${EMOJIS.UNHEART} **"${target?.title || 'Şarkı'}"** Beğenilen Şarkılar listenizden kaldırıldı.`,
@@ -443,7 +441,7 @@ export = {
 
                 // 5. TÜMÜNÜ TEMİZLE BUTONU
                 if (i.isButton() && i.customId === 'liked_btn_clear') {
-                    db.prepare('DELETE FROM user_playlists WHERE user_id = ? AND playlist_name = ?').run(userId, 'Beğenilen Şarkılar');
+                    await pgDb.clearPlaylist(userId, 'Beğenilen Şarkılar');
                     collector.stop('cleared');
                     return i.update({
                         content: `${EMOJIS.TRASH} **Beğenilen Şarkılar** listenizdeki tüm şarkılar temizlendi!`,
@@ -478,7 +476,7 @@ export = {
             // Tek sonuç veya doğrudan URL
             if (results.length === 1 || query.includes('http')) {
                 const track = results[0];
-                const res = dbHandler.toggleLikeSong(userId, track);
+                const res = await pgDb.toggleLikeSong(userId, track);
 
                 const embed = new EmbedBuilder()
                     .setColor(0x1DB954)
@@ -558,7 +556,7 @@ export = {
                         return bi.reply({ content: `${EMOJIS.ERROR} Geçersiz şarkı seçimi!`, flags: MessageFlags.Ephemeral });
                     }
 
-                    const res = dbHandler.toggleLikeSong(userId, selected);
+                    const res = await pgDb.toggleLikeSong(userId, selected);
 
                     const successEmbed = new EmbedBuilder()
                         .setColor(0x1DB954)
@@ -594,7 +592,7 @@ export = {
         // ——————————————————————————————————————————————
         if (subcommand === 'cikar') {
             const sarkiNo = interaction.options.getInteger('sarki_no');
-            const songs = dbHandler.getLikedSongs(userId);
+            const songs = await pgDb.getLikedSongs(userId);
 
             if (!songs || songs.length === 0) {
                 return interaction.editReply({ content: `${EMOJIS.ERROR} **Beğenilen Şarkılar** listeniz zaten boş!` });
@@ -605,7 +603,7 @@ export = {
             }
 
             const targetSong = songs[sarkiNo - 1];
-            db.prepare('DELETE FROM user_playlists WHERE id = ?').run(targetSong.id);
+            await pgDb.deleteSongById(targetSong.id);
 
             return interaction.editReply({ content: `${EMOJIS.UNHEART} **"${targetSong.title}"** şarkısı Beğenilen Şarkılar listenizden kaldırıldı!` });
         }
@@ -614,9 +612,9 @@ export = {
         // 5. SUBCOMMAND: TEMİZLE
         // ——————————————————————————————————————————————
         if (subcommand === 'temizle') {
-            const result = db.prepare('DELETE FROM user_playlists WHERE user_id = ? AND playlist_name = ?').run(userId, 'Beğenilen Şarkılar');
+            const changes = await pgDb.clearPlaylist(userId, 'Beğenilen Şarkılar');
 
-            if (result.changes === 0) {
+            if (changes === 0) {
                 return interaction.editReply({ content: `${EMOJIS.ERROR} **Beğenilen Şarkılar** listeniz zaten boş!` });
             }
 
