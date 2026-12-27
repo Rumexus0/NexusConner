@@ -1997,8 +1997,12 @@ class MusicHandler {
             const ffmpegPath = require('ffmpeg-static') || 'ffmpeg';
             const ytdlPath = this._resolveYtdlpPath();
 
-            // YouTube player_client fallback profilleri (datacenter IP engeline karşı)
-            const clientProfiles = ['tv,web', 'android,web', undefined];
+            // YouTube player_client fallback profilleri
+            // Cookie varsa önce cookie destekleyen varsayılan istemciyi kullan (android cookie reddeder)
+            const hasCookies = Boolean(this._resolveYtdlpCookiesPath());
+            const clientProfiles = hasCookies
+                ? [undefined, 'web,mweb', 'tv']
+                : ['tv,web', 'android,web', undefined];
             const selectedClient = clientProfiles[Math.min(attempt, clientProfiles.length - 1)];
 
             let resource;
@@ -2039,29 +2043,26 @@ class MusicHandler {
                                 this._streamTrack(queue, attempt + 1).catch(() => {});
                                 return;
                             }
+                            // YouTube herhangi bir nedenle akış vermezse önce SoundCloud yedeğini dene
+                            const alreadySoundcloud = String(track.url || '').includes('soundcloud.com') || String(track.url || '').startsWith('scsearch');
+                            if (!alreadySoundcloud && !track._scFallbackTried && queue.current === track) {
+                                track._scFallbackTried = true;
+                                const fallbackQueries = this._buildSoundcloudFallbackQueries(track);
+                                console.warn(`[Müzik] YouTube akışı başarısız (${isBotBlock ? 'bot engeli' : 'akış hatası'}), SoundCloud yedeği deneniyor:`, fallbackQueries);
+                                this._streamFromSoundcloud(queue, track, fallbackQueries).catch(() => {
+                                    this._sendError(queue, `Ses akışı başlatılamadı (\`${track.title}\`).`);
+                                });
+                                return;
+                            }
                             if (isBotBlock) {
-                                // YouTube bot engeline takıldıysa otomatik SoundCloud yedeğini dene
-                                const alreadySoundcloud = String(track.url || '').includes('soundcloud.com') || String(track.url || '').startsWith('scsearch');
-                                if (!alreadySoundcloud && !track._scFallbackTried && queue.current === track) {
-                                    track._scFallbackTried = true;
-                                    const fallbackQueries = this._buildSoundcloudFallbackQueries(track);
-                                    console.warn(`[Müzik] YouTube bot engeli algılandı, SoundCloud yedek sorguları deneniyor:`, fallbackQueries);
-                                    this._streamFromSoundcloud(queue, track, fallbackQueries).catch(() => {
-                                        this._sendEmbed(
-                                            queue,
-                                            0xF59E0B,
-                                            `${EMOJIS.WARN} YouTube bu sunucu IP'sinden doğrulama istiyor (bot engeli) ve SoundCloud yedeği de bulunamadı. Doğrudan YouTube için sunucuya \`YT_DLP_COOKIES\` tanımlanmalıdır.`
-                                        );
-                                    });
-                                    return;
-                                }
                                 this._sendEmbed(
                                     queue,
                                     0xF59E0B,
                                     `${EMOJIS.WARN} YouTube bu sunucu IP'sinden doğrulama istiyor (bot engeli). Çalabilmek için sunucuya \`YT_DLP_COOKIES\` tanımlanmalıdır.`
                                 );
                             } else {
-                                this._sendError(queue, `Ses akışı başlatılamadı (\`${track.title}\`). Lütfen tekrar deneyin.`);
+                                const shortErr = errText.replace(/\r?\n/g, ' ').slice(0, 180);
+                                this._sendError(queue, `Ses akışı başlatılamadı (\`${track.title}\`).\n> Detay: \`${shortErr}\``);
                             }
                         }
                     }
