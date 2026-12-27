@@ -63,15 +63,6 @@ function ServerIcon(props) {
   );
 }
 
-function DiscIcon(props) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <circle cx="12" cy="12" r="10" />
-      <circle cx="12" cy="12" r="3" />
-    </svg>
-  );
-}
-
 export function Navbar({ onMenuClick = undefined }: any) {
   const { user, loading, login, logout } = useAuth();
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -131,14 +122,6 @@ export function Navbar({ onMenuClick = undefined }: any) {
             >
               <MusicIcon className="h-3.5 w-3.5 text-emerald-400" />
               <span>NexusMusic</span>
-            </Link>
-
-            <Link
-              href="/rpc"
-              className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:text-white rounded hover:bg-white/[0.06] transition-colors"
-            >
-              <DiscIcon className="h-3.5 w-3.5 text-zinc-300" />
-              <span>Custom RPC</span>
             </Link>
           </nav>
         </div>

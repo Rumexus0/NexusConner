@@ -7,9 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "typecheck:rpc": "tsc -p tsconfig.rpc.json --noEmit",
-    "test:rpc": "node --test tests/rpc/*.test.ts"
+    "lint": "eslint"
   },
   "dependencies": {
     "better-sqlite3": "^12.11.1",
