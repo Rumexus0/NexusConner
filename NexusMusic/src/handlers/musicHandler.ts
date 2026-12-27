@@ -1730,6 +1730,10 @@ class MusicHandler {
             '--no-warnings',
             '--no-playlist',
         ];
+        // Güncel yt-dlp (Linux/Railway Docker) YouTube formatlarını çözmek için Node.js JS runtime gerektirir
+        if (process.platform !== 'win32') {
+            args.push('--js-runtimes', 'node', '--remote-components', 'ejs:github');
+        }
         if (playerClient) {
             args.push('--extractor-args', `youtube:player_client=${playerClient}`);
         }
