@@ -1,5 +1,5 @@
 # Stage 1: Build Rust native addon (nexus-core)
-FROM rust:1.83-slim-bookworm AS rust-builder
+FROM rust:slim-bookworm AS rust-builder
 WORKDIR /build
 COPY native/nexus-core ./native/nexus-core
 RUN cd native/nexus-core && CARGO_BUILD_JOBS=1 cargo build --release \

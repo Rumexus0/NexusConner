@@ -18,5 +18,6 @@ ngrok.exe
 *.sqlite-shm
 *.sqlite-wal
 dashboard/public/uploads/
+native/nexus-core/target/
 .vscode/
 .idea/
