@@ -127,12 +127,12 @@ function LandingContent() {
   return (
     <>
       <Navbar />
-      <WinterEffects density={90} showSanta />
+      <WinterEffects density={95} showSanta />
       <main
-        className="relative z-10 min-h-screen text-[#eaf2f9] flex flex-col pt-14 selection:bg-sky-400/20 selection:text-sky-100"
+        className="relative z-10 min-h-screen text-[#f5f3ef] flex flex-col pt-14 selection:bg-rose-500/25 selection:text-rose-100"
         style={{
           background:
-            'radial-gradient(ellipse 80% 45% at 50% 0%, #10243a 0%, #091522 50%, #060d15 100%)',
+            'radial-gradient(ellipse 80% 45% at 50% 0%, #1c1622 0%, #10111a 52%, #090a10 100%)',
         }}
       >
         {/* ─── Hero Section ─── */}
@@ -180,7 +180,7 @@ function LandingContent() {
                 <>
                   <Link
                     href="/dashboard"
-                    className="h-11 px-6 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 border border-sky-300/25 flex items-center gap-2 transition-all shadow-lg shadow-sky-950/50"
+                    className="h-11 px-6 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 border border-amber-300/25 flex items-center gap-2 transition-all shadow-lg shadow-rose-950/50"
                   >
                     <span>Yönetim Paneline Git</span>
                     <ArrowRightIcon className="h-3.5 w-3.5" />

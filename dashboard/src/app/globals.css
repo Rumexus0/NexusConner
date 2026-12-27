@@ -273,12 +273,6 @@ nextjs-portal {
   will-change: transform, opacity;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .santa-sleigh-track {
-    display: none;
-  }
-}
-
 /* ─── Music Player Animations ─── */
 @keyframes spin-slow {
   from { transform: rotate(0deg); }
