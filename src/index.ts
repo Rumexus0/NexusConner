@@ -220,6 +220,15 @@ async function initializeMuteManager() {
             if (client.muteManager) {
                 await client.muteManager.checkExpiredMutes();
                 console.log('✅ İlk mute kontrolü yapıldı.');
+                try {
+                    const dbInst = require('./handlers/databaseHandler');
+                    const resolvedDbPath = dbInst.db?.name || 'unknown';
+                    const econCount = dbInst.db?.prepare('SELECT COUNT(*) as c FROM economy').get()?.c ?? -1;
+                    const dataExists = fs.existsSync('/data');
+                    console.log(`[DB_CHECK] path=${resolvedDbPath} BOT_DB_PATH=${process.env.BOT_DB_PATH || 'UNSET'} DATA_ROOT=${process.env.DATA_ROOT || 'UNSET'} economy_rows=${econCount} data_dir=${dataExists}`);
+                } catch (dbCheckErr: any) {
+                    console.log(`[DB_CHECK] error=${dbCheckErr.message}`);
+                }
             }
         }, 10000);
 
