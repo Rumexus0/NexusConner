@@ -1789,16 +1789,22 @@ class MusicHandler {
     async _resolveSoundcloudUrls(query: string, targetDurationSec = 0): Promise<string[]> {
         const { execFile } = require('child_process');
         const ytdlPath = this._resolveYtdlpPath();
-        return new Promise((resolve) => {
+
+        // 1. Önce yt-dlp scsearch5 (err olsa bile stdout içindeki geçerli JSON satırlarını koru!)
+        const ytDlpUrls: string[] = await new Promise((resolve) => {
             execFile(
                 ytdlPath,
-                [`scsearch5:${query}`, '--dump-json', '--flat-playlist', '--no-warnings'],
+                [`scsearch5:${query}`, '--dump-json', '--flat-playlist', '--ignore-errors', '--no-warnings'],
                 { timeout: 12000, maxBuffer: 4 * 1024 * 1024 },
-                (err: any, stdout: string) => {
-                    if (err || !stdout) return resolve([]);
+                (err: any, stdout: string, stderr: string) => {
+                    if (err && (!stdout || !stdout.trim())) {
+                        console.warn(`[Müzik] SoundCloud yt-dlp arama hatası ("${query}"): ${(stderr || err.message || '').trim()}`);
+                        return resolve([]);
+                    }
                     const urls: string[] = [];
-                    const lines = stdout.trim().split(/\r?\n/);
+                    const lines = String(stdout || '').trim().split(/\r?\n/);
                     for (const line of lines) {
+                        if (!line.startsWith('{')) continue;
                         try {
                             const j = JSON.parse(line);
                             const url = j?.url || j?.webpage_url;
@@ -1813,6 +1819,26 @@ class MusicHandler {
                 }
             );
         });
+
+        if (ytDlpUrls.length > 0) return ytDlpUrls;
+
+        // 2. Yedek: play-dl ile SoundCloud araması
+        try {
+            const scResults: any[] = await playDl.search(query, { source: { soundcloud: 'tracks' }, limit: 5 }).catch(() => []);
+            const urls: string[] = [];
+            for (const t of scResults || []) {
+                const url = t?.url;
+                const dur = Number(t?.durationInSec || Math.floor((t?.durationInMs || 0) / 1000) || 0);
+                if (!url) continue;
+                if (targetDurationSec >= 60 && dur > 0 && dur < 45) continue;
+                urls.push(url);
+            }
+            if (urls.length > 0) return urls;
+        } catch (e: any) {
+            console.warn(`[Müzik] SoundCloud play-dl arama hatası ("${query}"): ${e.message}`);
+        }
+
+        return [];
     }
 
     async _streamFromSoundcloud(queue: any, track: any, query: string | string[], directUrls?: string[]): Promise<void> {
