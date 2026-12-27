@@ -27,13 +27,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /app
 
-# 1) Ana bot (NexusConner) bağımlılıkları
+# 1) Ana bot (NexusConner) bağımlılıkları (tsc build için devDependencies dahil)
 COPY package*.json ./
-RUN npm install --omit=dev
+RUN npm install
 
-# 2) Müzik botu (NexusMusic) bağımlılıkları
+# 2) Müzik botu (NexusMusic) bağımlılıkları (tsc build için devDependencies dahil)
 COPY NexusMusic/package*.json ./NexusMusic/
-RUN cd NexusMusic && npm install --omit=dev
+RUN cd NexusMusic && npm install
 
 # 3) Dashboard API sunucusu bağımlılıkları
 COPY dashboard/package*.json ./dashboard/
