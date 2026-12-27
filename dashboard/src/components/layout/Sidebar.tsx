@@ -89,7 +89,6 @@ export function Sidebar({ guildId, isOpen, onClose }) {
     {
       label: 'Eğlence & Araçlar',
       items: [
-        { name: 'NexusMusic', href: `/music`, icon: Music },
         { name: 'NSFW Ayarları', href: `/dashboard/${guildId}/nsfw-settings`, icon: EyeOff },
         { name: 'Yapay Zeka', href: `/dashboard/${guildId}/ai`, icon: Bot },
         { name: 'Kelime Oyunları', href: `/dashboard/${guildId}/word-games`, icon: Type },

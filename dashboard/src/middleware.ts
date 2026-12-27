@@ -48,8 +48,8 @@ export function middleware(request) {
     }
   }
 
-  // Dashboard ve Music rotaları için oturum kontrolü
-  if (isDashboard || url.pathname.startsWith('/music')) {
+  // Dashboard rotaları için oturum kontrolü
+  if (isDashboard) {
     const sessionCookie = request.cookies.get(SESSION_CONFIG.cookieName);
     if (!sessionCookie) {
       url.pathname = '/';

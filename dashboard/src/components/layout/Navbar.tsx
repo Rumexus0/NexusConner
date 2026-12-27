@@ -115,14 +115,6 @@ export function Navbar({ onMenuClick = undefined }: any) {
               <ServerIcon className="h-3.5 w-3.5 text-teal-300" />
               <span>Sunucu Yönetimi</span>
             </Link>
-
-            <Link
-              href="/music"
-              className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-emerald-400 hover:text-emerald-300 rounded hover:bg-emerald-500/10 transition-colors"
-            >
-              <MusicIcon className="h-3.5 w-3.5 text-emerald-400" />
-              <span>NexusMusic</span>
-            </Link>
           </nav>
         </div>
 
@@ -168,15 +160,6 @@ export function Navbar({ onMenuClick = undefined }: any) {
                   >
                     <ServerIcon className="h-3.5 w-3.5 text-zinc-400" />
                     <span>NexusConner Sunucu Paneli</span>
-                  </Link>
-
-                  <Link
-                    href="/music"
-                    onClick={() => setDropdownOpen(false)}
-                    className="flex w-full items-center gap-2.5 px-3.5 py-2 text-xs text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10 transition-colors"
-                  >
-                    <MusicIcon className="h-3.5 w-3.5 text-emerald-400" />
-                    <span>NexusMusic Stüdyosu</span>
                   </Link>
                 </div>
 

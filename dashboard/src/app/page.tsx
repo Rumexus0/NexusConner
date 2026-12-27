@@ -185,14 +185,6 @@ function LandingContent() {
                     <span>Yönetim Paneline Git</span>
                     <ArrowRightIcon className="h-3.5 w-3.5" />
                   </Link>
-
-                  <Link
-                    href="/music"
-                    className="h-11 px-6 rounded-xl text-xs font-bold text-emerald-300 hover:text-emerald-200 bg-[#0e1b29]/80 hover:bg-[#132537] border border-sky-200/15 flex items-center gap-2 transition-colors"
-                  >
-                    <span>NexusMusic</span>
-                    <ArrowRightIcon className="h-3.5 w-3.5" />
-                  </Link>
                 </>
               ) : (
                 <div className="h-11 w-48 rounded-xl bg-white/[0.05] animate-pulse" />
@@ -295,59 +287,6 @@ function LandingContent() {
                     className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-sky-600 hover:bg-sky-500 border border-sky-300/20 flex items-center justify-between transition-colors"
                   >
                     <span>NexusConner Konsolunu Aç</span>
-                    <ArrowRightIcon className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </div>
-
-              {/* Module 2: NexusMusic */}
-              <div className="bg-[#0d1d22]/85 backdrop-blur-md rounded-2xl border border-emerald-400/20 p-7 flex flex-col justify-between hover:border-emerald-300/40 transition-colors">
-                <div>
-                  <div className="flex items-center justify-between pb-5 mb-5 border-b border-emerald-200/[0.08]">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2.5 rounded-xl bg-emerald-400/10 text-emerald-300 border border-emerald-300/20">
-                        <MusicIcon className="h-5 w-5" />
-                      </div>
-                      <div>
-                        <h3 className="text-base font-bold text-white">NexusMusic</h3>
-                        <p className="text-[11px] font-mono text-slate-400">core.music-studio</p>
-                      </div>
-                    </div>
-                    <span className="text-[11px] font-semibold text-emerald-200 bg-emerald-400/10 border border-emerald-300/20 px-2.5 py-1 rounded-md">
-                      Müzik Stüdyosu
-                    </span>
-                  </div>
-
-                  <p className="text-sm text-slate-300 leading-relaxed">
-                    Kişisel müzik listeleri oluşturun, şarkı arayın, web üzerinden anlık dinleyin ve Discord ses kanalındaki botu yönetin.
-                  </p>
-
-                  <div className="mt-6 space-y-2 border-t border-emerald-200/[0.06] pt-4">
-                    <div className="flex items-center justify-between text-xs bg-[#071317] p-2.5 rounded-lg border border-emerald-200/[0.06]">
-                      <span className="text-slate-400">Çalma Listesi Deposu</span>
-                      <span className="font-mono text-emerald-300 text-[11px] font-semibold">Özel SQLite DB</span>
-                    </div>
-                    <div className="flex items-center justify-between text-xs bg-[#071317] p-2.5 rounded-lg border border-emerald-200/[0.06]">
-                      <span className="text-slate-400">Arama Kaynakları</span>
-                      <span className="font-mono text-slate-200 text-[11px]">YouTube / Spotify</span>
-                    </div>
-                    <div className="flex items-center justify-between text-xs bg-[#071317] p-2.5 rounded-lg border border-emerald-200/[0.06]">
-                      <span className="text-slate-400">Ses İletim Kalitesi</span>
-                      <span className="font-mono text-slate-200 text-[11px]">320 kbps Opus</span>
-                    </div>
-                    <div className="flex items-center justify-between text-xs bg-[#071317] p-2.5 rounded-lg border border-emerald-200/[0.06]">
-                      <span className="text-slate-400">Web Canlı Dinleme</span>
-                      <span className="font-mono text-emerald-300 text-[11px]">HTML5 Audio Engine</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-8 pt-4 border-t border-emerald-200/[0.08]">
-                  <Link
-                    href={mounted && user ? '/music' : '/api/auth/login'}
-                    className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-emerald-200 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-300/20 flex items-center justify-between transition-colors"
-                  >
-                    <span>NexusMusic Stüdyosunu Aç</span>
                     <ArrowRightIcon className="h-3.5 w-3.5" />
                   </Link>
                 </div>
