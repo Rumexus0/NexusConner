@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getSession } from '@/lib/session';
 import { getMusicDatabase } from '@/lib/database';
+import { ensureMusicPgTables } from '@/lib/musicPg';
 
 export const dynamic = 'force-dynamic';
 
@@ -148,38 +149,60 @@ export async function GET(request) {
     let isPersonalized = false;
 
     if (userId) {
-      const db = getMusicDatabase();
-
-      // 1. Get most frequently played/saved artists from user's playlists & liked songs
-      const artistRows = db.prepare(`
-        SELECT author, title, COUNT(*) as count 
-        FROM user_playlists 
-        WHERE user_id = ? 
-          AND author IS NOT NULL 
-          AND author != 'Bilinmiyor' 
-          AND author != 'NexusMusic'
-          AND author != 'YouTube'
-          AND title != 'Oynatma Listesi Oluşturuldu'
-        GROUP BY LOWER(TRIM(author))
-        ORDER BY count DESC 
-        LIMIT 6
-      `).all(userId);
+      const pg = await ensureMusicPgTables();
+      const artistRows = pg
+        ? (
+            await pg.query(
+              `SELECT MAX(title) AS title, author, COUNT(*) AS count
+               FROM user_playlists
+               WHERE user_id = $1
+                 AND author IS NOT NULL
+                 AND author != 'Bilinmiyor'
+                 AND author != 'NexusMusic'
+                 AND author != 'YouTube'
+                 AND title != 'Oynatma Listesi Oluşturuldu'
+               GROUP BY LOWER(TRIM(author)), author
+               ORDER BY count DESC
+               LIMIT 6`,
+              [userId]
+            )
+          ).rows
+        : getMusicDatabase().prepare(`
+            SELECT author, title, COUNT(*) as count 
+            FROM user_playlists 
+            WHERE user_id = ? 
+              AND author IS NOT NULL 
+              AND author != 'Bilinmiyor' 
+              AND author != 'NexusMusic'
+              AND author != 'YouTube'
+              AND title != 'Oynatma Listesi Oluşturuldu'
+            GROUP BY LOWER(TRIM(author))
+            ORDER BY count DESC 
+            LIMIT 6
+          `).all(userId);
 
       if (artistRows.length > 0) {
-        userTopArtists = artistRows.map(r => extractCleanArtist(r.title, r.author)).filter(Boolean);
+        userTopArtists = artistRows.map((r: any) => extractCleanArtist(r.title, r.author)).filter(Boolean);
         // Deduplicate
         userTopArtists = Array.from(new Set(userTopArtists));
       }
 
       // Also check followed artists table if exists
       try {
-        const followedRows = db.prepare(`
-          SELECT artist_name FROM user_followed_artists 
-          WHERE user_id = ? 
-          ORDER BY id DESC LIMIT 4
-        `).all(userId);
+        const followedRows = pg
+          ? (
+              await pg.query(
+                `SELECT artist_name FROM user_followed_artists WHERE user_id = $1 ORDER BY id DESC LIMIT 4`,
+                [userId]
+              )
+            ).rows
+          : getMusicDatabase().prepare(`
+              SELECT artist_name FROM user_followed_artists 
+              WHERE user_id = ? 
+              ORDER BY id DESC LIMIT 4
+            `).all(userId);
         if (followedRows.length > 0) {
-          const names = followedRows.map(r => r.artist_name).filter(Boolean);
+          const names = followedRows.map((r: any) => r.artist_name).filter(Boolean);
           userTopArtists = Array.from(new Set([...names, ...userTopArtists]));
         }
       } catch (e) {}

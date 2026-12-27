@@ -433,7 +433,12 @@ function formatFields(fields: any): string[] {
     return blocks;
 }
 
-function embedToContainer(embedLike: any, remainingTextBudget: number, extraPrefixText: string | null = null): any {
+function embedToContainer(
+    embedLike: any,
+    remainingTextBudget: number,
+    extraPrefixText: string | null = null,
+    overrideFooterText: string | null = null
+): any {
     const raw = toJson(embedLike);
     if (!raw || typeof raw !== 'object') return null;
 
@@ -528,9 +533,12 @@ function embedToContainer(embedLike: any, remainingTextBudget: number, extraPref
         });
     }
 
-    // Footer + Timestamp
+    // Footer + Timestamp (sunucu panelinden özel footer ayarlandıysa onu uygula)
     const footerParts = [];
-    if (raw.footer?.text) footerParts.push(upgradeEmojis(String(raw.footer.text)));
+    const effectiveFooterText = (overrideFooterText && overrideFooterText.trim())
+        ? overrideFooterText.trim()
+        : (raw.footer?.text ? String(raw.footer.text) : '');
+    if (effectiveFooterText) footerParts.push(upgradeEmojis(effectiveFooterText));
     if (raw.timestamp) {
         const ts = Math.floor(new Date(raw.timestamp).getTime() / 1000);
         if (Number.isFinite(ts) && ts > 0) footerParts.push(`<t:${ts}:R>`);
@@ -553,7 +561,7 @@ function embedToContainer(embedLike: any, remainingTextBudget: number, extraPref
     };
 }
 
-function convertToV2(input: any, ctx: { existingV2?: any[] | null; clearLegacy?: boolean } = {}): any {
+function convertToV2(input: any, ctx: { existingV2?: any[] | null; clearLegacy?: boolean; guildId?: string | null } = {}): any {
     try {
         // String girdiyi normalize et
         let options;
@@ -621,9 +629,19 @@ function convertToV2(input: any, ctx: { existingV2?: any[] | null; clearLegacy?:
         let remainingText = MAX_TOTAL_TEXT;
 
         if (hasEmbeds) {
+            let guildFooterText: string | null = null;
+            if (ctx.guildId) {
+                try {
+                    const dbHandler = require('../handlers/databaseHandler');
+                    const gs = dbHandler.getGuildSettings(ctx.guildId);
+                    if (gs && typeof gs.footer_text === 'string' && gs.footer_text.trim()) {
+                        guildFooterText = gs.footer_text.trim();
+                    }
+                } catch {}
+            }
             for (let i = 0; i < options.embeds.length; i++) {
                 const prefix = (i === 0 && hasContent) ? options.content : null;
-                const container = embedToContainer(options.embeds[i], remainingText, prefix);
+                const container = embedToContainer(options.embeds[i], remainingText, prefix, guildFooterText);
                 if (container) {
                     remainingText -= countTextLength([container]);
                     containers.push(container);
@@ -680,6 +698,9 @@ function convertToV2(input: any, ctx: { existingV2?: any[] | null; clearLegacy?:
         const out = { ...options };
         out.components = upgradeComponentTree(finalComponents);
         out.flags = parseFlagsBitfield(options.flags, options.ephemeral) | IS_V2;
+        if (hasEmbeds && out.allowedMentions === undefined) {
+            out.allowedMentions = { parse: [] };
+        }
         delete out.content;
         delete out.embeds;
         delete out.ephemeral;
@@ -702,7 +723,8 @@ function installV2Patch(): void {
         if (!proto || typeof proto[methodName] !== 'function') return;
         const orig = proto[methodName];
         proto[methodName] = function (this: any, options: any, ...rest: any[]) {
-            const converted = convertToV2(options);
+            const guildId = this?.guildId || this?.guild?.id || null;
+            const converted = convertToV2(options, { guildId });
             return orig.call(this, converted, ...rest);
         };
     };
@@ -711,7 +733,8 @@ function installV2Patch(): void {
         if (!proto || typeof proto[methodName] !== 'function') return;
         const orig = proto[methodName];
         proto[methodName] = function (this: any, options: any, ...rest: any[]) {
-            const converted = convertToV2(options);
+            const guildId = this?.guildId || this?.guild?.id || null;
+            const converted = convertToV2(options, { guildId });
             if (converted && converted.components && (parseFlagsBitfield(converted.flags) & IS_V2)) {
                 cacheComponents(this.token, converted.components);
             }
@@ -724,7 +747,8 @@ function installV2Patch(): void {
         const orig = proto.editReply;
         proto.editReply = function (this: any, options: any, ...rest: any[]) {
             const existingV2 = getCachedComponents(this.token);
-            const converted = convertToV2(options, { existingV2, clearLegacy: !existingV2 });
+            const guildId = this?.guildId || this?.guild?.id || null;
+            const converted = convertToV2(options, { existingV2, clearLegacy: !existingV2, guildId });
             if (converted && converted.components && (parseFlagsBitfield(converted.flags) & IS_V2)) {
                 cacheComponents(this.token, converted.components);
             }
@@ -740,7 +764,8 @@ function installV2Patch(): void {
             const existingV2 = isMessageV2(msg)
                 ? msg.components.map(toJson).filter(Boolean)
                 : getCachedComponents(msg?.interaction?.token);
-            const converted = convertToV2(options, { existingV2, clearLegacy: false });
+            const guildId = this?.guildId || this?.guild?.id || msg?.guildId || null;
+            const converted = convertToV2(options, { existingV2, clearLegacy: false, guildId });
             if (converted && converted.components && (parseFlagsBitfield(converted.flags) & IS_V2)) {
                 cacheComponents(this.token, converted.components);
             }
@@ -764,7 +789,8 @@ function installV2Patch(): void {
             const existingV2 = isMessageV2(this)
                 ? this.components.map(toJson).filter(Boolean)
                 : null;
-            const converted = convertToV2(options, { existingV2, clearLegacy: !existingV2 });
+            const guildId = this?.guildId || this?.guild?.id || null;
+            const converted = convertToV2(options, { existingV2, clearLegacy: !existingV2, guildId });
             return Reflect.apply(origEdit, this, [converted, ...rest]);
         };
     }

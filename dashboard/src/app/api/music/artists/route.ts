@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getSession } from '@/lib/session';
 import { getMusicDatabase } from '@/lib/database';
+import { ensureMusicPgTables } from '@/lib/musicPg';
 
 export const dynamic = 'force-dynamic';
 
@@ -178,14 +179,23 @@ export async function GET(request) {
 
     if (session.user) {
       const userId = session.user.id;
-      const db = getMusicDatabase();
-
-      const rows = db.prepare(`
-        SELECT title, author, thumbnail, url 
-        FROM user_playlists 
-        WHERE user_id = ? AND title IS NOT NULL
-        ORDER BY id DESC
-      `).all(userId);
+      const pg = await ensureMusicPgTables();
+      const rows = pg
+        ? (
+            await pg.query(
+              `SELECT title, author, thumbnail, url
+               FROM user_playlists
+               WHERE user_id = $1 AND title IS NOT NULL
+               ORDER BY id DESC`,
+              [userId]
+            )
+          ).rows
+        : getMusicDatabase().prepare(`
+            SELECT title, author, thumbnail, url 
+            FROM user_playlists 
+            WHERE user_id = ? AND title IS NOT NULL
+            ORDER BY id DESC
+          `).all(userId);
 
       for (const r of rows) {
         const extractedArtists = extractRealArtistsFromSong(r.title, r.author);

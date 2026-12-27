@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getSession } from '@/lib/session';
 import { getMusicDatabase } from '@/lib/database';
+import { ensureMusicPgTables } from '@/lib/musicPg';
 
 export const dynamic = 'force-dynamic';
 
@@ -41,15 +42,25 @@ export async function GET(request) {
 
     if (session.user) {
       const userId = session.user.id;
-      const db = getMusicDatabase();
-
-      const rows = db.prepare(`
-        SELECT id, title, author, url, duration, thumbnail, playlist_name 
-        FROM user_playlists 
-        WHERE user_id = ? AND title IS NOT NULL AND title != '' AND title != 'Oynatma Listesi Oluşturuldu'
-        ORDER BY id DESC 
-        LIMIT 12
-      `).all(userId);
+      const pg = await ensureMusicPgTables();
+      const rows = pg
+        ? (
+            await pg.query(
+              `SELECT id, title, author, url, duration, thumbnail, playlist_name
+               FROM user_playlists
+               WHERE user_id = $1 AND title IS NOT NULL AND title != '' AND title != 'Oynatma Listesi Oluşturuldu'
+               ORDER BY id DESC
+               LIMIT 12`,
+              [userId]
+            )
+          ).rows
+        : getMusicDatabase().prepare(`
+            SELECT id, title, author, url, duration, thumbnail, playlist_name 
+            FROM user_playlists 
+            WHERE user_id = ? AND title IS NOT NULL AND title != '' AND title != 'Oynatma Listesi Oluşturuldu'
+            ORDER BY id DESC 
+            LIMIT 12
+          `).all(userId);
 
       recentSongs = rows.map(r => ({
         id: r.id,

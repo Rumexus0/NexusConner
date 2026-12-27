@@ -600,6 +600,9 @@ function convertToV2(input: any, ctx: any = {}) {
         const out = { ...options };
         out.components = upgradeComponentTree(finalComponents);
         out.flags = parseFlagsBitfield(options.flags, options.ephemeral) | IS_V2;
+        if (hasEmbeds && out.allowedMentions === undefined) {
+            out.allowedMentions = { parse: [] };
+        }
         delete out.content;
         delete out.embeds;
         delete out.ephemeral;
