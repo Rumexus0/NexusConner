@@ -4,6 +4,26 @@ import { getDatabase } from '@/lib/database';
 
 const DISCORD_API = 'https://discord.com/api/v10';
 
+const ALLOWED_LOG_TABLES = new Set([
+  'mesaj_log',
+  'ban_log',
+  'kick_log',
+  'jail_log',
+  'rol_log',
+  'ses_log',
+  'uye_log',
+  'kanal_log',
+  'mod_log',
+  'uyari_log',
+  'mute_log',
+  'tepki_log',
+  'komut_log',
+  'profil_log',
+  'ticket_log',
+  'durum_log',
+  'otorol_log',
+]);
+
 export const dynamic = 'force-dynamic';
 
 export async function POST(request, { params }) {
@@ -13,7 +33,11 @@ export async function POST(request, { params }) {
 
   try {
     const body = await request.json().catch(() => ({}));
-    const logType = body.type || 'mesaj_log';
+    const logType = typeof body.type === 'string' ? body.type.trim() : 'mesaj_log';
+
+    if (!ALLOWED_LOG_TABLES.has(logType)) {
+      return NextResponse.json({ messages: [], error: 'Geçersiz log türü.' }, { status: 400 });
+    }
 
     const db = getDatabase();
     

@@ -38,6 +38,9 @@ const backendUrl = rawBackendUrl
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   allowedDevOrigins,
+  turbopack: {
+    root: process.cwd(),
+  },
 
   // Native modülleri bundle etme, harici bırak
   serverExternalPackages: ['better-sqlite3'],

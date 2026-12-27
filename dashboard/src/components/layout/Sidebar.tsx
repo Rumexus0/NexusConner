@@ -26,8 +26,6 @@ import {
   FileType,
   Mic,
   Type,
-  Music,
-  Disc,
   Bot,
   Gamepad2,
   Swords,
