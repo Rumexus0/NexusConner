@@ -30,7 +30,10 @@ const allowedDevOrigins = [
   ),
 ];
 
-const backendUrl = process.env.BACKEND_URL ? process.env.BACKEND_URL.replace(/\/+$/, '') : null;
+const rawBackendUrl = process.env.BACKEND_URL ? process.env.BACKEND_URL.trim().replace(/\/+$/, '') : null;
+const backendUrl = rawBackendUrl
+  ? (/^https?:\/\//i.test(rawBackendUrl) ? rawBackendUrl : `https://${rawBackendUrl}`)
+  : null;
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
