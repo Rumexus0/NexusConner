@@ -11,17 +11,26 @@ class DatabaseHandler {
             return DatabaseHandler.instance;
         }
 
-        const localDataDir = path.join(__dirname, '../data');
-        const dataDir = fs.existsSync(localDataDir) ? localDataDir : path.join(process.cwd(), 'src', 'data');
-        if (!fs.existsSync(dataDir)) {
-            fs.mkdirSync(dataDir, { recursive: true });
+        const envDbPath = process.env.BOT_DB_PATH;
+        let dbPath: string;
+        if (envDbPath && envDbPath.trim()) {
+            dbPath = path.resolve(envDbPath.trim());
+            const envDir = path.dirname(dbPath);
+            if (!fs.existsSync(envDir)) {
+                fs.mkdirSync(envDir, { recursive: true });
+            }
+        } else {
+            const localDataDir = path.join(__dirname, '../data');
+            const dataDir = fs.existsSync(localDataDir) ? localDataDir : path.join(process.cwd(), 'src', 'data');
+            if (!fs.existsSync(dataDir)) {
+                fs.mkdirSync(dataDir, { recursive: true });
+            }
+            dbPath = path.join(dataDir, 'bot.db');
         }
-
-        const dbPath = path.join(dataDir, 'bot.db');
         this.db = new Database(dbPath);
 
         this.db.pragma('journal_mode = WAL');
-        this.db.pragma('synchronous = NORMAL');
+        this.db.pragma('synchronous = FULL');
 
         // Repeated query compilation overhead'ini önlemek için sınırlı prepared statement cache
         const stmtCache = new Map<string, any>();
@@ -39,8 +48,19 @@ class DatabaseHandler {
             return stmt;
         };
 
-        console.log('📊 Better-SQLite3 veritabanına bağlandı');
+        console.log(`📊 Better-SQLite3 veritabanına bağlandı: ${dbPath}`);
         this.init();
+
+        // Kapanış / redeploy sırasında WAL verilerini diske güvenle yaz
+        const safeShutdown = () => {
+            try {
+                this.db.pragma('wal_checkpoint(TRUNCATE)');
+                this.db.close();
+            } catch (_) {}
+        };
+        process.once('SIGTERM', () => { safeShutdown(); process.exit(0); });
+        process.once('SIGINT', () => { safeShutdown(); process.exit(0); });
+        process.once('beforeExit', safeShutdown);
 
         // Instance'ı kaydet
         DatabaseHandler.instance = this;

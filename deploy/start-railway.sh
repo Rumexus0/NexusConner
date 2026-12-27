@@ -24,6 +24,11 @@ link_dir "$DATA_ROOT/bot-data" "/app/src/data"
 link_dir "$DATA_ROOT/music-data" "/app/NexusMusic/src/data"
 link_dir "$DATA_ROOT/uploads" "/app/dashboard/public/uploads"
 
+export BOT_DB_PATH="$DATA_ROOT/bot-data/bot.db"
+export MUSIC_DB_PATH="$DATA_ROOT/music-data/bot.db"
+echo "[Railway] BOT_DB_PATH=$BOT_DB_PATH"
+ls -lh "$DATA_ROOT/bot-data" 2>/dev/null || true
+
 # Railway servis port'u
 export PORT="${PORT:-3000}"
 
