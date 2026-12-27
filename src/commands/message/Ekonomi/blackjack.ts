@@ -1,6 +1,6 @@
 import { EmbedBuilder } from 'discord.js';
 import EMOJIS = require('../../../utils/emojis');
-import db = require('../../../handlers/databaseHandler'); // Veritabanı sınıfını dahil et
+import * as pgDb from '../../../handlers/pgClient'; // Veritabanı (PostgreSQL + SQLite fallback)
 
 const cooldowns = new Map();
 const userSpamCount = new Map();
@@ -28,7 +28,7 @@ export = {
         const now = Date.now();
 
         // Veritabanından aktif oyun kontrolü
-        const oldGame = db.getBlackjackGame(userId);
+        const oldGame = await pgDb.getBlackjackGame(userId);
 
         // --- SPAM VE COOLDOWN (Her zaman önce çalışır) ---
         const cooldownTime = 10000;
@@ -75,7 +75,7 @@ export = {
         if (oldGame) {
             betAmount = parseInt(oldGame.betAmount) || 0;
         } else {
-            const currentBalance = db.getBalance(userId);
+            const currentBalance = await pgDb.getBalance(userId);
 
             if (!args[0]) {
                 betAmount = 1;
@@ -161,7 +161,7 @@ export = {
             dealerHand = [deck.pop(), deck.pop()];
             
             // Yeni oyun başladığı için bakiyeden düş
-            if (!db.removeBalance(userId, betAmount)) {
+            if (!(await pgDb.removeBalance(userId, betAmount))) {
                 return message.reply(`${EMOJIS.ERROR} İşlem sırasında bir hata oluştu, lütfen tekrar dene.`);
             }
         }
@@ -220,7 +220,7 @@ export = {
 
         // Dealer oynama ve animasyon
         async function dealerPlay(gameMsg: any, playerBusted: any) {
-            db.deleteBlackjackGame(userId); // Oyun bittiğinde veritabanından sil
+            await pgDb.deleteBlackjackGame(userId); // Oyun bittiğinde veritabanından sil
             await gameMsg.reactions.removeAll().catch(() => {});
 
             await gameMsg.edit({ embeds: [buildEmbed(false)] }).catch(() => {});
@@ -247,15 +247,15 @@ export = {
             if (playerBusted) { result = { type: 'lose', detail: `-# <:nc_skull:1586817927167086755> ~ **BATTIN!** **${betAmount.toLocaleString()}** ${nexuscoin} kaybettin...` }; }
             else if (finalD > 21) { 
                 result = { type: 'win', detail: `-# 🎰 ~ Kurpiyer **BATTI!** **${(betAmount * 2).toLocaleString()}** ${nexuscoin} kazandın!` }; 
-                db.addBalance(userId, betAmount * 2);
+                await pgDb.addBalance(userId, betAmount * 2);
             }
             else if (finalP > finalD) { 
                 result = { type: 'win' }; 
-                db.addBalance(userId, betAmount * 2);
+                await pgDb.addBalance(userId, betAmount * 2);
             }
             else if (finalP === finalD) { 
                 result = { type: 'tie' }; 
-                db.addBalance(userId, betAmount);
+                await pgDb.addBalance(userId, betAmount);
             }
             else { result = { type: 'lose' }; }
 
@@ -271,11 +271,11 @@ export = {
                 let result;
                 if (pInit === 21 && dInit === 21) { 
                     result = { type: 'tie', detail: `-# ⚖️ ~ İki taraf da Blackjack! Berabere!` }; 
-                    db.addBalance(userId, betAmount);
+                    await pgDb.addBalance(userId, betAmount);
                 }
                 else if (pInit === 21) { 
                     result = { type: 'blackjack' }; 
-                    db.addBalance(userId, betAmount * 2);
+                    await pgDb.addBalance(userId, betAmount * 2);
                 }
                 else { result = { type: 'lose', detail: `-# <:nc_skull:1586817927167086755> ~ Kurpiyer Blackjack yaptı! **${betAmount.toLocaleString()}** ${nexuscoin} kaybettin...` }; }
                 await message.channel.send({ embeds: [buildEmbed(true, result)] });
@@ -289,11 +289,11 @@ export = {
         await gameMsg.react('👊');
         await gameMsg.react('🛑');
 
-        const filter = (reaction: any, user: any) => ['👊', '<:nc_stop:1586817937052799201>'].includes(reaction.emoji.name) && user.id === message.author.id;
+        const filter = (reaction: any, user: any) => ['👊', '🛑'].includes(reaction.emoji.name) && user.id === message.author.id;
         const collector = gameMsg.createReactionCollector({ filter, time: 60000 }); // OwO gibi 60 sn timeout
 
         // Veritabanına kaydet
-        db.saveBlackjackGame(userId, deck, playerHand, dealerHand, betAmount);
+        await pgDb.saveBlackjackGame(userId, deck, playerHand, dealerHand, betAmount);
 
         let gameEnded = false;
         let isProcessing = false; // Spam koruması için kilit
@@ -325,9 +325,9 @@ export = {
                 }
 
                 // Güncel durumu hemen DB'ye kaydet (Sadece oyuncunun elini güncelliyoruz)
-                db.saveBlackjackGame(userId, deck, playerHand, dealerHand, betAmount);
+                await pgDb.saveBlackjackGame(userId, deck, playerHand, dealerHand, betAmount);
                 
-            } else if (reaction.emoji.name === '<:nc_stop:1586817937052799201>') {
+            } else if (reaction.emoji.name === '🛑') {
                 gameEnded = true;
                 collector.stop('stand');
                 await dealerPlay(gameMsg, false);

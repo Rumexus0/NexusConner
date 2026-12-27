@@ -1,6 +1,6 @@
 import { EmbedBuilder } from 'discord.js';
 import EMOJIS = require('../../../utils/emojis');
-import db = require('../../../handlers/databaseHandler');
+import * as pgDb from '../../../handlers/pgClient';
 
 const cooldowns = new Map();
 const userSpamCount = new Map();
@@ -63,7 +63,7 @@ export = {
 
         // --- BAHİS SİSTEMİ ---
         let betAmount = 0;
-        const currentBalance = db.getBalance(userId);
+        const currentBalance = await pgDb.getBalance(userId);
 
         if (!args[0]) {
             betAmount = 1;
@@ -84,7 +84,7 @@ export = {
             return message.reply(`${EMOJIS.ERROR} Yetersiz bakiye! Mevcut bakiyen: **${currentBalance.toLocaleString()}** ${nexuscoin}`);
         }
 
-        if (!db.removeBalance(userId, betAmount)) {
+        if (!(await pgDb.removeBalance(userId, betAmount))) {
             return message.reply(`${EMOJIS.ERROR} İşlem sırasında bir hata oluştu, lütfen tekrar dene.`);
         }
 
@@ -100,7 +100,7 @@ export = {
         // 2 saniye sonra sonucu açıkla
         setTimeout(async () => {
             if (isWin) {
-                db.addBalance(userId, winAmount);
+                await pgDb.addBalance(userId, winAmount);
                 const winMsg = `**${message.author.username}** **${betAmount.toLocaleString()}** ${nexuscoin} yatırdı ve **yazı** seçti\nPara dönüyor... ${resultEmoji} ve **${winAmount.toLocaleString()}** ${nexuscoin} kazandın!`;
                 await gameMsg.edit({ content: winMsg }).catch(() => {});
             } else {

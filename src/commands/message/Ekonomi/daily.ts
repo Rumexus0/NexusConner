@@ -1,6 +1,6 @@
 import { EmbedBuilder } from 'discord.js';
 import EMOJIS = require('../../../utils/emojis');
-import db = require('../../../handlers/databaseHandler');
+import * as pgDb from '../../../handlers/pgClient';
 // const owoData = require('../../../data/owoData'); // DOSYA EKSİK - HATA OLMAMASI İÇİN KAPATILDI
 
 const blank = '<:blank:1507509619814039632>';
@@ -33,7 +33,7 @@ export = {
         const nextReset = new Date(lastReset);
         nextReset.setDate(nextReset.getDate() + 1);
         
-        const lastDaily = db.getLastDaily(userId);
+        const lastDaily = await pgDb.getLastDaily(userId);
         
         // Cooldown Kontrolü (Zaman dolmadıysa bekleme mesajı at)
         if (lastDaily !== 0 && lastDaily >= lastReset.getTime()) {
@@ -49,8 +49,8 @@ export = {
         // Ödüller
         const totalReward = 100000; 
         
-        db.addBalance(userId, totalReward);
-        db.setLastDaily(userId, now.getTime(), 0);
+        await pgDb.addBalance(userId, totalReward);
+        await pgDb.setLastDaily(userId, now.getTime(), 0);
         
         let text = `${EMOJIS.COIN} **| ${displayName}**, işte günlük **${totalReward.toLocaleString()}** ${nexuscoin} ödülün!\n`;
         

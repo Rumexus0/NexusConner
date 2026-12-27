@@ -4,6 +4,7 @@ import fs = require('fs');
 import path = require('path');
 
 import db = require('../handlers/databaseHandler');
+import * as pgDb from '../handlers/pgClient';
 import nexusCore = require('../utils/nexusCore');
 
 // Veritabanından komutları yükle
@@ -224,7 +225,7 @@ async function handleAfkCommand(message: any, args: any, client: any) {
 
             // AFK listesinden çıkar
             global.afkUsers!.delete(afkKey);
-            db.deleteAfkUser(afkKey);
+            await pgDb.deleteAfkUser(afkKey);
 
             // Mesajları 10 saniye sonra sil
             setTimeout(() => {
@@ -265,7 +266,7 @@ async function handleAfkCommand(message: any, args: any, client: any) {
 
             // AFK listesine ekle
             global.afkUsers!.set(afkKey, afkData);
-            db.setAfkUser(afkKey, afkData);
+            await pgDb.setAfkUser(afkKey, afkData);
 
             // Sadece tepki eklendi, mesaj atılmayacak ve silinmeyecek.
 
@@ -441,7 +442,7 @@ async function checkAfkSystem(message: any) {
 
             // AFK listesinden çıkar
             global.afkUsers!.delete(userAfkKey);
-            db.deleteAfkUser(userAfkKey);
+            await pgDb.deleteAfkUser(userAfkKey);
 
             console.log(`✅ ${message.author.tag} AFK modundan çıktı. Kalan AFK kullanıcı: ${global.afkUsers!.size}`);
 

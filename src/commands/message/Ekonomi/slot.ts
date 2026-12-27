@@ -1,6 +1,6 @@
 import { EmbedBuilder } from 'discord.js';
 import EMOJIS = require('../../../utils/emojis');
-import db = require('../../../handlers/databaseHandler');
+import * as pgDb from '../../../handlers/pgClient';
 
 const cooldowns = new Map();
 const userSpamCount = new Map(); // Spam mesajı için sayaç
@@ -80,7 +80,7 @@ export = {
 
         // --- BAHİS SİSTEMİ (Cooldown'dan sonra) ---
         let betAmount = 0;
-        const currentBalance = db.getBalance(userId);
+        const currentBalance = await pgDb.getBalance(userId);
 
         if (!args[0]) {
             betAmount = 1;
@@ -134,7 +134,7 @@ export = {
         };
 
         // Bahis miktarını düşür
-        if (!db.removeBalance(userId, betAmount)) {
+        if (!(await pgDb.removeBalance(userId, betAmount))) {
             return message.reply(`${EMOJIS.ERROR} İşlem sırasında bir hata oluştu, lütfen tekrar dene.`);
         }
 
@@ -217,7 +217,7 @@ export = {
                 // Adım 3: 1 saniye sonra 2. EMOJİ (son emoji) belli olsun ve oyun bitsin
                 setTimeout(async () => {
                     if (isWin && winAmount > 0) {
-                        db.addBalance(userId, winAmount);
+                        await pgDb.addBalance(userId, winAmount);
                     }
                     await loadingMsg.edit({ embeds: [formatMessage(results[0], results[1], results[2], true, isWin, winAmountText, winReason)] }).catch(() => { });
                 }, 1000);

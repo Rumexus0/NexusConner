@@ -1,6 +1,7 @@
 import { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentType } from 'discord.js';
 import EMOJIS = require('../../../utils/emojis');
 import db = require('../../../handlers/databaseHandler');
+import * as pgDb from '../../../handlers/pgClient';
 
 const cooldowns = new Map();
 const userSpamCount = new Map();
@@ -88,7 +89,7 @@ export = {
             return message.reply(`${EMOJIS.ERROR} Kendinize para gönderemezsiniz.`);
         }
 
-        const currentBalance = db.getBalance(senderId);
+        const currentBalance = await pgDb.getBalance(senderId);
         let amount = parseInt(args[1]);
 
         if (isNaN(amount) || amount <= 0) {
@@ -141,7 +142,7 @@ export = {
             if (interaction.customId === 'confirm_transfer') {
                 // ✅ Onaylandı — transferi gerçekleştir
                 // Bakiye tekrar kontrol et (onay beklerken değişmiş olabilir)
-                const freshBalance = db.getBalance(senderId);
+                const freshBalance = await pgDb.getBalance(senderId);
                 if (freshBalance < amount) {
                     const failEmbed = new EmbedBuilder()
                         .setColor('#ED4245')
@@ -149,14 +150,14 @@ export = {
                     return interaction.update({ embeds: [failEmbed], components: [] });
                 }
 
-                if (!db.removeBalance(senderId, amount)) {
+                if (!(await pgDb.removeBalance(senderId, amount))) {
                     const failEmbed = new EmbedBuilder()
                         .setColor('#ED4245')
                         .setDescription(`${EMOJIS.ERROR} İşlem sırasında bir hata oluştu, lütfen tekrar dene.`);
                     return interaction.update({ embeds: [failEmbed], components: [] });
                 }
                 
-                db.addBalance(receiverUser.id, amount);
+                await pgDb.addBalance(receiverUser.id, amount);
                 db.logTransaction(senderId, receiverUser.id, amount, 'user_transfer');
 
                 const successDesc = 

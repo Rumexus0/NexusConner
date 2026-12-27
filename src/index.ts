@@ -261,6 +261,19 @@ client.once(Events.ClientReady, async (c: any) => {
     console.log(`📝 Message Content Intent: AKTİF`);
     console.log(`💾 Snipe Storage: Hazır`);
 
+    // ✅ POSTGRESQL FAZ 1 (economy, afk_users, blackjack_games)
+    try {
+        const pgDb = require('./handlers/pgClient');
+        const pgOk = await pgDb.initPgCoreTables();
+        if (pgOk) {
+            const loadedAfk = await pgDb.getAfkUsers();
+            global.afkUsers = loadedAfk;
+            console.log(`✅ [PG] AFK önbelleği PostgreSQL'den yüklendi (${loadedAfk.size} kayıt)`);
+        }
+    } catch (pgErr: any) {
+        console.error('❌ [PG] Başlatma hatası:', pgErr.message);
+    }
+
     // ✅ WEBHOOK HANDLER BAŞLAT
     try {
         const WebhookHandler = require('./handlers/webhookHandler');

@@ -1,5 +1,5 @@
 import { EmbedBuilder } from 'discord.js';
-import db = require('../../../handlers/databaseHandler');
+import * as pgDb from '../../../handlers/pgClient';
 
 export = {
     name: 'cash',
@@ -34,7 +34,7 @@ export = {
             }
         }
 
-        const balance = db.getBalance(targetUser.id);
+        const balance = await pgDb.getBalance(targetUser.id);
         
         message.channel.send(`${nexuscoin} | **${targetUser.username}**, şu anda **__${balance.toLocaleString()}__** NexusCoin'in var!`);
     }

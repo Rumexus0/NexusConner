@@ -1,10 +1,10 @@
 import { EmbedBuilder } from 'discord.js';
-import db = require('../../../handlers/databaseHandler');
+import * as pgDb from '../../../handlers/pgClient';
 
-// AFK verilerini SQLite veritabanından yükle ve global Map ile senkron tut
+// AFK verilerini global Map + PostgreSQL (fallback SQLite) ile senkron tut
 function getAfkStore(): Map<string, any> {
     if (!global.afkUsers) {
-        global.afkUsers = db.getAfkUsers();
+        global.afkUsers = new Map();
     }
     return global.afkUsers as Map<string, any>;
 }
@@ -40,9 +40,9 @@ export = {
                 } catch (err) {}
             }
             
-            // AFK listesinden çıkar (RAM + SQLite)
+            // AFK listesinden çıkar (RAM + PostgreSQL)
             afkUsers.delete(afkKey);
-            db.deleteAfkUser(afkKey);
+            await pgDb.deleteAfkUser(afkKey);
             
         } else {
             // AFK'ya giriş
@@ -67,9 +67,9 @@ export = {
                 afkData.nicknameChanged = true;
             } catch (err) {}
             
-            // AFK listesine ekle (RAM + SQLite)
+            // AFK listesine ekle (RAM + PostgreSQL)
             afkUsers.set(afkKey, afkData);
-            db.setAfkUser(afkKey, afkData);
+            await pgDb.setAfkUser(afkKey, afkData);
             
             // AFK durum mesajını başlat
             startAFKStatusUpdate(message, afkKey, afkData);
