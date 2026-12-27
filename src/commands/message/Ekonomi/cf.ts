@@ -68,7 +68,10 @@ export = {
         if (!args[0]) {
             betAmount = 1;
         } else if (args[0].toLowerCase() === 'all') {
-            betAmount = 250000;
+            if (currentBalance <= 0) {
+                return message.reply(`${EMOJIS.ERROR} Yetersiz bakiye! Mevcut bakiyen: **${currentBalance.toLocaleString()}** ${nexuscoin}`);
+            }
+            betAmount = Math.min(currentBalance, 250000);
         } else {
             betAmount = parseInt(args[0]);
             if (betAmount > 250000) {
