@@ -120,7 +120,7 @@ export function Sidebar({ guildId, isOpen, onClose }) {
         />
       )}
       <aside className={cn(
-        "fixed left-0 top-14 z-30 flex h-[calc(100vh-3.5rem)] w-[260px] flex-col border-r border-white/[0.08] bg-[#121320]/95 backdrop-blur-2xl overflow-y-auto transition-transform duration-300 lg:translate-x-0",
+        "fixed left-0 top-14 z-30 flex h-[calc(100vh-3.5rem)] w-[260px] flex-col border-r border-white/[0.06] bg-[#10151c] overflow-y-auto transition-transform duration-200 lg:translate-x-0",
         isOpen ? "translate-x-0" : "-translate-x-full"
       )}>
         <div className="flex flex-col p-3">
@@ -128,30 +128,28 @@ export function Sidebar({ guildId, isOpen, onClose }) {
         <Link 
           href="/dashboard"
           onClick={() => onClose?.()}
-          className="mb-3 flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-gray-500 hover:bg-white/[0.03] hover:text-gray-300 transition-all group"
+          className="mb-3 flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium text-slate-400 hover:bg-white/[0.04] hover:text-slate-100 transition-colors group"
         >
           <ChevronLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
           Sunucu Seçimi
         </Link>
         
-        <div className="h-px bg-white/[0.04] mb-3" />
+        <div className="h-px bg-white/[0.06] mb-3" />
         
         {/* Categories */}
-        <nav className="flex flex-col gap-0.5">
+        <nav className="flex flex-col gap-1">
           {categories.map((category) => {
-            const hasActiveItem = category.items.some(item => pathname === item.href);
-            
             return (
-              <div key={category.label} className="mb-1">
+              <div key={category.label} className="mb-1.5">
                 {/* Category Header */}
                 <div className="px-3 py-1.5">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-gray-600">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">
                     {category.label}
                   </span>
                 </div>
                 
                 {/* Items */}
-                <div className="flex flex-col gap-px">
+                <div className="flex flex-col gap-0.5">
                   {category.items.map((item) => {
                     const isActive = pathname === item.href;
                     const Icon = item.icon;
@@ -162,18 +160,18 @@ export function Sidebar({ guildId, isOpen, onClose }) {
                         href={item.href}
                         onClick={() => onClose?.()}
                         className={cn(
-                          'flex items-center gap-2.5 rounded-lg px-3 py-[7px] text-[13px] font-medium transition-all duration-200 relative group',
+                          'flex items-center gap-2.5 rounded-lg px-3 py-[7px] text-[13px] font-medium transition-colors duration-150 relative group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400/60',
                           isActive 
-                            ? 'bg-violet-500/[0.08] text-violet-400 border border-violet-500/10' 
-                            : 'text-gray-500 hover:bg-white/[0.03] hover:text-gray-300 border border-transparent'
+                            ? 'bg-teal-500/10 text-teal-300 border border-teal-400/20' 
+                            : 'text-slate-400 hover:bg-white/[0.04] hover:text-slate-100 border border-transparent'
                         )}
                       >
                         {isActive && (
-                          <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[2px] h-4 bg-violet-500 rounded-full" />
+                          <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-4 bg-teal-400 rounded-full" />
                         )}
                         <Icon className={cn(
                           'h-[15px] w-[15px] shrink-0 transition-colors',
-                          isActive ? 'text-violet-400' : 'text-gray-600 group-hover:text-gray-400'
+                          isActive ? 'text-teal-300' : 'text-slate-500 group-hover:text-slate-300'
                         )} />
                         <span className="truncate">{item.name}</span>
                       </Link>

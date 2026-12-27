@@ -88,7 +88,7 @@ export function Navbar({ onMenuClick }) {
   }, []);
 
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-white/[0.08] bg-[#090b11]">
+    <header className="fixed top-0 z-50 w-full border-b border-white/[0.06] bg-[#10151c]">
       <div className="flex h-14 items-center justify-between px-6 max-w-[1400px] mx-auto">
 
         <div className="flex items-center gap-4">
@@ -119,9 +119,9 @@ export function Navbar({ onMenuClick }) {
           <nav className="hidden md:flex items-center gap-1 pl-4">
             <Link
               href="/dashboard"
-              className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:text-white rounded hover:bg-white/[0.05] transition-colors"
+              className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-teal-200 hover:text-white rounded-md bg-teal-500/10 border border-teal-400/15 hover:bg-teal-500/15 transition-colors"
             >
-              <ServerIcon className="h-3.5 w-3.5 text-zinc-400" />
+              <ServerIcon className="h-3.5 w-3.5 text-teal-300" />
               <span>Sunucu Yönetimi</span>
             </Link>
 
@@ -163,7 +163,7 @@ export function Navbar({ onMenuClick }) {
               </button>
 
               {/* Dropdown Menu */}
-              <div className={`absolute right-0 mt-2 w-56 rounded border border-white/[0.08] bg-[#10121a] py-1 shadow-lg ${dropdownOpen ? 'block' : 'hidden'}`}>
+              <div className={`absolute right-0 mt-2 w-56 rounded-lg border border-white/[0.08] bg-[#141a23] py-1 shadow-xl ${dropdownOpen ? 'block' : 'hidden'}`}>
                 <div className="px-3.5 py-2 border-b border-white/[0.06]">
                   <p className="text-xs font-semibold text-white truncate">{user.global_name || user.username}</p>
                   <p className="text-[11px] text-zinc-400 truncate">{user.email || `@${user.username}`}</p>

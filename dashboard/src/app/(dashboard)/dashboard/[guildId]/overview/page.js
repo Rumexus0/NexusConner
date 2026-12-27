@@ -11,24 +11,23 @@ import {
 } from 'lucide-react';
 import { secureFetch } from '@/lib/secureFetch';
 
-function StatCard({ icon: Icon, title, value, description, colorClass, gradientClass, delay }) {
+function StatCard({ icon: Icon, title, value, description, colorClass, delay }) {
   return (
-    <Card interactive className={`animate-fadeUp relative overflow-hidden`} style={{ animationDelay: `${delay}ms` }}>
-      <div className={`absolute top-0 right-0 w-32 h-32 opacity-10 rounded-full blur-3xl -mr-10 -mt-10 ${gradientClass}`} />
-      <CardContent className="p-6 relative z-10">
-        <div className="flex items-start justify-between">
-          <div>
-            <p className="text-sm font-medium text-gray-400">{title}</p>
-            <p className="mt-2 text-3xl font-bold text-white tracking-tight">{value}</p>
+    <Card interactive className="animate-fadeUp" style={{ animationDelay: `${delay}ms` }}>
+      <CardContent className="p-5">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-xs font-medium text-slate-400">{title}</p>
+            <p className="mt-2 text-2xl font-bold text-slate-100 tracking-tight tabular-nums">{value}</p>
             {description && (
-              <p className="mt-2 text-[13px] text-gray-500 font-medium flex items-center gap-1.5">
+              <p className="mt-1.5 text-xs text-slate-500 flex items-center gap-1.5">
                 <span className={`inline-block w-1.5 h-1.5 rounded-full ${colorClass.replace('text-', 'bg-')}`} />
                 {description}
               </p>
             )}
           </div>
-          <div className={`rounded-xl bg-white/[0.03] border border-white/[0.06] p-3 shadow-inner ${colorClass}`}>
-            <Icon className="h-5 w-5" />
+          <div className={`rounded-lg bg-white/[0.04] border border-white/[0.06] p-2.5 shrink-0 ${colorClass}`}>
+            <Icon className="h-4 w-4" />
           </div>
         </div>
       </CardContent>
@@ -62,14 +61,13 @@ function MiniChart({ data, label, color = '#8b5cf6', fillGradient }) {
             </div>
             
             <div
-              className="w-full rounded-t-sm transition-all duration-300 group-hover:opacity-100 opacity-60"
+              className="w-full rounded-t-sm transition-opacity duration-150 group-hover:opacity-100 opacity-75"
               style={{ 
                 height: `${Math.max(height, 4)}%`, 
-                background: `linear-gradient(to top, ${color}20, ${color})`,
-                boxShadow: `0 0 10px ${color}30`
+                background: color
               }}
             />
-            <span className="mt-2 text-[10px] font-medium text-gray-600 truncate w-full text-center group-hover:text-gray-400 transition-colors">
+            <span className="mt-2 text-[10px] font-medium text-slate-500 truncate w-full text-center group-hover:text-slate-300 transition-colors">
               {d.label.split('.')[0]}
             </span>
           </div>
@@ -139,17 +137,17 @@ export default function OverviewPage() {
   return (
     <div className="space-y-8 animate-fadeIn">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.04] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.06] pb-5">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-400 text-xs font-semibold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-teal-500/10 border border-teal-400/20 text-teal-300 text-[11px] font-semibold uppercase tracking-wider mb-3">
             <Zap className="h-3.5 w-3.5" />
             Canlı İstatistikler
           </div>
-          <h1 className="text-3xl font-bold text-white tracking-tight">Genel Bakış</h1>
-          <p className="text-sm text-gray-500 mt-2">Sunucunuzun son 7 günlük özet verileri ve anlık durumu.</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-100 tracking-tight">Genel Bakış</h1>
+          <p className="text-sm text-slate-400 mt-1.5">Sunucunuzun son 7 günlük özet verileri ve anlık durumu.</p>
         </div>
-        <div className="flex items-center gap-2 text-xs font-medium text-gray-500 bg-white/[0.02] border border-white/[0.04] rounded-lg px-3 py-2">
-          <Clock className="h-4 w-4 text-emerald-400" />
+        <div className="flex items-center gap-2 text-xs font-medium text-slate-400 bg-[#141a23] border border-white/[0.07] rounded-lg px-3 py-2">
+          <Clock className="h-3.5 w-3.5 text-teal-300" />
           Otomatik Yenileniyor
         </div>
       </div>
@@ -189,7 +187,7 @@ export default function OverviewPage() {
           title="Son 7 Gün Ses (Dk)" 
           value={voiceChartData.reduce((acc, curr) => acc + curr.value, 0)} 
           description="Sesli etkileşim"
-          colorClass="text-violet-400" 
+          colorClass="text-teal-300" 
           gradientClass="bg-violet-500"
         />
         <StatCard 
@@ -226,16 +224,16 @@ export default function OverviewPage() {
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle className="text-base text-white/90">Ses Aktivitesi</CardTitle>
+                <CardTitle className="text-base">Ses Aktivitesi</CardTitle>
                 <CardDescription>Son 7 günlük ses kanalı kullanımı</CardDescription>
               </div>
-              <div className="p-2 rounded-lg bg-violet-500/10 text-violet-400">
+              <div className="p-2 rounded-lg bg-teal-500/10 text-teal-300">
                 <Volume2 className="h-4 w-4" />
               </div>
             </div>
           </CardHeader>
           <CardContent>
-            <MiniChart data={voiceChartData} label="dk" color="#8b5cf6" />
+            <MiniChart data={voiceChartData} label="dk" color="#2dd4bf" />
           </CardContent>
         </Card>
       </div>
