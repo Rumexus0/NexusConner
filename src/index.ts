@@ -225,7 +225,11 @@ async function initializeMuteManager() {
                     const resolvedDbPath = dbInst.db?.name || 'unknown';
                     const econCount = dbInst.db?.prepare('SELECT COUNT(*) as c FROM economy').get()?.c ?? -1;
                     const dataExists = fs.existsSync('/data');
-                    console.log(`[DB_CHECK] path=${resolvedDbPath} BOT_DB_PATH=${process.env.BOT_DB_PATH || 'UNSET'} DATA_ROOT=${process.env.DATA_ROOT || 'UNSET'} economy_rows=${econCount} data_dir=${dataExists}`);
+                    let isMounted = false;
+                    let dbSize = -1;
+                    try { isMounted = dataExists && fs.statSync('/data').dev !== fs.statSync('/').dev; } catch (_) {}
+                    try { dbSize = fs.statSync(resolvedDbPath).size; } catch (_) {}
+                    console.log(`[DB_CHECK] path=${resolvedDbPath} size=${dbSize} mounted=${isMounted} vol_env=${process.env.RAILWAY_VOLUME_MOUNT_PATH || 'UNSET'} economy_rows=${econCount}`);
                 } catch (dbCheckErr: any) {
                     console.log(`[DB_CHECK] error=${dbCheckErr.message}`);
                 }

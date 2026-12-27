@@ -53,4 +53,17 @@ fi
 # 3) Dashboard API backend (Next.js production)
 echo "[Railway] Dashboard API backend başlatılıyor (port $PORT)..."
 cd /app/dashboard
-exec npx next start -H 0.0.0.0 -p "$PORT"
+npx next start -H 0.0.0.0 -p "$PORT" &
+NEXT_PID=$!
+
+# SIGTERM/SIGINT sinyalini tum sureclere ilet (WAL checkpoint guvenligi icin)
+shutdown() {
+  echo "[Railway] Kapanis sinyali alindi, surecler duzgun kapatiliyor..."
+  [ -n "${BOT_PID:-}" ] && kill -TERM "$BOT_PID" 2>/dev/null || true
+  [ -n "${MUSIC_PID:-}" ] && kill -TERM "$MUSIC_PID" 2>/dev/null || true
+  [ -n "${NEXT_PID:-}" ] && kill -TERM "$NEXT_PID" 2>/dev/null || true
+  wait 2>/dev/null || true
+  exit 0
+}
+trap shutdown TERM INT
+wait "$NEXT_PID"

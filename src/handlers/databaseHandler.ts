@@ -3028,6 +3028,7 @@ class DatabaseHandler {
                 ON CONFLICT(user_id) DO UPDATE SET balance = balance + excluded.balance
             `);
             stmt.run(userId, amount);
+            try { this.db.pragma('wal_checkpoint(PASSIVE)'); } catch (_) {}
             return this.getBalance(userId);
         } catch (error: any) {
             console.error(`Bakiye ekleme hatası: ${error.message}`);
@@ -3075,6 +3076,7 @@ class DatabaseHandler {
                 ON CONFLICT(user_id) DO UPDATE SET last_daily = excluded.last_daily, daily_streak = excluded.daily_streak
             `);
             stmt.run(userId, time, streak);
+            try { this.db.pragma('wal_checkpoint(PASSIVE)'); } catch (_) {}
             return true;
         } catch (error: any) {
             console.error(`Günlük ödül zamanı güncelleme hatası: ${error.message}`);
