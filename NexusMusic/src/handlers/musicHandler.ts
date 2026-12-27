@@ -1740,6 +1740,77 @@ class MusicHandler {
         return args;
     }
 
+    async _streamFromSoundcloud(queue: any, track: any, query: string): Promise<void> {
+        if (!queue || queue._destroyed || !queue.audioPlayer) {
+            throw new Error('Kuyruk aktif değil');
+        }
+        const safeQ = query.replace(/[^\p{L}\p{N}\s\-_.]/gu, ' ').trim();
+        if (!safeQ) throw new Error('Geçersiz arama sorgusu');
+
+        queue.killProcess();
+        queue._streamFailed = false;
+        queue.isPlaying = true;
+        queue._isPreparingTrack = true;
+
+        const { spawn } = require('child_process');
+        const ffmpegPath = require('ffmpeg-static') || 'ffmpeg';
+        const ytdlPath = this._resolveYtdlpPath();
+
+        const ytdlProc = spawn(ytdlPath, [
+            `scsearch1:${safeQ}`,
+            '-f', 'bestaudio/best',
+            '-o', '-',
+            '-q',
+            '--no-warnings',
+            '--no-playlist',
+        ], { stdio: ['ignore', 'pipe', 'pipe'] });
+
+        const ff = spawn(ffmpegPath, [
+            '-i', 'pipe:0',
+            '-analyzeduration', '0',
+            '-loglevel', 'error',
+            '-c:a', 'libopus',
+            '-b:a', '128k',
+            '-ar', '48000',
+            '-ac', '2',
+            '-f', 'opus',
+            'pipe:1'
+        ], { stdio: ['pipe', 'pipe', 'pipe'] });
+
+        let ytdlStderr = '';
+        let gotData = false;
+        ytdlProc.stdout.once('data', () => { gotData = true; });
+        ytdlProc.stderr.on('data', (d: any) => { ytdlStderr += d.toString(); });
+        ytdlProc.on('close', (code: any) => {
+            if (queue._destroyed || !queue.currentProcesses.includes(ytdlProc)) return;
+            if ((code && code !== 0) || !gotData) {
+                queue._streamFailed = true;
+                console.error(`[Müzik] SoundCloud yedeği başarısız (kod=${code}, ${track.title}): ${ytdlStderr.trim() || 'sonuç bulunamadı'}`);
+                this._sendEmbed(
+                    queue,
+                    0xF59E0B,
+                    `${EMOJIS.WARN} YouTube bu sunucu IP'sinden doğrulama istiyor (bot engeli) ve SoundCloud'da da eşleşme bulunamadı. Doğrudan YouTube çalmak için Railway Variables'a \`YT_DLP_COOKIES\` tanımlanmalıdır.`
+                );
+            }
+        });
+
+        ytdlProc.stdout.on('error', () => {});
+        ytdlProc.on('error', (err: any) => console.error(`[Müzik] SoundCloud yt-dlp hata: ${err.message}`));
+        ff.stdin.on('error', () => {});
+        ff.stdout.on('error', () => {});
+        ff.on('error', (err: any) => console.error(`[Müzik] SoundCloud FFmpeg hata: ${err.message}`));
+
+        ytdlProc.stdout.pipe(ff.stdin);
+        queue.currentProcesses = [ytdlProc, ff];
+        queue.currentProcess = ff;
+
+        const resource = createAudioResource(ff.stdout, {
+            inputType: StreamType.OggOpus,
+            inlineVolume: true
+        });
+        queue.audioPlayer.play(resource);
+    }
+
     async _streamTrack(queue: any, attempt = 0) {
         if (!queue || queue._destroyed) return;
         const track = queue.current;
@@ -1835,6 +1906,21 @@ class MusicHandler {
                                 return;
                             }
                             if (isBotBlock) {
+                                // YouTube bot engeline takıldıysa otomatik SoundCloud yedeğini dene
+                                const alreadySoundcloud = String(track.url || '').includes('soundcloud.com') || String(track.url || '').startsWith('scsearch');
+                                if (!alreadySoundcloud && !track._scFallbackTried && queue.current === track) {
+                                    track._scFallbackTried = true;
+                                    const cleanQuery = `${track.title || ''} ${(track.author || '').replace(/\s*-\s*Topic$/i, '')}`.trim();
+                                    console.warn(`[Müzik] YouTube bot engeli algılandı, SoundCloud yedeği deneniyor: "${cleanQuery}"`);
+                                    this._streamFromSoundcloud(queue, track, cleanQuery).catch(() => {
+                                        this._sendEmbed(
+                                            queue,
+                                            0xF59E0B,
+                                            `${EMOJIS.WARN} YouTube bu sunucu IP'sinden doğrulama istiyor (bot engeli) ve SoundCloud yedeği de bulunamadı. Doğrudan YouTube için sunucuya \`YT_DLP_COOKIES\` tanımlanmalıdır.`
+                                        );
+                                    });
+                                    return;
+                                }
                                 this._sendEmbed(
                                     queue,
                                     0xF59E0B,
