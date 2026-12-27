@@ -1677,7 +1677,70 @@ class MusicHandler {
      * 3. FFmpeg ile saf 48000Hz stereo OggOpus akışına çevirir (Sıfır CPU yükü, stüdyo netliği)
      * 4. Discord'a StreamType.OggOpus olarak gönderir
      */
-    async _streamTrack(queue: any) {
+    _resolveYtdlpPath(): string {
+        const path = require('path');
+        const fs = require('fs');
+        const candidates = process.platform === 'win32'
+            ? [
+                path.join(__dirname, '..', '..', 'node_modules', 'youtube-dl-exec', 'bin', 'yt-dlp.exe'),
+                'yt-dlp.exe',
+            ]
+            : [
+                // Dockerfile'da pip3 install -U yt-dlp ile kurulan güncel sürümü önce tercih et
+                '/usr/local/bin/yt-dlp',
+                '/usr/bin/yt-dlp',
+                path.join(__dirname, '..', '..', 'node_modules', 'youtube-dl-exec', 'bin', 'yt-dlp'),
+                'yt-dlp',
+            ];
+        for (const p of candidates) {
+            if (p.includes(path.sep) || p.includes('/')) {
+                if (fs.existsSync(p)) return p;
+            } else {
+                return p;
+            }
+        }
+        return process.platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp';
+    }
+
+    _resolveYtdlpCookiesPath(): string | null {
+        const fs = require('fs');
+        const path = require('path');
+        const os = require('os');
+        const envPath = process.env.YT_DLP_COOKIES_PATH;
+        if (envPath && fs.existsSync(envPath)) return envPath;
+        const rawCookies = process.env.YT_DLP_COOKIES;
+        if (rawCookies && rawCookies.trim().length > 0) {
+            const tmpPath = path.join(os.tmpdir(), 'nexusmusic-yt-cookies.txt');
+            try {
+                fs.writeFileSync(tmpPath, rawCookies, 'utf8');
+                return tmpPath;
+            } catch (e: any) {
+                console.error('[Müzik] Cookie dosyası yazılamadı:', e.message);
+            }
+        }
+        return null;
+    }
+
+    _buildYtdlpArgs(url: string, playerClient?: string): string[] {
+        const args = [
+            url,
+            '-f', 'bestaudio/best',
+            '-o', '-',
+            '-q',
+            '--no-warnings',
+            '--no-playlist',
+        ];
+        if (playerClient) {
+            args.push('--extractor-args', `youtube:player_client=${playerClient}`);
+        }
+        const cookiesPath = this._resolveYtdlpCookiesPath();
+        if (cookiesPath) {
+            args.push('--cookies', cookiesPath);
+        }
+        return args;
+    }
+
+    async _streamTrack(queue: any, attempt = 0) {
         if (!queue || queue._destroyed) return;
         const track = queue.current;
         if (!track) {
@@ -1687,6 +1750,7 @@ class MusicHandler {
 
         // Önceki çalışan süreçleri temizle
         queue.killProcess();
+        queue._streamFailed = false;
 
         try {
             queue.isPlaying = true;
@@ -1725,25 +1789,19 @@ class MusicHandler {
             }
 
             const { spawn } = require('child_process');
-            const path = require('path');
-            const fs = require('fs');
             const ffmpegPath = require('ffmpeg-static') || 'ffmpeg';
-            const ytdlCandidates = process.platform === 'win32'
-                ? [path.join(__dirname, '..', '..', 'node_modules', 'youtube-dl-exec', 'bin', 'yt-dlp.exe')]
-                : [path.join(__dirname, '..', '..', 'node_modules', 'youtube-dl-exec', 'bin', 'yt-dlp')];
-            const ytdlPath = ytdlCandidates.find(p => fs.existsSync(p)) || (process.platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp');
+            const ytdlPath = this._resolveYtdlpPath();
+
+            // YouTube player_client fallback profilleri (datacenter IP engeline karşı)
+            const clientProfiles = ['tv,web', 'android,web', undefined];
+            const selectedClient = clientProfiles[Math.min(attempt, clientProfiles.length - 1)];
 
             let resource;
 
             // 1. Aşama: yt-dlp stdout pipe -> FFmpeg native OggOpus (Stüdyo Kalitesi, Sıfır Gecikme, Sıfır CPU Yükü)
             try {
-                const ytdlProc = spawn(ytdlPath, [
-                    track.url,
-                    '-f', 'bestaudio/best',
-                    '-o', '-',
-                    '-q',
-                    '--no-warnings'
-                ], { stdio: ['ignore', 'pipe', 'pipe'] });
+                const ytdlArgs = this._buildYtdlpArgs(track.url, selectedClient);
+                const ytdlProc = spawn(ytdlPath, ytdlArgs, { stdio: ['ignore', 'pipe', 'pipe'] });
 
                 const ff = spawn(ffmpegPath, [
                     '-i', 'pipe:0',
@@ -1759,15 +1817,37 @@ class MusicHandler {
 
                 let ytdlStderr = '';
                 let ffStderr = '';
+                let ytdlGotData = false;
+                ytdlProc.stdout.once('data', () => { ytdlGotData = true; });
                 ytdlProc.stderr.on('data', (d: any) => { ytdlStderr += d.toString(); });
                 ff.stderr.on('data', (d: any) => { ffStderr += d.toString(); });
                 ytdlProc.on('close', (code: any) => {
-                    if (code && code !== 0 && !queue._destroyed && queue.currentProcesses.includes(ytdlProc)) {
-                        console.error(`[Müzik] yt-dlp çıkış kodu ${code} (${track.title}): ${ytdlStderr.trim() || 'bilinmeyen hata'}`);
+                    if (queue._destroyed || !queue.currentProcesses.includes(ytdlProc)) return;
+                    if ((code && code !== 0) || !ytdlGotData) {
+                        const errText = ytdlStderr.trim() || 'boş akış / veri alınamadı';
+                        console.error(`[Müzik] yt-dlp başarısız (deneme ${attempt + 1}, client=${selectedClient || 'default'}, kod=${code}, ${track.title}): ${errText}`);
+                        if (!ytdlGotData) {
+                            queue._streamFailed = true;
+                            const isBotBlock = /sign in to confirm|not a bot|cookies/i.test(errText);
+                            if (attempt + 1 < clientProfiles.length && queue.current === track) {
+                                console.warn(`[Müzik] Alternatif YouTube istemcisiyle yeniden deneniyor (deneme ${attempt + 2})...`);
+                                this._streamTrack(queue, attempt + 1).catch(() => {});
+                                return;
+                            }
+                            if (isBotBlock) {
+                                this._sendEmbed(
+                                    queue,
+                                    0xF59E0B,
+                                    `${EMOJIS.WARN} YouTube bu sunucu IP'sinden doğrulama istiyor (bot engeli). Çalabilmek için sunucuya \`YT_DLP_COOKIES\` tanımlanmalıdır.`
+                                );
+                            } else {
+                                this._sendError(queue, `Ses akışı başlatılamadı (\`${track.title}\`). Lütfen tekrar deneyin.`);
+                            }
+                        }
                     }
                 });
                 ff.on('close', (code: any) => {
-                    if (code && code !== 0 && !queue._destroyed && queue.currentProcesses.includes(ff)) {
+                    if (code && code !== 0 && !queue._destroyed && queue.currentProcesses.includes(ff) && !queue._streamFailed) {
                         console.error(`[Müzik] FFmpeg çıkış kodu ${code} (${track.title}): ${ffStderr.trim() || 'bilinmeyen hata'}`);
                     }
                 });
@@ -1797,13 +1877,7 @@ class MusicHandler {
                     const sr = await ytSearch(track.title + ' ' + (track.author || ''));
                     const freshUrl = sr?.videos?.[0]?.url || track.url;
 
-                    const ytdlProc2 = spawn(ytdlPath, [
-                        freshUrl,
-                        '-f', 'bestaudio/best',
-                        '-o', '-',
-                        '-q',
-                        '--no-warnings'
-                    ], { stdio: ['ignore', 'pipe', 'ignore'] });
+                    const ytdlProc2 = spawn(ytdlPath, this._buildYtdlpArgs(freshUrl, 'android,web'), { stdio: ['ignore', 'pipe', 'pipe'] });
 
                     const ff2 = spawn(ffmpegPath, [
                         '-i', 'pipe:0',
@@ -1815,7 +1889,22 @@ class MusicHandler {
                         '-ac', '2',
                         '-f', 'opus',
                         'pipe:1'
-                    ], { stdio: ['pipe', 'pipe', 'ignore'] });
+                    ], { stdio: ['pipe', 'pipe', 'pipe'] });
+
+                    let ytdl2Err = '';
+                    let ff2Err = '';
+                    ytdlProc2.stderr.on('data', (d: any) => { ytdl2Err += d.toString(); });
+                    ff2.stderr.on('data', (d: any) => { ff2Err += d.toString(); });
+                    ytdlProc2.on('close', (code: any) => {
+                        if (code && code !== 0 && !queue._destroyed) {
+                            console.error(`[Müzik] yt-dlp 2 çıkış kodu ${code} (${track.title}): ${ytdl2Err.trim() || 'bilinmeyen hata'}`);
+                        }
+                    });
+                    ff2.on('close', (code: any) => {
+                        if (code && code !== 0 && !queue._destroyed) {
+                            console.error(`[Müzik] FFmpeg 2 çıkış kodu ${code} (${track.title}): ${ff2Err.trim() || 'bilinmeyen hata'}`);
+                        }
+                    });
 
                     ytdlProc2.stdout.on('error', () => {});
                     ytdlProc2.on('error', (err: any) => console.error(`[Müzik] yt-dlp 2 hata: ${err.message}`));
@@ -1849,11 +1938,14 @@ class MusicHandler {
             // Çal!
             queue.audioPlayer.play(resource);
 
-            // Voice Channel Status'u şarkı adına güncelle
-            this._updateVoiceChannelStatus(queue, `🎵 ${track.title}`);
+            // Yeniden deneme sırasında ikinci kez "Şimdi Çalıyor" kartı gönderme
+            if (attempt === 0) {
+                // Voice Channel Status'u şarkı adına güncelle
+                this._updateVoiceChannelStatus(queue, `🎵 ${track.title}`);
 
-            // "Şimdi Çalıyor" mesajı gönder
-            this._sendNowPlaying(queue, track);
+                // "Şimdi Çalıyor" mesajı gönder
+                this._sendNowPlaying(queue, track);
+            }
 
         } catch (error: any) {
             console.error(`❌ [Müzik] Ses akış hatası:`, error.message);
@@ -1908,6 +2000,14 @@ class MusicHandler {
 
         // Dinlenme süresini kaydet
         this._recordPlaylistListening(guildId);
+
+        if (queue._streamFailed && queue.tracks.length === 0) {
+            queue.isPlaying = false;
+            queue.current = null;
+            queue.playlistOwner = null;
+            this._updateVoiceChannelStatus(queue, '');
+            return;
+        }
 
         // Çift tetiklenmeyi ve şarkı atlamasını engellemek için kilit kontrolü
         if (queue._isHandlingEnd) return;
@@ -2009,24 +2109,13 @@ class MusicHandler {
         if (totalSec > 0 && seekSeconds >= totalSec) seekSeconds = Math.max(0, totalSec - 2);
 
         const { spawn } = require('child_process');
-        const path = require('path');
-        const fs = require('fs');
         const ffmpegPath = require('ffmpeg-static') || 'ffmpeg';
-        const ytdlCandidates = process.platform === 'win32'
-            ? [path.join(__dirname, '..', '..', 'node_modules', 'youtube-dl-exec', 'bin', 'yt-dlp.exe')]
-            : [path.join(__dirname, '..', '..', 'node_modules', 'youtube-dl-exec', 'bin', 'yt-dlp')];
-        const ytdlPath = ytdlCandidates.find(p => fs.existsSync(p)) || (process.platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp');
+        const ytdlPath = this._resolveYtdlpPath();
 
         try {
             queue.killProcess();
 
-            const ytdlProc = spawn(ytdlPath, [
-                track.url,
-                '-f', 'bestaudio/best',
-                '-o', '-',
-                '-q',
-                '--no-warnings'
-            ], { stdio: ['ignore', 'pipe', 'pipe'] });
+            const ytdlProc = spawn(ytdlPath, this._buildYtdlpArgs(track.url), { stdio: ['ignore', 'pipe', 'pipe'] });
 
             const ff = spawn(ffmpegPath, [
                 '-ss', String(seekSeconds),

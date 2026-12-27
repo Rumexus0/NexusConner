@@ -511,7 +511,7 @@ export = {
                 return interaction.editReply({ content: `${EMOJIS.ERROR} **"${query}"** için şarkı bulunamadı!` });
             }
 
-            const numEmojis = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣'];
+            const numEmojis = [EMOJIS.NUM_1, EMOJIS.NUM_2, EMOJIS.NUM_3, EMOJIS.NUM_4, EMOJIS.NUM_5];
 
             let desc = `Aşağıdaki **1-5 Numaralı Butonlara** basarak çalmak istediğiniz şarkıyı seçebilirsiniz:\n\n` +
                        `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n`;

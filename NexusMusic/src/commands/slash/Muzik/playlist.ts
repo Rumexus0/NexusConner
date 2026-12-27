@@ -172,7 +172,7 @@ export = {
             }
 
             // 2-5 Seçenek: Butonlarla seçim sun
-            const numEmojis = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣'];
+            const numEmojis = [EMOJIS.NUM_1, EMOJIS.NUM_2, EMOJIS.NUM_3, EMOJIS.NUM_4, EMOJIS.NUM_5];
             let desc = `**"${newName}"** listesini oluşturmak ve ilk şarkıyı eklemek için aşağıdaki butonlardan birini seçin:\n\n` +
                        `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
 
@@ -509,7 +509,7 @@ export = {
             }
 
             // 2-5 Sonuç varsa: Butonlarla seçim sun
-            const numEmojis = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣'];
+            const numEmojis = [EMOJIS.NUM_1, EMOJIS.NUM_2, EMOJIS.NUM_3, EMOJIS.NUM_4, EMOJIS.NUM_5];
 
             let desc = `**"${playlistName}"** listenize eklemek istediğiniz şarkıyı aşağıdaki butonlara basarak seçin:\n\n` +
                        `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
@@ -698,7 +698,7 @@ export = {
         }
 
         const playlistLines = playlistStats.map((p: any, idx: any) => {
-            const numEmoji = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'][idx] || `\`${idx + 1}.\``;
+            const numEmoji = [EMOJIS.NUM_1, EMOJIS.NUM_2, EMOJIS.NUM_3, EMOJIS.NUM_4, EMOJIS.NUM_5, '6️⃣', '7️⃣', '8️⃣', '9️⃣', '🔟'][idx] || `\`${idx + 1}.\``;
             const st = statsMap.get(p.playlist_name);
             const listenText = st && st.total_listen_seconds > 0 ? `  ·  🎧 \`${dbHandler.formatListenTime(st.total_listen_seconds)}\`` : '';
             return `${numEmoji} **${p.playlist_name}**\n> 🎵 **${p.song_count} Şarkı**${listenText}\n> ▶️ \`/playlist cal liste_adi:${p.playlist_name}\``;

@@ -497,7 +497,7 @@ export = {
             }
 
             // 2-5 Seçenek Butonları
-            const numEmojis = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣'];
+            const numEmojis = [EMOJIS.NUM_1, EMOJIS.NUM_2, EMOJIS.NUM_3, EMOJIS.NUM_4, EMOJIS.NUM_5];
             let desc = `Beğenilen Şarkılarınıza eklemek istediğiniz şarkıyı aşağıdaki butonlara basarak seçin:\n\n` +
                        `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
 

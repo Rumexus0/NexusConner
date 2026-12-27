@@ -80,6 +80,11 @@ const HEADING_EMOJI_MAP = [
     ['💓', EMOJIS.HEART],
     ['🤖', EMOJIS.MUSIC],
     ['⏳', EMOJIS.LOADING],
+    ['1️⃣', EMOJIS.NUM_1], ['1⃣', EMOJIS.NUM_1],
+    ['2️⃣', EMOJIS.NUM_2], ['2⃣', EMOJIS.NUM_2],
+    ['3️⃣', EMOJIS.NUM_3], ['3⃣', EMOJIS.NUM_3],
+    ['4️⃣', EMOJIS.NUM_4], ['4⃣', EMOJIS.NUM_4],
+    ['5️⃣', EMOJIS.NUM_5], ['5⃣', EMOJIS.NUM_5],
 ];
 
 function parseCustomEmojiObj(tag: any) {
@@ -196,6 +201,20 @@ function upgradeEmojis(text: any) {
         if (out.includes(uni)) out = out.split(uni).join(custom);
     }
     return out;
+}
+
+/**
+ * Discord markdown linkleri `[etiket](url)` içinde özel emoji (`<a?:ad:id>`)
+ * render etmez; ham metin olarak basar. Özel emojileri link dışına taşır.
+ */
+function formatMarkdownLink(label: string, url: string) {
+    const emojiPrefixMatch = label.match(/^((?:<a?:[a-zA-Z0-9_]+:\d+>\s*)+)([\s\S]*)$/);
+    const prefix = emojiPrefixMatch ? emojiPrefixMatch[1].trim() + ' ' : '';
+    const rest = (emojiPrefixMatch ? emojiPrefixMatch[2] : label)
+        .replace(/<a?:[a-zA-Z0-9_]+:\d+>\s*/g, '')
+        .trim();
+    const safeLabel = rest || label.replace(/<a?:[a-zA-Z0-9_]+:\d+>/g, '').trim() || url;
+    return `${prefix}[${safeLabel}](${url})`;
 }
 
 function safeColor(color: any) {
@@ -406,7 +425,7 @@ function embedToContainer(embedLike: any, remainingTextBudget: any, extraPrefixT
     if (raw.author?.name) {
         const authorTxt = upgradeEmojis(String(raw.author.name));
         const formatted = raw.author.url && /^https?:\/\//i.test(raw.author.url)
-            ? `-# [${authorTxt}](${raw.author.url})`
+            ? `-# ${formatMarkdownLink(authorTxt, raw.author.url)}`
             : `-# ${authorTxt}`;
         const t = takeText(formatted);
         if (t) headerLines.push(t);
@@ -415,7 +434,7 @@ function embedToContainer(embedLike: any, remainingTextBudget: any, extraPrefixT
     if (raw.title) {
         const titleTxt = upgradeEmojis(String(raw.title));
         const formatted = raw.url && /^https?:\/\//i.test(raw.url)
-            ? `## [${titleTxt}](${raw.url})`
+            ? `## ${formatMarkdownLink(titleTxt, raw.url)}`
             : `## ${titleTxt}`;
         const t = takeText(formatted);
         if (t) headerLines.push(t);
