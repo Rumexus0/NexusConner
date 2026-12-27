@@ -27,6 +27,13 @@ link_dir "$DATA_ROOT/uploads" "/app/dashboard/public/uploads"
 export BOT_DB_PATH="$DATA_ROOT/bot-data/bot.db"
 export MUSIC_DB_PATH="$DATA_ROOT/music-data/bot.db"
 echo "[Railway] BOT_DB_PATH=$BOT_DB_PATH"
+
+# PostgreSQL'den tüm kalıcı DB snapshot'larını geri yükle (ban_logs, level, jail, mute, ticket, giveaway, hungerGames vb.)
+if [ -n "${DATABASE_URL:-}" ]; then
+  echo "[Railway] PostgreSQL snapshot geri yükleniyor..."
+  (cd /app && node dist/scripts/pgPull.js) || echo "[Railway] UYARI: pgPull başarısız oldu, mevcut dosyalarla devam ediliyor."
+fi
+
 ls -lh "$DATA_ROOT/bot-data" 2>/dev/null || true
 
 # Railway servis port'u

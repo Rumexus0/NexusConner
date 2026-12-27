@@ -274,6 +274,15 @@ client.once(Events.ClientReady, async (c: any) => {
         console.error('❌ [PG] Başlatma hatası:', pgErr.message);
     }
 
+    // ✅ TÜM KALAN TABLOLAR (ban_logs, level, jail, mute, uyari, ticket, giveaway, hungerGames, settings)
+    // için otomatik PostgreSQL snapshot yedekleme (30s aralıkla + kapanışta)
+    try {
+        const { startPgSnapshotSync } = require('./handlers/pgSnapshot');
+        startPgSnapshotSync(30_000);
+    } catch (syncErr: any) {
+        console.error('❌ [PG_SYNC] Başlatma hatası:', syncErr.message);
+    }
+
     // ✅ WEBHOOK HANDLER BAŞLAT
     try {
         const WebhookHandler = require('./handlers/webhookHandler');

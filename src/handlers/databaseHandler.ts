@@ -54,12 +54,13 @@ class DatabaseHandler {
         // Kapanış / redeploy sırasında WAL verilerini diske güvenle yaz
         const safeShutdown = () => {
             try {
-                this.db.pragma('wal_checkpoint(TRUNCATE)');
-                this.db.close();
+                if (this.db && this.db.open) {
+                    this.db.pragma('wal_checkpoint(TRUNCATE)');
+                }
             } catch (_) {}
         };
-        process.once('SIGTERM', () => { safeShutdown(); process.exit(0); });
-        process.once('SIGINT', () => { safeShutdown(); process.exit(0); });
+        process.once('SIGTERM', safeShutdown);
+        process.once('SIGINT', safeShutdown);
         process.once('beforeExit', safeShutdown);
 
         // Instance'ı kaydet
