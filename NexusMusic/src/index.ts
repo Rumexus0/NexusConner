@@ -3,6 +3,7 @@ import path = require('path');
 import fs = require('fs');
 require('dotenv').config();
 require('./utils/v2Components').installV2Patch();
+require('./handlers/pgClient').ensureMusicPgTables().catch(() => {});
 
 const client: Client = new Client({
     makeCache: Options.cacheWithLimits({

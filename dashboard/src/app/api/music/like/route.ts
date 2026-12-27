@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server';
 import { getSession } from '@/lib/session';
 import { getMusicDatabase } from '@/lib/database';
+import { ensureMusicPgTables } from '@/lib/musicPg';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET(request) {
+export async function GET() {
   try {
     const session = await getSession();
     if (!session.user) {
@@ -12,8 +13,19 @@ export async function GET(request) {
     }
 
     const userId = session.user.id;
-    const db = getMusicDatabase();
+    const pg = await ensureMusicPgTables();
+    if (pg) {
+      const res = await pg.query(
+        `SELECT id, title, author, url, duration, thumbnail, created_at
+         FROM user_playlists
+         WHERE user_id = $1 AND playlist_name = 'Beğenilen Şarkılar'
+         ORDER BY id DESC`,
+        [userId]
+      );
+      return NextResponse.json({ likedSongs: res.rows || [] });
+    }
 
+    const db = getMusicDatabase();
     const rows = db.prepare(`
       SELECT id, title, author, url, duration, thumbnail, created_at
       FROM user_playlists
@@ -28,7 +40,7 @@ export async function GET(request) {
   }
 }
 
-export async function POST(request) {
+export async function POST(request: Request) {
   try {
     const session = await getSession();
     if (!session.user) {
@@ -49,8 +61,37 @@ export async function POST(request) {
     const duration = track.duration || 'Canlı';
     const thumbnail = track.thumbnail || null;
 
-    const db = getMusicDatabase();
+    const pg = await ensureMusicPgTables();
+    if (pg) {
+      const existing = await pg.query(
+        `SELECT id FROM user_playlists
+         WHERE user_id = $1 AND playlist_name = 'Beğenilen Şarkılar' AND (
+           (title = $2 AND (author = $3 OR author IS NULL OR author = 'Bilinmiyor')) OR
+           (url = $4 AND url IS NOT NULL AND url != '')
+         ) LIMIT 1`,
+        [userId, title, author, url]
+      );
 
+      let liked = false;
+      if (existing.rows[0]) {
+        await pg.query('DELETE FROM user_playlists WHERE id = $1', [existing.rows[0].id]);
+      } else {
+        await pg.query(
+          `INSERT INTO user_playlists (user_id, playlist_name, title, author, url, duration, thumbnail, created_at)
+           VALUES ($1, 'Beğenilen Şarkılar', $2, $3, $4, $5, $6, $7)`,
+          [userId, title, author, url, duration, thumbnail, Date.now()]
+        );
+        liked = true;
+      }
+
+      const countRes = await pg.query(
+        `SELECT COUNT(*)::text AS c FROM user_playlists WHERE user_id = $1 AND playlist_name = 'Beğenilen Şarkılar'`,
+        [userId]
+      );
+      return NextResponse.json({ liked, count: Number(countRes.rows[0]?.c || 0) });
+    }
+
+    const db = getMusicDatabase();
     const existing = db.prepare(`
       SELECT id FROM user_playlists 
       WHERE user_id = ? AND playlist_name = 'Beğenilen Şarkılar' AND (

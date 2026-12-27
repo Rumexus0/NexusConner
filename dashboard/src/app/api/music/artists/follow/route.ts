@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server';
 import { getSession } from '@/lib/session';
 import { getMusicDatabase } from '@/lib/database';
+import { ensureMusicPgTables } from '@/lib/musicPg';
 
 export const dynamic = 'force-dynamic';
 
-const VERIFIED_ARTIST_AVATARS = {
+const VERIFIED_ARTIST_AVATARS: Record<string, string> = {
   'manifest': 'https://image-cdn-fa.spotifycdn.com/image/ab6761610000e5eb069f894ef5e89de31bef668e',
   'motive': 'https://image-cdn-fa.spotifycdn.com/image/ab6761610000e5eb0512d2bb2a5fbbf46e29433f',
   'the weeknd': 'https://image-cdn-fa.spotifycdn.com/image/ab6761610000e5ebc1719ac9e6a75c1c25835018',
@@ -18,7 +19,7 @@ const VERIFIED_ARTIST_AVATARS = {
   'reckol': 'https://cdn-images.dzcdn.net/images/artist/86aeae43a9f029cb66191b4c3eef5916/1000x1000-000000-80-0-0.jpg',
   'swirf': 'https://i.ytimg.com/vi/ZSnfxVt2LLs/hqdefault.jpg',
   'killoki': 'https://i.ytimg.com/vi/-E8v9-RK8tQ/hqdefault.jpg',
-  '13 killoki': 'https://i.ytimg.com/vi/-E8v9-RK8tQ/hqdefault.jpg'
+  '13 killoki': 'https://i.ytimg.com/vi/-E8v9-RK8tQ/hqdefault.jpg',
 };
 
 export async function GET() {
@@ -28,25 +29,27 @@ export async function GET() {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const db = getMusicDatabase();
     const userId = session.user.id;
+    const pg = await ensureMusicPgTables();
+    const rows = pg
+      ? (
+          await pg.query(
+            'SELECT id, artist_name, avatar_url, created_at FROM user_followed_artists WHERE user_id = $1 ORDER BY created_at DESC',
+            [userId]
+          )
+        ).rows
+      : getMusicDatabase()
+          .prepare('SELECT id, artist_name, avatar_url, created_at FROM user_followed_artists WHERE user_id = ? ORDER BY created_at DESC')
+          .all(userId);
 
-    const rows = db.prepare(`
-      SELECT id, artist_name, avatar_url, created_at 
-      FROM user_followed_artists 
-      WHERE user_id = ? 
-      ORDER BY created_at DESC
-    `).all(userId);
-
-    const artists = rows.map(r => {
+    const artists = rows.map((r: any) => {
       const lower = r.artist_name.toLowerCase().trim();
-      const verifiedAvatar = VERIFIED_ARTIST_AVATARS[lower] || r.avatar_url || null;
       return {
         id: r.id,
         name: r.artist_name,
-        avatar: verifiedAvatar,
+        avatar: VERIFIED_ARTIST_AVATARS[lower] || r.avatar_url || null,
         role: 'Sanatçı',
-        created_at: r.created_at
+        created_at: r.created_at,
       };
     });
 
@@ -57,14 +60,13 @@ export async function GET() {
   }
 }
 
-export async function POST(request) {
+export async function POST(request: Request) {
   try {
     const session = await getSession();
     if (!session.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const db = getMusicDatabase();
     const userId = session.user.id;
     const body = await request.json();
     const { artistName, avatarUrl } = body;
@@ -77,38 +79,59 @@ export async function POST(request) {
     const lower = cleanName.toLowerCase();
     const finalAvatar = VERIFIED_ARTIST_AVATARS[lower] || avatarUrl || null;
 
-    // Check if already followed
+    const pg = await ensureMusicPgTables();
+    if (pg) {
+      const existing = await pg.query(
+        'SELECT id FROM user_followed_artists WHERE user_id = $1 AND LOWER(artist_name) = $2',
+        [userId, lower]
+      );
+      if (existing.rows[0]) {
+        await pg.query('DELETE FROM user_followed_artists WHERE id = $1', [existing.rows[0].id]);
+        return NextResponse.json({
+          success: true,
+          isFollowing: false,
+          artistName: cleanName,
+          message: `${cleanName} takipten çıkarıldı`,
+        });
+      }
+      await pg.query(
+        'INSERT INTO user_followed_artists (user_id, artist_name, avatar_url, created_at) VALUES ($1, $2, $3, $4)',
+        [userId, cleanName, finalAvatar, Date.now()]
+      );
+      return NextResponse.json({
+        success: true,
+        isFollowing: true,
+        artistName: cleanName,
+        avatarUrl: finalAvatar,
+        message: `${cleanName} takip edildi`,
+      });
+    }
+
+    const db = getMusicDatabase();
     const existing = db.prepare(`
       SELECT id FROM user_followed_artists 
       WHERE user_id = ? AND LOWER(artist_name) = ?
     `).get(userId, lower);
 
     if (existing) {
-      // Unfollow
-      db.prepare(`
-        DELETE FROM user_followed_artists 
-        WHERE id = ?
-      `).run(existing.id);
-
+      db.prepare('DELETE FROM user_followed_artists WHERE id = ?').run(existing.id);
       return NextResponse.json({
         success: true,
         isFollowing: false,
         artistName: cleanName,
-        message: `${cleanName} takipten çıkarıldı`
+        message: `${cleanName} takipten çıkarıldı`,
       });
     } else {
-      // Follow
       db.prepare(`
         INSERT INTO user_followed_artists (user_id, artist_name, avatar_url, created_at)
         VALUES (?, ?, ?, ?)
       `).run(userId, cleanName, finalAvatar, Date.now());
-
       return NextResponse.json({
         success: true,
         isFollowing: true,
         artistName: cleanName,
         avatarUrl: finalAvatar,
-        message: `${cleanName} takip edildi`
+        message: `${cleanName} takip edildi`,
       });
     }
   } catch (error) {

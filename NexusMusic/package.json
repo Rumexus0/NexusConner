@@ -24,6 +24,7 @@
     "gif-encoder-2": "^1.0.5",
     "libsodium-wrappers": "^0.7.15",
     "opusscript": "^0.0.8",
+    "pg": "^8.23.1",
     "play-dl": "^1.9.7",
     "tweetnacl": "^1.0.3",
     "youtube-dl-exec": "^3.1.7",
@@ -32,6 +33,7 @@
   "devDependencies": {
     "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   }
