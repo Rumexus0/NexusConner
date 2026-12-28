@@ -2345,16 +2345,11 @@ class DatabaseHandler {
                 INSERT OR REPLACE INTO mute_log (guild_id, log_channel_id) VALUES (?, ?)
             `).run(guildId, logChannelId);
             
-            // Bot uyumluluğu için mute_settings tablosunu güncelle (yoksa oluştur)
+            // Bot uyumluluğu için mute_settings tablosunu güncelle (sadece satır varsa; mute_role_id NOT NULL olduğu için INSERT yapma)
             const stmt = this.db.prepare(`
                 UPDATE mute_settings SET log_channel_id = ? WHERE guild_id = ?
             `);
             const result = stmt.run(logChannelId, guildId);
-            if (result.changes === 0) {
-                this.db.prepare(`
-                    INSERT INTO mute_settings (guild_id, log_channel_id) VALUES (?, ?)
-                `).run(guildId, logChannelId);
-            }
             return result;
         } catch (error: any) {
             throw new Error(`Mute log kanalı güncelleme hatası: ${error.message}`);
