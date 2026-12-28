@@ -36,53 +36,81 @@ const V2_TYPES = new Set([
 
 // V2 TextDisplay içinde özel emojiler başlık/altbilgi dahil her yerde render edilir.
 const HEADING_EMOJI_MAP: [string, string][] = [
-    [`${EMOJIS.getEmoji('ERROR')}`, EMOJIS.ERROR], ['✖️', EMOJIS.ERROR],
-    [`${EMOJIS.getEmoji('SUCCESS')}`, EMOJIS.SUCCESS],
-    [`${EMOJIS.getEmoji('WARN')}`, EMOJIS.WARN], [`${EMOJIS.getEmoji('WARN')}`, EMOJIS.WARN],
-    [`${EMOJIS.getEmoji('INFO')}`, EMOJIS.INFO], [`${EMOJIS.getEmoji('INFO')}`, EMOJIS.INFO],
-    [`${EMOJIS.getEmoji('BLOCK')}`, EMOJIS.BAN], [`${EMOJIS.getEmoji('BLOCK')}`, EMOJIS.BAN],
-    [`${EMOJIS.getEmoji('HOURGLASS')}`, EMOJIS.LOADING], [`${EMOJIS.getEmoji('REFRESH')}`, EMOJIS.REFRESH],
-    [`${EMOJIS.getEmoji('SPARKLE')}`, EMOJIS.SPARKLE],
-    [`${EMOJIS.getEmoji('DOT_GREEN')}`, EMOJIS.DOT_GREEN], [`${EMOJIS.getEmoji('DOT_RED')}`, EMOJIS.DOT_RED],
-    [`${EMOJIS.getEmoji('SHIELD')}`, EMOJIS.SHIELD], [`${EMOJIS.getEmoji('SHIELD')}`, EMOJIS.SHIELD],
-    [`${EMOJIS.getEmoji('HAMMER')}`, EMOJIS.HAMMER],
-    [`${EMOJIS.getEmoji('LOCK')}`, EMOJIS.LOCK], [`${EMOJIS.getEmoji('UNLOCK')}`, EMOJIS.UNLOCK],
-    [`${EMOJIS.getEmoji('TRASH')}`, EMOJIS.TRASH], [`${EMOJIS.getEmoji('TRASH')}`, EMOJIS.TRASH],
-    [`${EMOJIS.getEmoji('EDIT')}`, EMOJIS.EDIT], [`${EMOJIS.getEmoji('EDIT')}`, EMOJIS.EDIT], [`${EMOJIS.getEmoji('EDIT')}`, EMOJIS.EDIT],
-    [`${EMOJIS.getEmoji('BELL')}`, EMOJIS.BELL],
-    [`${EMOJIS.getEmoji('MUTE')}`, EMOJIS.MUTE], [`${EMOJIS.getEmoji('VOICE')}`, EMOJIS.VOICE],
+    // Hata / Başarı / Uyarı / Bilgi
+    ['❌', EMOJIS.ERROR], ['✖️', EMOJIS.ERROR], ['✖', EMOJIS.ERROR], ['❎', EMOJIS.ERROR],
+    ['✅', EMOJIS.SUCCESS], ['☑️', EMOJIS.SUCCESS], ['✔️', EMOJIS.SUCCESS], ['✔', EMOJIS.SUCCESS],
+    ['⚠️', EMOJIS.WARN], ['⚠', EMOJIS.WARN],
+    ['ℹ️', EMOJIS.INFO], ['ℹ', EMOJIS.INFO], ['❓', EMOJIS.INFO], ['❔', EMOJIS.INFO],
+    ['⛔', EMOJIS.BAN], ['🚫', EMOJIS.BAN], ['🛑', EMOJIS.BAN], ['✋', EMOJIS.BAN],
+    ['⏳', EMOJIS.LOADING], ['⌛', EMOJIS.HOURGLASS],
+    ['🔄', EMOJIS.REFRESH], ['🔁', EMOJIS.REFRESH], ['🔃', EMOJIS.REFRESH], ['🔀', EMOJIS.REFRESH],
+    ['✨', EMOJIS.SPARKLE], ['💫', EMOJIS.SPARKLE], ['🆕', EMOJIS.SPARKLE], ['🤍', EMOJIS.SPARKLE],
+
+    // Durum Noktaları
+    ['🟢', EMOJIS.DOT_GREEN], ['🔴', EMOJIS.DOT_RED],
+    ['🟡', EMOJIS.DOT_YELLOW], ['🟠', EMOJIS.DOT_YELLOW],
+    ['⚪', EMOJIS.DOT_GRAY], ['⚫', EMOJIS.DOT_GRAY],
+
+    // Moderasyon & Güvenlik
+    ['🛡️', EMOJIS.SHIELD], ['🛡', EMOJIS.SHIELD],
+    ['🔨', EMOJIS.HAMMER], ['⚔️', EMOJIS.HAMMER], ['⚔', EMOJIS.HAMMER], ['🗡️', EMOJIS.DAGGER], ['🗡', EMOJIS.DAGGER],
+    ['👢', EMOJIS.KICK], ['🏹', EMOJIS.BOW],
+    ['🔒', EMOJIS.LOCK], ['🔐', EMOJIS.LOCK], ['🔏', EMOJIS.LOCK],
+    ['🔓', EMOJIS.UNLOCK],
+    ['🗑️', EMOJIS.TRASH], ['🗑', EMOJIS.TRASH], ['🧹', EMOJIS.TRASH],
+
+    // Metin / Düzenleme / Giriş
+    ['📝', EMOJIS.EDIT], ['✏️', EMOJIS.EDIT], ['✏', EMOJIS.EDIT], ['🖊️', EMOJIS.EDIT], ['🖊', EMOJIS.EDIT], ['⌨️', EMOJIS.EDIT], ['⌨', EMOJIS.EDIT],
+    ['🔔', EMOJIS.BELL], ['🔕', EMOJIS.BELL], ['📢', EMOJIS.HORN], ['📣', EMOJIS.HORN],
+
+    // Ses & Medya
+    ['🔇', EMOJIS.MUTE], ['🤐', EMOJIS.MUTE],
+    ['🔊', EMOJIS.VOICE], ['🔉', EMOJIS.VOICE], ['🔈', EMOJIS.VOICE], ['🎧', EMOJIS.VOICE],
+    ['🎤', EMOJIS.MIC], ['🎙️', EMOJIS.MIC], ['🎙', EMOJIS.MIC],
+    ['🎵', EMOJIS.MUSIC], ['🎶', EMOJIS.MUSIC], ['🎹', EMOJIS.MUSIC],
+    ['🖼️', EMOJIS.IMAGE], ['🖼', EMOJIS.IMAGE], ['📸', EMOJIS.CAMERA], ['📷', EMOJIS.CAMERA], ['🎨', EMOJIS.PALETTE],
+
+    // Kullanıcı / Sunucu / Zaman
     ['🆔', EMOJIS.ID],
-    [`${EMOJIS.getEmoji('USER')}`, EMOJIS.USER], [`${EMOJIS.getEmoji('USERS')}`, EMOJIS.USERS], [`${EMOJIS.getEmoji('BOT')}`, EMOJIS.BOT],
-    [`${EMOJIS.getEmoji('CALENDAR')}`, EMOJIS.CALENDAR], [`${EMOJIS.getEmoji('CLOCK')}`, EMOJIS.CLOCK], [`${EMOJIS.getEmoji('STOPWATCH')}`, EMOJIS.CLOCK], [`${EMOJIS.getEmoji('STOPWATCH')}`, EMOJIS.CLOCK],
-    [`${EMOJIS.getEmoji('CHAT')}`, EMOJIS.CHAT], [`${EMOJIS.getEmoji('INBOX')}`, EMOJIS.CHAT],
-    [`${EMOJIS.getEmoji('LINK')}`, EMOJIS.LINK], [`${EMOJIS.getEmoji('GLOBE')}`, EMOJIS.GLOBE],
-    [`${EMOJIS.getEmoji('FOLDER')}`, EMOJIS.FOLDER], [`${EMOJIS.getEmoji('FOLDER')}`, EMOJIS.FOLDER],
-    [`${EMOJIS.getEmoji('PIN')}`, EMOJIS.PIN],
-    [`${EMOJIS.getEmoji('CHART')}`, EMOJIS.CHART], [`${EMOJIS.getEmoji('TREND')}`, EMOJIS.TREND], [`${EMOJIS.getEmoji('LIST')}`, EMOJIS.LIST],
-    [`${EMOJIS.getEmoji('SETTINGS')}`, EMOJIS.SETTINGS], [`${EMOJIS.getEmoji('SETTINGS')}`, EMOJIS.SETTINGS], [`${EMOJIS.getEmoji('TOOLS')}`, EMOJIS.SETTINGS], [`${EMOJIS.getEmoji('TOOLS')}`, EMOJIS.SETTINGS], [`${EMOJIS.getEmoji('TOOLS')}`, EMOJIS.SETTINGS],
-    [`${EMOJIS.getEmoji('SEARCH')}`, EMOJIS.SEARCH], [`${EMOJIS.getEmoji('IDEA')}`, EMOJIS.IDEA], [`${EMOJIS.getEmoji('BOLT')}`, EMOJIS.BOLT],
-    [`${EMOJIS.getEmoji('TICKET')}`, EMOJIS.TICKET], [`${EMOJIS.getEmoji('TROPHY')}`, EMOJIS.TROPHY], ['🏅', EMOJIS.TROPHY],
-    [`${EMOJIS.getEmoji('COIN')}`, EMOJIS.COIN], [`${EMOJIS.getEmoji('PARTY')}`, EMOJIS.PARTY], [`${EMOJIS.getEmoji('FIRE')}`, EMOJIS.FIRE],
-    [`${EMOJIS.getEmoji('GAME')}`, EMOJIS.GAME], [`${EMOJIS.getEmoji('TARGET')}`, EMOJIS.TARGET], [`${EMOJIS.getEmoji('MASK')}`, EMOJIS.MASK],
-    [`${EMOJIS.getEmoji('MUSIC')}`, EMOJIS.MUSIC], [`${EMOJIS.getEmoji('MUSIC')}`, EMOJIS.MUSIC], ['🎹', EMOJIS.MUSIC],
-    [`${EMOJIS.getEmoji('IMAGE')}`, EMOJIS.IMAGE], [`${EMOJIS.getEmoji('IMAGE')}`, EMOJIS.IMAGE], [`${EMOJIS.getEmoji('CAMERA')}`, EMOJIS.IMAGE], ['📷', EMOJIS.IMAGE], [`${EMOJIS.getEmoji('PALETTE')}`, EMOJIS.IMAGE],
-    [`${EMOJIS.getEmoji('MIC')}`, EMOJIS.MIC],
-    [`${EMOJIS.getEmoji('TAG')}`, EMOJIS.TAG], [`${EMOJIS.getEmoji('TAG')}`, EMOJIS.TAG],
-    [`${EMOJIS.getEmoji('BACK')}`, EMOJIS.BACK], [`${EMOJIS.getEmoji('BACK')}`, EMOJIS.BACK], ['🔙', EMOJIS.BACK],
-    [`${EMOJIS.getEmoji('LEFT')}`, EMOJIS.LEFT], [`${EMOJIS.getEmoji('LEFT')}`, EMOJIS.LEFT], [`${EMOJIS.getEmoji('LEFT')}`, EMOJIS.LEFT], [`${EMOJIS.getEmoji('LEFT')}`, EMOJIS.LEFT],
-    [`${EMOJIS.getEmoji('RIGHT')}`, EMOJIS.RIGHT], [`${EMOJIS.getEmoji('RIGHT')}`, EMOJIS.RIGHT], [`${EMOJIS.getEmoji('PLAY')}`, EMOJIS.RIGHT], [`${EMOJIS.getEmoji('PLAY')}`, EMOJIS.RIGHT],
-    [`${EMOJIS.getEmoji('PLUS')}`, EMOJIS.PLUS], [`${EMOJIS.getEmoji('DOWNLOAD')}`, EMOJIS.PLUS],
-    [`${EMOJIS.getEmoji('MINUS')}`, EMOJIS.MINUS],
-    [`${EMOJIS.getEmoji('DOT_YELLOW')}`, EMOJIS.DOT_YELLOW], ['🟠', EMOJIS.DOT_YELLOW],
-    [`${EMOJIS.getEmoji('HOME')}`, EMOJIS.HOME],
-    [`${EMOJIS.getEmoji('BOOK')}`, EMOJIS.BOOK], [`${EMOJIS.getEmoji('BOOK')}`, EMOJIS.BOOK], ['📜', EMOJIS.BOOK], ['📄', EMOJIS.BOOK],
-    [`${EMOJIS.getEmoji('STAR')}`, EMOJIS.STAR], ['🌟', EMOJIS.STAR],
-    [`${EMOJIS.getEmoji('CALENDAR')}`, EMOJIS.CALENDAR], [`${EMOJIS.getEmoji('CALENDAR')}`, EMOJIS.CALENDAR], [`${EMOJIS.getEmoji('CALENDAR')}`, EMOJIS.CALENDAR],
-    [`${EMOJIS.getEmoji('CLOCK')}`, EMOJIS.CLOCK], [`${EMOJIS.getEmoji('CLOCK')}`, EMOJIS.CLOCK], ['🕰️', EMOJIS.CLOCK],
-    [`${EMOJIS.getEmoji('STOP')}`, EMOJIS.BAN], ['✋', EMOJIS.BAN],
-    ['👢', EMOJIS.HAMMER], ['⚔️', EMOJIS.HAMMER], ['⚔', EMOJIS.HAMMER], ['🏹', EMOJIS.TARGET],
-    [`${EMOJIS.getEmoji('SKULL')}`, EMOJIS.WARN],
-    ['🤍', EMOJIS.SPARKLE],
+    ['👤', EMOJIS.USER], ['👋', EMOJIS.USER],
+    ['👥', EMOJIS.USERS], ['🤖', EMOJIS.BOT],
+    ['📅', EMOJIS.CALENDAR], ['📆', EMOJIS.CALENDAR], ['🗓️', EMOJIS.CALENDAR], ['🗓', EMOJIS.CALENDAR],
+    ['⏰', EMOJIS.CLOCK], ['🕐', EMOJIS.CLOCK], ['🕒', EMOJIS.CLOCK], ['⏱️', EMOJIS.STOPWATCH], ['⏱', EMOJIS.STOPWATCH], ['🕰️', EMOJIS.CLOCK], ['🕰', EMOJIS.CLOCK], ['⌚', EMOJIS.CLOCK],
+    ['🏠', EMOJIS.HOME], ['🏡', EMOJIS.HOME],
+    ['🖥️', EMOJIS.SERVER], ['🖥', EMOJIS.SERVER], ['💻', EMOJIS.SERVER], ['📱', EMOJIS.SERVER], ['📲', EMOJIS.SERVER], ['📵', EMOJIS.SERVER],
+
+    // Mesaj / Kanal / Klasör / Bağlantı
+    ['💬', EMOJIS.CHAT], ['🗨️', EMOJIS.CHAT], ['💭', EMOJIS.CHAT], ['📨', EMOJIS.INBOX], ['📩', EMOJIS.INBOX], ['📧', EMOJIS.INBOX], ['✉️', EMOJIS.INBOX],
+    ['📥', EMOJIS.DOWNLOAD], ['📤', EMOJIS.MINUS],
+    ['🔗', EMOJIS.LINK], ['🌐', EMOJIS.GLOBE], ['🌍', EMOJIS.GLOBE], ['🌎', EMOJIS.GLOBE],
+    ['📁', EMOJIS.FOLDER], ['📂', EMOJIS.FOLDER], ['🗂️', EMOJIS.FOLDER], ['🗂', EMOJIS.FOLDER], ['📦', EMOJIS.BOX],
+    ['📌', EMOJIS.PIN], ['📍', EMOJIS.PIN],
+
+    // Grafik / Liste / Ayarlar
+    ['📊', EMOJIS.CHART], ['📈', EMOJIS.TREND], ['📉', EMOJIS.TREND_DOWN],
+    ['📋', EMOJIS.LIST], ['📃', EMOJIS.LIST],
+    ['📜', EMOJIS.BOOK], ['📄', EMOJIS.BOOK], ['📖', EMOJIS.BOOK], ['📚', EMOJIS.BOOK], ['📑', EMOJIS.BOOK],
+    ['⚙️', EMOJIS.SETTINGS], ['⚙', EMOJIS.SETTINGS], ['🛠️', EMOJIS.TOOLS], ['🛠', EMOJIS.TOOLS], ['🔧', EMOJIS.TOOLS], ['🧰', EMOJIS.TOOLS],
+    ['🔍', EMOJIS.SEARCH], ['🔎', EMOJIS.SEARCH],
+    ['💡', EMOJIS.IDEA], ['⚡', EMOJIS.BOLT], ['🔢', EMOJIS.NUMBERS], ['🔤', EMOJIS.TAG],
+
+    // Ticket / Ödül / Ekonomi / Eğlence
+    ['🎫', EMOJIS.TICKET], ['🎟️', EMOJIS.TICKET],
+    ['🏆', EMOJIS.TROPHY], ['🏅', EMOJIS.TROPHY], ['🥇', EMOJIS.MEDAL_GOLD], ['🥈', EMOJIS.MEDAL_SILVER], ['🥉', EMOJIS.MEDAL_BRONZE], ['👑', EMOJIS.CROWN],
+    ['🪙', EMOJIS.COIN], ['💰', EMOJIS.COIN], ['💵', EMOJIS.COIN], ['💸', EMOJIS.COIN],
+    ['🎉', EMOJIS.PARTY], ['🎊', EMOJIS.PARTY], ['🎁', EMOJIS.PARTY], ['🔥', EMOJIS.FIRE],
+    ['🎮', EMOJIS.GAME], ['🕹️', EMOJIS.GAME], ['🎲', EMOJIS.DICE], ['🎯', EMOJIS.TARGET],
+    ['🎭', EMOJIS.MASK], ['👍', EMOJIS.SUCCESS], ['👎', EMOJIS.ERROR], ['💀', EMOJIS.SKULL], ['☠️', EMOJIS.SKULL], ['☠', EMOJIS.SKULL],
+
+    // Yön / İşaret / Yıldız
+    ['🏷️', EMOJIS.TAG], ['🏷', EMOJIS.TAG],
+    ['↩️', EMOJIS.BACK], ['↩', EMOJIS.BACK], ['🔙', EMOJIS.BACK],
+    ['⬅️', EMOJIS.LEFT], ['⬅', EMOJIS.LEFT], ['◀️', EMOJIS.LEFT], ['◀', EMOJIS.LEFT],
+    ['➡️', EMOJIS.RIGHT], ['➡', EMOJIS.RIGHT], ['▶️', EMOJIS.PLAY], ['▶', EMOJIS.PLAY],
+    ['➕', EMOJIS.PLUS], ['➖', EMOJIS.MINUS],
+    ['⭐', EMOJIS.STAR], ['🌟', EMOJIS.STAR],
+    ['⏸️', EMOJIS.STOP], ['⏸', EMOJIS.STOP], ['⏹️', EMOJIS.STOP], ['⏹', EMOJIS.STOP],
+
     // Eski gri/mavi NexusConner custom emojilerini de yeni unified nc_* setine yükselt
     ['<:member:1521966645734543570>', EMOJIS.USER],
     ['<:staff:1521966612226248734>', EMOJIS.SHIELD],
