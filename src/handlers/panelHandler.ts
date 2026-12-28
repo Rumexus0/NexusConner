@@ -1050,7 +1050,7 @@ async function handleButton(interaction: any, customId: any) {
         await interaction.deferUpdate();
         try {
             const category = await guild.channels.create({
-                name: `${EMOJIS.getEmoji('LIST')} Sunucu Logları`,
+                name: '📋 Sunucu Logları',
                 type: 4, // GuildCategory
                 permissionOverwrites: [
                     { id: guild.roles.everyone.id, deny: [PermissionFlagsBits.ViewChannel] }

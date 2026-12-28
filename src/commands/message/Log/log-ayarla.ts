@@ -41,26 +41,29 @@ export = {
             return message.reply(`${EMOJIS.ERROR} Bu komutu kullanmak için **Yönetici** iznine sahip olmalısın!`);
         }
 
-        // Ana menü fonksiyonu (Kompakt 4 sütunlu Components V2 düzeni)
+        // Ana menü fonksiyonu (Simetrik, hizalı Components V2 düzeni)
         const generateMainMenu = () => {
             const modEntries = Object.values(logsMap).filter(l => l.cat === 'mod');
             const genelEntries = Object.values(logsMap).filter(l => l.cat === 'genel');
 
-            // 4 sütunlu satırlar halinde grupla
-            const buildGrid = (entries: any, cols = 4) => {
-                const rows = [];
-                for (let i = 0; i < entries.length; i += cols) {
-                    const chunk = entries.slice(i, i + cols).map((log: any) => {
-                        const chId = log.get(guild.id);
-                        const dot = chId ? EMOJIS.DOT_GREEN : EMOJIS.DOT_RED;
-                        const label = log.name.replace(/-log$/, '');
-                        const val = chId ? `<#${chId}>` : '`Kapalı`';
-                        return `${log.emoji} \`${label}\` ${dot} ${val}`;
-                    });
-                    rows.push(chunk.join('  │  '));
-                }
-                return rows.join('\n');
+            const maxLen = Math.max(...Object.values(logsMap).map((l: any) => l.name.replace(/-log$/, '').length), 6);
+            const formatSection = (entries: any[]) => {
+                let activeCount = 0;
+                const lines = entries.map((log: any) => {
+                    const chId = log.get(guild.id);
+                    if (chId) activeCount++;
+                    const dot = chId ? EMOJIS.DOT_GREEN : EMOJIS.DOT_RED;
+                    const label = log.name.replace(/-log$/, '').padEnd(maxLen, ' ');
+                    const val = chId ? `<#${chId}>` : '`Kapalı`';
+                    return `${dot} ${log.emoji} \`${label}\` ▸ ${val}`;
+                });
+                return { text: lines.join('\n'), activeCount, total: entries.length };
             };
+
+            const modInfo = formatSection(modEntries);
+            const genelInfo = formatSection(genelEntries);
+            const totalActive = modInfo.activeCount + genelInfo.activeCount;
+            const totalAll = modInfo.total + genelInfo.total;
 
             const selectMenu = new ActionRowBuilder<any>().addComponents(
                 new StringSelectMenuBuilder()
@@ -99,14 +102,31 @@ export = {
                 .addTextDisplayComponents(
                     new TextDisplayBuilder().setContent(
                         `### ${EMOJIS.SETTINGS} ${guild.name} — Log Paneli\n` +
-                        `${EMOJIS.SHIELD} **Moderasyon Logları**\n${buildGrid(modEntries, 4)}\n\n` +
-                        `${EMOJIS.LIST} **Genel Loglar**\n${buildGrid(genelEntries, 4)}\n` +
-                        `-# ${EMOJIS.USER} ${author.tag}  •  ${EMOJIS.CLOCK} ${new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}`
+                        `-# Aktif log kanalı: **${totalActive}/${totalAll}**`
+                    )
+                )
+                .addSeparatorComponents(new SeparatorBuilder().setDivider(true).setSpacing(1))
+                .addTextDisplayComponents(
+                    new TextDisplayBuilder().setContent(
+                        `${EMOJIS.SHIELD} **Moderasyon Logları** \`${modInfo.activeCount}/${modInfo.total}\`\n` +
+                        `${modInfo.text}`
+                    )
+                )
+                .addSeparatorComponents(new SeparatorBuilder().setDivider(false).setSpacing(1))
+                .addTextDisplayComponents(
+                    new TextDisplayBuilder().setContent(
+                        `${EMOJIS.LIST} **Genel Loglar** \`${genelInfo.activeCount}/${genelInfo.total}\`\n` +
+                        `${genelInfo.text}`
                     )
                 )
                 .addSeparatorComponents(new SeparatorBuilder().setDivider(true).setSpacing(1))
                 .addActionRowComponents(selectMenu)
-                .addActionRowComponents(buttonRow);
+                .addActionRowComponents(buttonRow)
+                .addTextDisplayComponents(
+                    new TextDisplayBuilder().setContent(
+                        `-# ${EMOJIS.USER} ${author.tag}  •  ${EMOJIS.CLOCK} ${new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}`
+                    )
+                );
 
             return { content: null, embeds: [], components: [container], flags: MessageFlags.IsComponentsV2 };
         };
@@ -213,29 +233,81 @@ export = {
                 else if (interaction.customId === 'log_main_auto_setup') {
                     await interaction.deferUpdate();
                     try {
-                        const category = await guild.channels.create({
-                            name: `${EMOJIS.getEmoji('LIST')} Sunucu Logları`,
-                            type: 4, // GuildCategory
-                            permissionOverwrites: [
-                                {
-                                    id: guild.roles.everyone.id,
-                                    deny: [PermissionFlagsBits.ViewChannel]
-                                }
-                            ]
-                        });
+                        const LOG_CATEGORY_NAME = '📋 Sunucu Logları';
 
+                        // Mevcut kanalları tazele
+                        await guild.channels.fetch().catch(() => {});
+
+                        // 1. Var olan "Sunucu Logları" kategorisini bul (bozuk emoji içeriyorsa bile yakala)
+                        let category = guild.channels.cache.find(
+                            (ch: any) => ch.type === 4 && ch.name.toLowerCase().includes('sunucu logları')
+                        );
+
+                        if (category) {
+                            if (category.name !== LOG_CATEGORY_NAME) {
+                                await category.setName(LOG_CATEGORY_NAME).catch(() => {});
+                            }
+                        } else {
+                            category = await guild.channels.create({
+                                name: LOG_CATEGORY_NAME,
+                                type: 4, // GuildCategory
+                                permissionOverwrites: [
+                                    {
+                                        id: guild.roles.everyone.id,
+                                        deny: [PermissionFlagsBits.ViewChannel]
+                                    }
+                                ]
+                            });
+                        }
+
+                        let createdCount = 0;
+                        let linkedCount = 0;
+                        let skippedCount = 0;
+
+                        // 2. Sadece eksik olan log kanallarını oluştur (çift kurulumu engelle)
                         for (const key in logsMap) {
                             const log = logsMap[key];
+                            const existingId = log.get(guild.id);
+                            if (existingId && guild.channels.cache.has(existingId)) {
+                                skippedCount++;
+                                continue;
+                            }
+
+                            const sameNameInCat = guild.channels.cache.find(
+                                (ch: any) => ch.type === 0 && ch.parentId === category.id && ch.name === log.name
+                            );
+                            if (sameNameInCat) {
+                                log.set(guild.id, sameNameInCat.id);
+                                linkedCount++;
+                                continue;
+                            }
+
                             const channel = await guild.channels.create({
                                 name: log.name,
                                 type: 0, // GuildText
                                 parent: category.id
                             });
                             log.set(guild.id, channel.id);
+                            createdCount++;
                         }
 
                         await msg.edit(generateMainMenu());
-                        interaction.followUp({ content: `${EMOJIS.SUCCESS} Bütün log kanalları özel bir kategori altında otomatik olarak kuruldu!`, flags: MessageFlags.Ephemeral });
+
+                        if (createdCount === 0 && linkedCount === 0) {
+                            interaction.followUp({
+                                content: `${EMOJIS.INFO} Tüm log kanalları zaten kurulu! (${skippedCount} kanal korundu, yeni kanal açılmadı.)`,
+                                flags: MessageFlags.Ephemeral
+                            });
+                        } else {
+                            const parts: string[] = [];
+                            if (createdCount > 0) parts.push(`**${createdCount}** kanal oluşturuldu`);
+                            if (linkedCount > 0) parts.push(`**${linkedCount}** mevcut kanal bağlandı`);
+                            if (skippedCount > 0) parts.push(`**${skippedCount}** kanal zaten kuruluydu`);
+                            interaction.followUp({
+                                content: `${EMOJIS.SUCCESS} Log kurulumu tamamlandı: ${parts.join(', ')}.`,
+                                flags: MessageFlags.Ephemeral
+                            });
+                        }
                     } catch (error) {
                         console.error('Otomatik kurulum hatası:', error);
                         interaction.followUp({ content: `${EMOJIS.ERROR} Log kanalları kurulurken bir hata oluştu. Lütfen botun "Kanalları Yönet" yetkisi olduğundan emin olun.`, flags: MessageFlags.Ephemeral });

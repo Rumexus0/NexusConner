@@ -3,7 +3,6 @@ import path = require('path');
 import fs = require('fs');
 import db = require('./databaseHandler');
 import { convertToV2 } from '../utils/v2Components';
-import EMOJIS = require('../utils/emojis');
 
 /**
  * WebhookHandler - Discord webhook tabanlı log sistemi
@@ -47,20 +46,20 @@ class WebhookHandler {
      */
     static get IDENTITIES() {
         return {
-            mesaj:  { name: `NexusConner ${EMOJIS.getEmoji('CHAT')} Mesaj Logger`,       avatarFile: 'mesaj.png',  color: '#3498DB' },
-            kanal:  { name: `NexusConner ${EMOJIS.getEmoji('FOLDER')} Kanal Logger`,       avatarFile: 'kanal.png',  color: '#2ECC71' },
-            ses:    { name: `NexusConner ${EMOJIS.getEmoji('VOICE')} Ses Logger`,         avatarFile: 'ses.png',    color: '#9B59B6' },
-            uye:    { name: `NexusConner ${EMOJIS.getEmoji('USER')} Üye Logger`,         avatarFile: 'uye.png',    color: '#E67E22' },
-            ban:    { name: `NexusConner ${EMOJIS.getEmoji('HAMMER')} Ban Logger`,         avatarFile: 'ban.png',    color: '#C0392B' },
-            kick:   { name: 'NexusConner 👢 Kick Logger',        avatarFile: 'kick.png',   color: '#E67E22' },
-            rol:    { name: `NexusConner ${EMOJIS.getEmoji('MASK')} Rol Logger`,         avatarFile: 'rol.png',    color: '#1ABC9C' },
-            profil: { name: `NexusConner ${EMOJIS.getEmoji('REFRESH')} Profil Logger`,      avatarFile: 'profil.png', color: '#8E44AD' },
-            mod:    { name: `NexusConner ${EMOJIS.getEmoji('SHIELD')} Moderasyon Logger`,  avatarFile: 'mod.png',    color: '#2C3E50' },
-            uyari:  { name: `NexusConner ${EMOJIS.getEmoji('WARN')} Uyarı Logger`,       avatarFile: 'uyari.png',  color: '#F39C12' },
-            jail:   { name: `NexusConner ${EMOJIS.getEmoji('LOCK')} Jail Logger`,        avatarFile: 'jail.png',   color: '#7F8C8D' },
-            ticket: { name: `NexusConner ${EMOJIS.getEmoji('TICKET')} Ticket Logger`,      avatarFile: 'ticket.png', color: '#00BCD4' },
-            komut:  { name: `NexusConner ${EMOJIS.getEmoji('SETTINGS')} Komut Logger`,       avatarFile: 'komut.png',  color: '#34495E' },
-            durum:  { name: `NexusConner ${EMOJIS.getEmoji('DOT_GREEN')} Durum Logger`,       avatarFile: 'durum.png',  color: '#2ECC71' }
+            mesaj:  { name: 'NexusConner 💬 Mesaj Logger',      avatarFile: 'mesaj.png',  color: '#3498DB' },
+            kanal:  { name: 'NexusConner 📁 Kanal Logger',      avatarFile: 'kanal.png',  color: '#2ECC71' },
+            ses:    { name: 'NexusConner 🔊 Ses Logger',        avatarFile: 'ses.png',    color: '#9B59B6' },
+            uye:    { name: 'NexusConner 👤 Üye Logger',        avatarFile: 'uye.png',    color: '#E67E22' },
+            ban:    { name: 'NexusConner 🔨 Ban Logger',        avatarFile: 'ban.png',    color: '#C0392B' },
+            kick:   { name: 'NexusConner 👢 Kick Logger',       avatarFile: 'kick.png',   color: '#E67E22' },
+            rol:    { name: 'NexusConner 🎭 Rol Logger',        avatarFile: 'rol.png',    color: '#1ABC9C' },
+            profil: { name: 'NexusConner 🔄 Profil Logger',     avatarFile: 'profil.png', color: '#8E44AD' },
+            mod:    { name: 'NexusConner 🛡️ Moderasyon Logger', avatarFile: 'mod.png',    color: '#2C3E50' },
+            uyari:  { name: 'NexusConner ⚠️ Uyarı Logger',      avatarFile: 'uyari.png',  color: '#F39C12' },
+            jail:   { name: 'NexusConner 🔒 Jail Logger',       avatarFile: 'jail.png',   color: '#7F8C8D' },
+            ticket: { name: 'NexusConner 🎫 Ticket Logger',     avatarFile: 'ticket.png', color: '#00BCD4' },
+            komut:  { name: 'NexusConner ⚙️ Komut Logger',      avatarFile: 'komut.png',  color: '#34495E' },
+            durum:  { name: 'NexusConner 🟢 Durum Logger',      avatarFile: 'durum.png',  color: '#2ECC71' }
         };
     }
 
@@ -123,6 +122,12 @@ class WebhookHandler {
             const dbWebhook = db.getWebhook(guild.id, channel.id, category);
             if (dbWebhook) {
                 try {
+                    // Eski bozuk custom-emoji isimleri otomatik düzelt (cache'te yokken 1 kez çalışır)
+                    const whInfo = await this.client.fetchWebhook(dbWebhook.webhook_id, dbWebhook.webhook_token).catch(() => null);
+                    if (whInfo && whInfo.name !== identity.name) {
+                        await whInfo.edit({ name: identity.name }).catch(() => {});
+                    }
+
                     // Webhook hâlâ geçerli mi kontrol et
                     const webhookClient = new WebhookClient({
                         id: dbWebhook.webhook_id,
@@ -153,10 +158,15 @@ class WebhookHandler {
             // 4. Kanalda mevcut bot webhook'u var mı?
             const existingWebhooks = await channel.fetchWebhooks();
             const botWebhook = existingWebhooks.find(
-                (wh: any) => wh.owner?.id === this.client.user.id && wh.name === identity.name
+                (wh: any) =>
+                    wh.owner?.id === this.client.user.id &&
+                    (wh.name === identity.name || wh.name.includes('<:nc_'))
             );
 
             if (botWebhook) {
+                if (botWebhook.name !== identity.name) {
+                    await botWebhook.edit({ name: identity.name }).catch(() => {});
+                }
                 // Mevcut webhook'u kaydet ve kullan
                 db.setWebhook(
                     guild.id,

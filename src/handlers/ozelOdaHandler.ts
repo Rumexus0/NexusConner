@@ -63,7 +63,7 @@ class OzelOdaHandler {
 
             // Yeni özel oda oluştur
             const voiceChannel = await guild.channels.create({
-                name: `${EMOJIS.getEmoji('LOCK')} ${member.displayName}`,
+                name: `🔒 ${member.displayName}`,
                 type: ChannelType.GuildVoice,
                 parent: ayar.category_id,
                 permissionOverwrites: [
