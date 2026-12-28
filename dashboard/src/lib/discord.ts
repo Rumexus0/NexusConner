@@ -102,28 +102,54 @@ export async function getUserGuilds(accessToken) {
 }
 
 let botGuildsCache = null;
+let botGuildsInflight = null;
 
 export async function getBotGuilds() {
   if (botGuildsCache && Date.now() < botGuildsCache.expiresAt) {
     return botGuildsCache.data;
   }
 
-  const token = (process.env.DISCORD_TOKEN || '').trim();
-  const res = await fetch(`${DISCORD_API}/users/@me/guilds`, {
-    headers: { Authorization: `Bot ${token}` },
-    cache: 'no-store'
-  });
-  
-  if (!res.ok) {
-    const errorText = await res.text();
-    console.error(`getBotGuilds failed: ${res.status} ${res.statusText}`, errorText);
-    return botGuildsCache ? botGuildsCache.data : []; // Return stale cache if available instead of empty array
+  if (botGuildsInflight) {
+    return botGuildsInflight;
   }
-  
-  const data = await res.json();
-  // Cache for 2 minutes to prevent rate limits during heavy dashboard usage
-  botGuildsCache = { data, expiresAt: Date.now() + 120000 };
-  return data;
+
+  botGuildsInflight = (async () => {
+    const token = (process.env.DISCORD_TOKEN || '').trim();
+    const maxRetries = 3;
+
+    for (let attempt = 0; attempt < maxRetries; attempt++) {
+      const res = await fetch(`${DISCORD_API}/users/@me/guilds`, {
+        headers: { Authorization: `Bot ${token}` },
+        cache: 'no-store'
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        // Cache for 2 minutes to prevent rate limits during heavy dashboard usage
+        botGuildsCache = { data, expiresAt: Date.now() + 120000 };
+        return data;
+      }
+
+      if (res.status === 429 && attempt < maxRetries - 1) {
+        const retryAfterHeader = parseFloat(res.headers.get('retry-after') || '1');
+        const waitMs = Math.min(Math.max(retryAfterHeader * 1000, 300), 5000);
+        await new Promise(resolve => setTimeout(resolve, waitMs));
+        continue;
+      }
+
+      const errorText = await res.text();
+      console.error(`getBotGuilds failed: ${res.status} ${res.statusText}`, errorText);
+      return botGuildsCache ? botGuildsCache.data : []; // Return stale cache if available instead of empty array
+    }
+
+    return botGuildsCache ? botGuildsCache.data : [];
+  })();
+
+  try {
+    return await botGuildsInflight;
+  } finally {
+    botGuildsInflight = null;
+  }
 }
 
 export async function createGuildChannel(guildId, options) {
