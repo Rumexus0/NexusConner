@@ -377,8 +377,10 @@ Sexting modu aktif:
                     'Content-Type': 'application/json'
                 };
 
-                if (process.env.AI_API_KEY) {
-                    requestHeaders['Authorization'] = `Bearer ${process.env.AI_API_KEY}`;
+                const rawApiKey = process.env.AI_API_KEY || process.env.GROQ_API_KEY || '';
+                const aiApiKey = rawApiKey.trim().replace(/^["']|["']$/g, '');
+                if (aiApiKey) {
+                    requestHeaders['Authorization'] = `Bearer ${aiApiKey}`;
                 }
 
                 let response = await axios.post(
@@ -451,6 +453,15 @@ Sexting modu aktif:
             } catch (error: any) {
                 const errorMsg = error.response?.data?.error?.message || error.message;
                 console.error('❌ Ollama AI hatası:', errorMsg);
+                if (String(errorMsg).toLowerCase().includes('api key') || error.response?.status === 401) {
+                    const keySource = process.env.AI_API_KEY
+                        ? 'AI_API_KEY'
+                        : process.env.GROQ_API_KEY
+                            ? 'GROQ_API_KEY'
+                            : 'NONE';
+                    const keyLen = (process.env.AI_API_KEY || process.env.GROQ_API_KEY || '').trim().length;
+                    console.error(`[AI_DEBUG] url=${this.API_URL} model=${this.MODEL} keySource=${keySource} keyLen=${keyLen}`);
+                }
 
                 // Model mevcut değilse otomatik olarak çalışan fallback modeline geç ve tekrar dene
                 if (errorMsg.includes('does not exist') || errorMsg.includes('do not have access')) {
