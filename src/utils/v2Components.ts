@@ -110,6 +110,21 @@ const HEADING_EMOJI_MAP: [string, string][] = [
     ['➕', EMOJIS.PLUS], ['➖', EMOJIS.MINUS],
     ['⭐', EMOJIS.STAR], ['🌟', EMOJIS.STAR],
     ['⏸️', EMOJIS.STOP], ['⏸', EMOJIS.STOP], ['⏹️', EMOJIS.STOP], ['⏹', EMOJIS.STOP],
+    ['⏪', EMOJIS.FIRST], ['⏩', EMOJIS.LAST],
+
+    // Loglar, Paneller, DB ve Sistem Çıktıları
+    ['🐘', EMOJIS.SERVER], ['💾', EMOJIS.BOX], ['🗄️', EMOJIS.BOX], ['🗄', EMOJIS.BOX], ['🗃️', EMOJIS.BOX], ['🗃', EMOJIS.BOX],
+    ['👉', EMOJIS.RIGHT], ['⛓️', EMOJIS.LINK], ['⛓', EMOJIS.LINK], ['🔌', EMOJIS.BOLT],
+    ['👁️', EMOJIS.SEARCH], ['👁', EMOJIS.SEARCH], ['🔹', EMOJIS.STAR], ['🔘', EMOJIS.DOT_GRAY],
+    ['🫂', EMOJIS.USERS], ['📺', EMOJIS.CAMERA],
+    ['👮‍♂️', EMOJIS.SHIELD], ['👮', EMOJIS.SHIELD], ['⚖️', EMOJIS.SHIELD], ['⚖', EMOJIS.SHIELD],
+    ['📭', EMOJIS.INBOX], ['🥳', EMOJIS.PARTY], ['🌑', EMOJIS.DOT_GRAY],
+    ['✈️', EMOJIS.RIGHT], ['✈', EMOJIS.RIGHT], ['🚀', EMOJIS.BOLT], ['🚂', EMOJIS.RIGHT],
+    ['↗️', EMOJIS.LINK], ['↗', EMOJIS.LINK], ['💜', EMOJIS.SPARKLE],
+    ['😔', EMOJIS.WARN], ['🚨', EMOJIS.WARN], ['🚪', EMOJIS.BACK],
+    ['🌀', EMOJIS.REFRESH], ['😎', EMOJIS.SPARKLE], ['😀', EMOJIS.SPARKLE],
+    ['📎', EMOJIS.LINK], ['💳', EMOJIS.COIN], ['🎬', EMOJIS.PLAY], ['💓', EMOJIS.PING], ['💥', EMOJIS.FIRE],
+    ['🕵️‍♂️', EMOJIS.SEARCH], ['🧵', EMOJIS.CHAT], ['👩‍⚖️', EMOJIS.SHIELD], ['🕊️', EMOJIS.UNLOCK], ['🌙', EMOJIS.CLOCK], ['♾️', EMOJIS.STAR],
 
     // Eski gri/mavi NexusConner custom emojilerini de yeni unified nc_* setine yükselt
     ['<:member:1521966645734543570>', EMOJIS.USER],

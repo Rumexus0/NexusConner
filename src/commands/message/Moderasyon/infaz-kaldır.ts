@@ -50,7 +50,7 @@ export = {
             // MESAJ GÖNDER
             const embed = new EmbedBuilder()
                 .setColor(0x57F287)
-                .setTitle('✌️🕊️ İNFAZ KALDIRILDI')
+                .setTitle(`${EMOJIS.SUCCESS} ${EMOJIS.UNLOCK} İNFAZ KALDIRILDI`)
                 .setDescription(`\`${targetId}\` ID'li kullanıcının infaz durumu başarıyla kaldırıldı ve banı açıldı.`)
                 .addFields(
                     { name: `${EMOJIS.USER} İşlemi Yapan`, value: `<@${message.author.id}>`, inline: true }
