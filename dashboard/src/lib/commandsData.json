@@ -1,0 +1,3034 @@
+{
+  "prefix": ".",
+  "updatedAt": "2026-12-28T22:09:51.328Z",
+  "total": 158,
+  "prefixCount": 110,
+  "slashCount": 48,
+  "musicCount": 20,
+  "categories": [
+    {
+      "key": "moderasyon",
+      "label": "Moderasyon",
+      "shortLabel": "Mod",
+      "description": "Ban, kick, mute, jail, temizle ve koruma komutları.",
+      "color": "emerald",
+      "count": 27
+    },
+    {
+      "key": "ceza",
+      "label": "Uyarı & Ceza",
+      "shortLabel": "Ceza",
+      "description": "Uyarı, jail/mute rolleri ve ceza bilgi sistemleri.",
+      "color": "rose",
+      "count": 13
+    },
+    {
+      "key": "sistemler",
+      "label": "Ayarlar & Sistemler",
+      "shortLabel": "Ayarlar",
+      "description": "Otorol, hoşgeldin, özel oda, ticket ve panel kurulumları.",
+      "color": "slate",
+      "count": 11
+    },
+    {
+      "key": "log",
+      "label": "Log Komutları",
+      "shortLabel": "Log",
+      "description": "Sunucu içi tüm kayıt ve denetim log kanalı ayarları.",
+      "color": "cyan",
+      "count": 13
+    },
+    {
+      "key": "kayit",
+      "label": "Kayıt",
+      "shortLabel": "Kayıt",
+      "description": "Üye kayıt, kayıtsıza atma ve kayıt sayacı komutları.",
+      "color": "teal",
+      "count": 4
+    },
+    {
+      "key": "rol",
+      "label": "Rol Yönetimi",
+      "shortLabel": "Rol",
+      "description": "Rol verme, alma, oluşturma, bilgi ve listeleme komutları.",
+      "color": "indigo",
+      "count": 11
+    },
+    {
+      "key": "ekonomi",
+      "label": "Ekonomi",
+      "shortLabel": "Ekonomi",
+      "description": "Bakiye, günlük ödül, transfer ve bahis oyunları.",
+      "color": "amber",
+      "count": 7
+    },
+    {
+      "key": "oyun",
+      "label": "Oyunlar",
+      "shortLabel": "Oyun",
+      "description": "Hunger Games ve interaktif mini oyun komutları.",
+      "color": "orange",
+      "count": 7
+    },
+    {
+      "key": "eglence",
+      "label": "Eğlence & Sosyal",
+      "shortLabel": "Eğlence",
+      "description": "Eğlence, etkileşim, ses taşıma ve sosyal komutlar.",
+      "color": "yellow",
+      "count": 12
+    },
+    {
+      "key": "level",
+      "label": "Seviye",
+      "shortLabel": "Seviye",
+      "description": "XP kartı, seviye ayarları ve ödül rolleri.",
+      "color": "violet",
+      "count": 3
+    },
+    {
+      "key": "istatistik",
+      "label": "İstatistik",
+      "shortLabel": "İstatistik",
+      "description": "Ses ve mesaj sıralamaları ile aktiflik kartları.",
+      "color": "sky",
+      "count": 5
+    },
+    {
+      "key": "muzik",
+      "label": "Müzik",
+      "shortLabel": "Müzik",
+      "description": "NexusMusic ses, çalma listesi ve Spotify komutları.",
+      "color": "green",
+      "count": 20
+    },
+    {
+      "key": "genel",
+      "label": "Genel & Bilgi",
+      "shortLabel": "Genel",
+      "description": "Bot/sunucu bilgisi, profil, avatar ve yardımcı araçlar.",
+      "color": "blue",
+      "count": 23
+    },
+    {
+      "key": "gelistirici",
+      "label": "Geliştirici",
+      "shortLabel": "Dev",
+      "description": "Sadece bot sahiplerine özel bakım ve veritabanı komutları.",
+      "color": "red",
+      "count": 2
+    }
+  ],
+  "commands": [
+    {
+      "id": "prefix_ban_moderasyon",
+      "name": "ban",
+      "description": "Kullanıcıyı sunucudan yasaklar",
+      "aliases": [],
+      "usage": ".ban [@kullanıcı/id] <sebep>",
+      "cooldown": null,
+      "permissions": [
+        "BAN_MEMBERS"
+      ],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_ban_aff__moderasyon",
+      "name": "ban-affı",
+      "description": "Sunucudaki tüm banlı kullanıcıların banını kaldırır",
+      "aliases": [
+        "banaffı",
+        "ban-aff",
+        "tümbanlarıkaldır",
+        "genelaff"
+      ],
+      "usage": ".ban-affı [onay]",
+      "cooldown": 0,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_ban_bilgi_moderasyon",
+      "name": "ban-bilgi",
+      "description": "Bir kullanıcının ban geçmişini gösterir",
+      "aliases": [],
+      "usage": ".ban-bilgi <kullanıcı-id>",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_ban_ge_mi__moderasyon",
+      "name": "ban-geçmiş",
+      "description": "Bir kullanıcının ban geçmişini ve sicil istatistiklerini gösterir",
+      "aliases": [
+        "bangeçmiş",
+        "bangeçmişi",
+        "ban-gecmis",
+        "bansicil",
+        "ban-sicil",
+        "ban-history"
+      ],
+      "usage": ".ban-geçmiş [@kullanıcı/ID]",
+      "cooldown": null,
+      "permissions": [
+        "BAN_MEMBERS"
+      ],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_ban_list_moderasyon",
+      "name": "ban-list",
+      "description": "Sunucudaki banlı kullanıcıları listeler",
+      "aliases": [
+        "banlist",
+        "bans"
+      ],
+      "usage": ".ban-list",
+      "cooldown": 10,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_cihaz_moderasyon",
+      "name": "cihaz",
+      "description": "Kullanıcının cihaz bilgilerini gösterir",
+      "aliases": [
+        "device",
+        "platform"
+      ],
+      "usage": ".cihaz [@kullanıcı|ID]",
+      "cooldown": 5,
+      "permissions": [
+        "MANAGE_MESSAGES"
+      ],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_giveaway_moderasyon",
+      "name": "giveaway",
+      "description": "Çekiliş sistemi",
+      "aliases": [
+        "gw",
+        "çekiliş"
+      ],
+      "usage": "<oluştur|bitir|reroll|liste|sil|iptal> [seçenekler]",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_infaz_moderasyon",
+      "name": "infaz",
+      "description": "Bir kullanıcıyı sunucudan kalıcı olarak uzaklaştırır ve banı bot harici açılamaz.",
+      "aliases": [
+        "forceban",
+        "yargı"
+      ],
+      "usage": ".infaz @kullanıcı/ID [sebep]",
+      "cooldown": 0,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_infaz_kald_r_moderasyon",
+      "name": "infaz-kaldır",
+      "description": "İnfaz edilmiş bir kullanıcının infaz durumunu kaldırır.",
+      "aliases": [
+        "infazkaldır",
+        "infazaffı",
+        "unforceban"
+      ],
+      "usage": ".infaz-kaldır ID",
+      "cooldown": 0,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_isim_moderasyon",
+      "name": "isim",
+      "description": "Bir kullanıcının ismini değiştirir.",
+      "aliases": [
+        "nick",
+        "nickname",
+        "isimdeğiştir"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_jail_moderasyon",
+      "name": "jail",
+      "description": "Kullanıcıyı hapse atar",
+      "aliases": [
+        "hapiseat",
+        "cezalandır"
+      ],
+      "usage": ".jail @kullanıcı [süre] [sebep]",
+      "cooldown": null,
+      "permissions": [
+        "ManageMessages"
+      ],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_jaillist_moderasyon",
+      "name": "jaillist",
+      "description": "Hapiste olan kullanıcıları listeler",
+      "aliases": [
+        "hapistekiler",
+        "cezalılar",
+        "jailed"
+      ],
+      "usage": ".jaillist",
+      "cooldown": null,
+      "permissions": [
+        "ManageMessages"
+      ],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_kick_moderasyon",
+      "name": "kick",
+      "description": "Bir kullanıcıyı sunucudan atar",
+      "aliases": [
+        "at",
+        "çıkar"
+      ],
+      "usage": ".kick [@kullanıcı/id] <sebep>",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_koruma_moderasyon",
+      "name": "koruma",
+      "description": "Koruma sisteminin durumunu ve komutlarını gösterir.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_lock_moderasyon",
+      "name": "lock",
+      "description": "Kanalı kilitler",
+      "aliases": [],
+      "usage": ".lock [kanal] [sebep]",
+      "cooldown": null,
+      "permissions": [
+        "ManageChannels"
+      ],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_mute_moderasyon",
+      "name": "mute",
+      "description": "Kullanıcıyı belirtilen süre boyunca susturur",
+      "aliases": [],
+      "usage": ".mute @kullanıcı <süre> [sebep] Örnek: .mute @user 1h Spam yapmak",
+      "cooldown": null,
+      "permissions": [
+        "ManageRoles"
+      ],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_sifirla_moderasyon",
+      "name": "sıfırla",
+      "description": "Sunucudaki bütün üyelerin ya da tek bir kullanıcının bilgilerini sıfırlar.",
+      "aliases": [
+        "sifirla",
+        "ranksıfırla",
+        "sessıfırla",
+        "davetsıfırla",
+        "kullanıcıadlarınısıfırla",
+        "banaffi",
+        "mesajsıfırla",
+        "repsıfırla",
+        "ranksifirla",
+        "sessifirla",
+        "davetsifirla",
+        "kullaniciadlarinisifirla",
+        "mesajsifirla",
+        "repsifirla"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_sil_moderasyon",
+      "name": "sil",
+      "description": "Mesaj temizleme/silme komutları",
+      "aliases": [
+        "temizle",
+        "clear"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_slowmod_moderasyon",
+      "name": "slowmod",
+      "description": "Kanalda slowmode (yavaş mod) ayarlar",
+      "aliases": [],
+      "usage": ".slowmod <saniye> veya .slowmod kapat",
+      "cooldown": null,
+      "permissions": [
+        "ManageChannels"
+      ],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_snipe_moderasyon",
+      "name": "snipe",
+      "description": "Silinmiş son mesajları gösterir",
+      "aliases": [],
+      "usage": ".snipe [numara]",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_unban_moderasyon",
+      "name": "unban",
+      "description": "Kullanıcının yasağını kaldırır",
+      "aliases": [],
+      "usage": ".unban <kullanıcı-id>",
+      "cooldown": null,
+      "permissions": [
+        "BAN_MEMBERS"
+      ],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_unjail_moderasyon",
+      "name": "unjail",
+      "description": "Kullanıcıyı hapisten çıkarır",
+      "aliases": [
+        "serbest",
+        "cezakaldır"
+      ],
+      "usage": ".unjail @kullanıcı [sebep]",
+      "cooldown": null,
+      "permissions": [
+        "ManageMessages"
+      ],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_unlock_moderasyon",
+      "name": "unlock",
+      "description": "Kanalın kilidini açar",
+      "aliases": [],
+      "usage": ".unlock [kanal] [sebep]",
+      "cooldown": null,
+      "permissions": [
+        "ManageChannels"
+      ],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_unmute_moderasyon",
+      "name": "unmute",
+      "description": "Kullanıcının mute'unu kaldırır",
+      "aliases": [],
+      "usage": ".unmute @kullanıcı [sebep]",
+      "cooldown": null,
+      "permissions": [
+        "ManageRoles"
+      ],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "slash_ban_ge_mi__moderasyon",
+      "name": "ban-geçmiş",
+      "description": "Bir kullanıcının ban geçmişini ve sicil istatistiklerini gösterir",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [
+        "BanMembers"
+      ],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "slash_giveaway_moderasyon",
+      "name": "giveaway",
+      "description": "Kapsamlı ve gelişmiş çekiliş sistemi",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [
+        "ManageGuild"
+      ],
+      "subcommands": [
+        {
+          "name": "create",
+          "description": "Yeni bir çekiliş oluşturur"
+        },
+        {
+          "name": "end",
+          "description": "Bir çekilişi erkenden bitirir"
+        },
+        {
+          "name": "edit",
+          "description": "Aktif bir çekilişi düzenler"
+        },
+        {
+          "name": "reroll",
+          "description": "Bitmiş bir çekiliş için yeni kazanan(lar) seçer"
+        },
+        {
+          "name": "cancel",
+          "description": "Bir çekilişi iptal eder (Kazanan seçilmez)"
+        },
+        {
+          "name": "delete",
+          "description": "Bir çekilişi veritabanından ve kanaldan siler"
+        },
+        {
+          "name": "list",
+          "description": "Aktif çekilişleri listeler"
+        }
+      ],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "slash_slowmod_moderasyon",
+      "name": "slowmod",
+      "description": "Kanalda slowmode (yavaş mod) ayarlar",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Moderasyon",
+      "categoryKey": "moderasyon"
+    },
+    {
+      "id": "prefix_jail_bilgi_uyariceza",
+      "name": "jail-bilgi",
+      "description": "Bir kullanıcının jail (hapis) geçmişini gösterir",
+      "aliases": [],
+      "usage": ".jail-bilgi <kullanıcı-id>",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "UyariCeza",
+      "categoryKey": "ceza"
+    },
+    {
+      "id": "prefix_jail_rol_uyariceza",
+      "name": "jail-rol",
+      "description": "Jail rolünü ayarlar veya görüntüler",
+      "aliases": [
+        "jailrol",
+        "jailrole"
+      ],
+      "usage": ".jail-rol [@rol]",
+      "cooldown": null,
+      "permissions": [
+        "ManageMessages"
+      ],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "UyariCeza",
+      "categoryKey": "ceza"
+    },
+    {
+      "id": "prefix_jail_s_f_rla_uyariceza",
+      "name": "jail-sıfırla",
+      "description": "Jail sistemini tamamen sıfırlar",
+      "aliases": [
+        "jailreset",
+        "jaillsıfırla"
+      ],
+      "usage": ".jail-sıfırla [onay]",
+      "cooldown": null,
+      "permissions": [
+        "ManageMessages"
+      ],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "UyariCeza",
+      "categoryKey": "ceza"
+    },
+    {
+      "id": "prefix_kick_bilgi_uyariceza",
+      "name": "kick-bilgi",
+      "description": "Bir kullanıcının kick geçmişini gösterir",
+      "aliases": [],
+      "usage": ".kick-bilgi <kullanıcı-id>",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "UyariCeza",
+      "categoryKey": "ceza"
+    },
+    {
+      "id": "prefix_mute_bilgi_uyariceza",
+      "name": "mute-bilgi",
+      "description": "Bir kullanıcının mute (susturma) geçmişini gösterir",
+      "aliases": [],
+      "usage": ".mute-bilgi <kullanıcı-id>",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "UyariCeza",
+      "categoryKey": "ceza"
+    },
+    {
+      "id": "prefix_mute_log_s_f_rla_uyariceza",
+      "name": "mute-log-sıfırla",
+      "description": "Mute log kanalını sıfırlar",
+      "aliases": [],
+      "usage": ".mute-log-sıfırla",
+      "cooldown": null,
+      "permissions": [
+        "Administrator"
+      ],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "UyariCeza",
+      "categoryKey": "ceza"
+    },
+    {
+      "id": "prefix_mute_rol_uyariceza",
+      "name": "mute-rol",
+      "description": "Mute rolünü ayarlar",
+      "aliases": [],
+      "usage": ".mute-rol @rol",
+      "cooldown": null,
+      "permissions": [
+        "ManageRoles"
+      ],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "UyariCeza",
+      "categoryKey": "ceza"
+    },
+    {
+      "id": "prefix_uyari_log_ac_uyariceza",
+      "name": "uyari-log-ac",
+      "description": "Reklam ve spam koruma sistemini aktifleştirir",
+      "aliases": [
+        "uyarilogac",
+        "uyari-ac"
+      ],
+      "usage": ".uyari-log-ac",
+      "cooldown": 5,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "UyariCeza",
+      "categoryKey": "ceza"
+    },
+    {
+      "id": "prefix_uyari_log_ayarla_uyariceza",
+      "name": "uyari-log-ayarla",
+      "description": "Reklam ve spam uyarı loglarının gönderileceği kanalı ayarlar",
+      "aliases": [
+        "uyarilogayarla",
+        "uyari-log-kanal"
+      ],
+      "usage": ".uyari-log-ayarla #kanal",
+      "cooldown": 5,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "UyariCeza",
+      "categoryKey": "ceza"
+    },
+    {
+      "id": "prefix_uyari_log_kapat_uyariceza",
+      "name": "uyari-log-kapat",
+      "description": "Reklam ve spam koruma sistemini devre dışı bırakır",
+      "aliases": [
+        "uyarilogkapat",
+        "uyari-kapat"
+      ],
+      "usage": ".uyari-log-kapat",
+      "cooldown": 5,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "UyariCeza",
+      "categoryKey": "ceza"
+    },
+    {
+      "id": "prefix_uyari_log_sifirla_uyariceza",
+      "name": "uyari-log-sifirla",
+      "description": "Uyarı log sistemini tamamen sıfırlar (Sadece Bot Sahibi)",
+      "aliases": [
+        "uyarilogsifirla",
+        "uyari-log-reset"
+      ],
+      "usage": ".uyari-log-sifirla",
+      "cooldown": 10,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "UyariCeza",
+      "categoryKey": "ceza"
+    },
+    {
+      "id": "slash_uyari_ver_uyariceza",
+      "name": "uyari-ver",
+      "description": "Bir kullanıcıya uyarı ver",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [
+        "ModerateMembers"
+      ],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "UyariCeza",
+      "categoryKey": "ceza"
+    },
+    {
+      "id": "slash_uyarilar_uyariceza",
+      "name": "uyarilar",
+      "description": "Kullanıcının uyarılarını listele ve yönet",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [
+        "ModerateMembers"
+      ],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "UyariCeza",
+      "categoryKey": "ceza"
+    },
+    {
+      "id": "prefix_ticket_ticket",
+      "name": "ticket",
+      "description": "Ticket yönetim komutları",
+      "aliases": [],
+      "usage": ".ticket <ekle|çıkar|kapat|isim|öncelik|bilgi>",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Ticket",
+      "categoryKey": "sistemler"
+    },
+    {
+      "id": "slash_davet_sistemler",
+      "name": "davet",
+      "description": "Davet takip sistemi komutları",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [
+        {
+          "name": "bilgi",
+          "description": "Bir kullanıcının davet sayılarını gösterir"
+        },
+        {
+          "name": "liderlik",
+          "description": "Sunucudaki en çok davet yapan üyeleri sıralar"
+        },
+        {
+          "name": "kanal-ayarla",
+          "description": "Davet bildirim kanalını ayarlar"
+        }
+      ],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Sistemler",
+      "categoryKey": "sistemler"
+    },
+    {
+      "id": "slash_freegames_sistemler",
+      "name": "freegames",
+      "description": "Bedava oyun duyuru sistemini ayarlar.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [
+        "Administrator"
+      ],
+      "subcommands": [
+        {
+          "name": "setup",
+          "description": "Bedava oyunların duyurulacağı kanalı ve etiketlenecek rolü ayarlar."
+        },
+        {
+          "name": "disable",
+          "description": "Bedava oyun duyuru sistemini kapatır."
+        }
+      ],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Sistemler",
+      "categoryKey": "sistemler"
+    },
+    {
+      "id": "slash_hosgeldin_ayarla_sistemler",
+      "name": "hosgeldin-ayarla",
+      "description": "Sunucuya yeni katılanlar için hoş geldin mesajı kanalını ayarlar.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [
+        "Administrator"
+      ],
+      "subcommands": [
+        {
+          "name": "kanal",
+          "description": "Hoş geldin mesajlarının gönderileceği kanalı belirler."
+        },
+        {
+          "name": "kapat",
+          "description": "Hoş geldin mesajı sistemini kapatır."
+        }
+      ],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Sistemler",
+      "categoryKey": "sistemler"
+    },
+    {
+      "id": "slash_komut_ayarla_sistemler",
+      "name": "komut-ayarla",
+      "description": "Komutları sunucunuza özel olarak yapılandırın",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [
+        "ManageGuild"
+      ],
+      "subcommands": [
+        {
+          "name": "aktif",
+          "description": "Bir komutu aktif veya pasif yap"
+        },
+        {
+          "name": "izinli-rol",
+          "description": "Komutu kullanabilecek rol ekle (whitelist)"
+        },
+        {
+          "name": "yasakli-rol",
+          "description": "Komutu kullanamayacak rol ekle (blacklist)"
+        },
+        {
+          "name": "izinli-kanal",
+          "description": "Komutun çalışabileceği kanal ekle (whitelist)"
+        },
+        {
+          "name": "yasakli-kanal",
+          "description": "Komutun çalışamayacağı kanal ekle (blacklist)"
+        },
+        {
+          "name": "izinli-rol-cikar",
+          "description": "İzinli roller listesinden rol çıkar"
+        },
+        {
+          "name": "yasakli-rol-cikar",
+          "description": "Yasaklı roller listesinden rol çıkar"
+        },
+        {
+          "name": "izinli-kanal-cikar",
+          "description": "İzinli kanallar listesinden kanal çıkar"
+        },
+        {
+          "name": "yasakli-kanal-cikar",
+          "description": "Yasaklı kanallar listesinden kanal çıkar"
+        },
+        {
+          "name": "cooldown",
+          "description": "Komuta özel bekleme süresi ayarla"
+        },
+        {
+          "name": "reset",
+          "description": "Bir komutun tüm ayarlarını sıfırla"
+        },
+        {
+          "name": "liste",
+          "description": "Tüm komut ayarlarını listele"
+        },
+        {
+          "name": "panel",
+          "description": "İnteraktif komut ayar panelini aç"
+        }
+      ],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Sistemler",
+      "categoryKey": "sistemler"
+    },
+    {
+      "id": "slash_oto_ses_sistemler",
+      "name": "oto-ses",
+      "description": "Botun otomatik olarak gireceği ses kanalını ayarlar.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [
+        "Administrator"
+      ],
+      "subcommands": [
+        {
+          "name": "ayarla",
+          "description": "Botun katılacağı ses kanalını belirler."
+        },
+        {
+          "name": "kapat",
+          "description": "Oto-ses sistemini kapatır."
+        }
+      ],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Sistemler",
+      "categoryKey": "sistemler"
+    },
+    {
+      "id": "slash_otorol_ayarla_sistemler",
+      "name": "otorol-ayarla",
+      "description": "Sunucuya yeni katılanlara otomatik verilecek rolü ayarlar.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [
+        "Administrator"
+      ],
+      "subcommands": [
+        {
+          "name": "rol",
+          "description": "Otomatik verilecek rolü belirler."
+        },
+        {
+          "name": "kapat",
+          "description": "Otorol sistemini kapatır."
+        }
+      ],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Sistemler",
+      "categoryKey": "sistemler"
+    },
+    {
+      "id": "slash_ozel_oda_sistemler",
+      "name": "ozel-oda",
+      "description": "Özel oda sistemini kurar veya kapatır.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [
+        "Administrator"
+      ],
+      "subcommands": [
+        {
+          "name": "kur",
+          "description": "Özel oda sistemini kurar (kategori ve giriş kanalı oluşturur)."
+        },
+        {
+          "name": "kapat",
+          "description": "Özel oda sistemini kapatır ve kanalları siler."
+        }
+      ],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Sistemler",
+      "categoryKey": "sistemler"
+    },
+    {
+      "id": "slash_panel_sistemler",
+      "name": "panel",
+      "description": "Sunucu yönetim panelini açar.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [
+        "Administrator"
+      ],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Sistemler",
+      "categoryKey": "sistemler"
+    },
+    {
+      "id": "slash_tepki_rol_sistemler",
+      "name": "tepki-rol",
+      "description": "Tepki rol sistemini yönetir",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [
+        "Administrator"
+      ],
+      "subcommands": [
+        {
+          "name": "mesaj",
+          "description": "Bir mesajı tepki rol mesajı olarak ayarlar"
+        },
+        {
+          "name": "ekle",
+          "description": "Bir emojiye rol eşleşmesi ekler"
+        },
+        {
+          "name": "kaldir",
+          "description": "Bir emoji-rol eşleşmesini kaldırır"
+        },
+        {
+          "name": "liste",
+          "description": "Tüm tepki rol ayarlarını listeler"
+        },
+        {
+          "name": "sil",
+          "description": "Bir mesajın tepki rol ayarını tamamen siler"
+        }
+      ],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Sistemler",
+      "categoryKey": "sistemler"
+    },
+    {
+      "id": "slash_ticket_setup_ticket",
+      "name": "ticket",
+      "description": "Ticket sistemini yönet",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [
+        "Administrator"
+      ],
+      "subcommands": [
+        {
+          "name": "setup",
+          "description": "Yeni bir ticket paneli oluştur"
+        },
+        {
+          "name": "kategori-ekle",
+          "description": "Panele yeni bir ticket kategorisi ekle"
+        },
+        {
+          "name": "panel-gönder",
+          "description": "Hazırlanan paneli kanala gönder"
+        },
+        {
+          "name": "paneller",
+          "description": "Sunucudaki tüm ticket panellerini listele"
+        },
+        {
+          "name": "sil",
+          "description": "Bir ticket panelini sil"
+        },
+        {
+          "name": "kara-liste",
+          "description": "Kullanıcıyı ticket kara listesine ekle/çıkar"
+        },
+        {
+          "name": "istatistik",
+          "description": "Ticket istatistiklerini görüntüle"
+        }
+      ],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Ticket",
+      "categoryKey": "sistemler"
+    },
+    {
+      "id": "prefix_ban_log_log",
+      "name": "ban-log",
+      "description": "Yasaklanan veya yasağı kaldırılan üyelerin loglanacağı kanalı ayarlar",
+      "aliases": [
+        "banlog",
+        "yasak-log",
+        "yasaklog"
+      ],
+      "usage": ".ban-log #kanal",
+      "cooldown": 5,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Log",
+      "categoryKey": "log"
+    },
+    {
+      "id": "prefix_jail_log_log",
+      "name": "jail-log",
+      "description": "Jail log kanalını ayarlar veya görüntüler",
+      "aliases": [
+        "jaillog",
+        "jailkanal"
+      ],
+      "usage": ".jail-log [#kanal]",
+      "cooldown": null,
+      "permissions": [
+        "ManageMessages"
+      ],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Log",
+      "categoryKey": "log"
+    },
+    {
+      "id": "prefix_kanal_log_log",
+      "name": "kanal-log",
+      "description": "Oluşturulan, silinen ve izinleri değiştirilen kanalların loglanacağı kanalı ayarlar",
+      "aliases": [
+        "kanallog",
+        "kanal-log-ayarla"
+      ],
+      "usage": ".kanal-log #kanal",
+      "cooldown": 5,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Log",
+      "categoryKey": "log"
+    },
+    {
+      "id": "prefix_kick_log_log",
+      "name": "kick-log",
+      "description": "Sunucudan atılan (kicklenen) kullanıcıların loglanacağı kanalı ayarlar",
+      "aliases": [
+        "kicklog",
+        "at-log",
+        "atlog"
+      ],
+      "usage": ".kick-log #kanal",
+      "cooldown": 5,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Log",
+      "categoryKey": "log"
+    },
+    {
+      "id": "prefix_komut_log_log",
+      "name": "komut-log",
+      "description": "Kullanılan komutların loglanacağı kanalı ayarlar",
+      "aliases": [
+        "komutlog",
+        "cmd-log",
+        "cmdlog"
+      ],
+      "usage": ".komut-log #kanal",
+      "cooldown": 5,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Log",
+      "categoryKey": "log"
+    },
+    {
+      "id": "prefix_log_ayarla_log",
+      "name": "log-ayarla",
+      "description": "Botun tüm log kanallarını ayarlamanızı sağlar.",
+      "aliases": [],
+      "usage": ".log-ayarla",
+      "cooldown": null,
+      "permissions": [
+        "Administrator"
+      ],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Log",
+      "categoryKey": "log"
+    },
+    {
+      "id": "prefix_mesaj_log_log",
+      "name": "mesaj-log",
+      "description": "Düzenlenen ve silinen mesajların loglanacağı kanalı ayarlar",
+      "aliases": [
+        "mesajlog",
+        "msg-log",
+        "msglog"
+      ],
+      "usage": ".mesaj-log #kanal",
+      "cooldown": 5,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Log",
+      "categoryKey": "log"
+    },
+    {
+      "id": "prefix_mute_log_log",
+      "name": "mute-log",
+      "description": "Mute log kanalını ayarlar",
+      "aliases": [],
+      "usage": ".mute-log #kanal .mute-log sıfırla .mute-log bilgi",
+      "cooldown": null,
+      "permissions": [
+        "ManageGuild"
+      ],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Log",
+      "categoryKey": "log"
+    },
+    {
+      "id": "prefix_profil_log_log",
+      "name": "profil-log",
+      "description": "Kullanıcıların profil değişikliklerinin (Avatar, İsim, Banner vb.) loglanacağı kanalı ayarlar",
+      "aliases": [
+        "profillog"
+      ],
+      "usage": ".profil-log #kanal / .profil-log sıfırla",
+      "cooldown": 5,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Log",
+      "categoryKey": "log"
+    },
+    {
+      "id": "prefix_rol_log_log",
+      "name": "rol-log",
+      "description": "Rol log kanalını ayarlar",
+      "aliases": [
+        "rollog",
+        "rollog-ayarla",
+        "rol-log-ayarla"
+      ],
+      "usage": ".rol-log #kanal",
+      "cooldown": 5,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Log",
+      "categoryKey": "log"
+    },
+    {
+      "id": "prefix_ses_log_log",
+      "name": "ses-log",
+      "description": "Ses log kanalını ayarlar",
+      "aliases": [
+        "seslog",
+        "seslog-ayarla",
+        "ses-log-ayarla"
+      ],
+      "usage": ".ses-log #kanal",
+      "cooldown": 5,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Log",
+      "categoryKey": "log"
+    },
+    {
+      "id": "prefix_tepki_log_log",
+      "name": "tepki-log",
+      "description": "Tepki log kanalını ayarlar.",
+      "aliases": [
+        "tepkilog",
+        "reactionlog"
+      ],
+      "usage": ".tepki-log #kanal",
+      "cooldown": null,
+      "permissions": [
+        "ManageGuild"
+      ],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Log",
+      "categoryKey": "log"
+    },
+    {
+      "id": "prefix__ye_log_log",
+      "name": "üye-log",
+      "description": "Sunucuya giren ve çıkan üyelerin loglanacağı kanalı ayarlar",
+      "aliases": [
+        "uyelog",
+        "giriş-çıkış-log",
+        "giriscikislog"
+      ],
+      "usage": ".üye-log #kanal",
+      "cooldown": 5,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Log",
+      "categoryKey": "log"
+    },
+    {
+      "id": "prefix_kayit_kayit",
+      "name": "kayıt",
+      "description": "Kullanıcıyı sunucuya kayıt eder.",
+      "aliases": [
+        "kayit",
+        "k",
+        "register"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Kayit",
+      "categoryKey": "kayit"
+    },
+    {
+      "id": "prefix_kayitsay_kayit",
+      "name": "kayıtsay",
+      "description": "Kayıt istatistiklerini gösterir.",
+      "aliases": [
+        "kayitsay",
+        "ks",
+        "kayıtistatistik"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Kayit",
+      "categoryKey": "kayit"
+    },
+    {
+      "id": "prefix_kayitsiz_kayit",
+      "name": "kayıtsız",
+      "description": "Kullanıcının kaydını siler ve kayıtsız rolüne geri atar.",
+      "aliases": [
+        "kayitsiz",
+        "unregister",
+        "ky"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Kayit",
+      "categoryKey": "kayit"
+    },
+    {
+      "id": "slash_kayit_ayarla_kayit",
+      "name": "kayit-ayarla",
+      "description": "Kayıt sistemi ayarlarını düzenler.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [
+        "Administrator"
+      ],
+      "subcommands": [
+        {
+          "name": "kayitsiz-rol",
+          "description": "Kayıtsız üyelere verilecek rolü ayarlar."
+        },
+        {
+          "name": "kayitli-rol",
+          "description": "Kayıt edilen üyelere verilecek rolü ayarlar."
+        },
+        {
+          "name": "kayit-kanal",
+          "description": "Kayıt komutunun kullanılacağı kanalı ayarlar."
+        },
+        {
+          "name": "log-kanal",
+          "description": "Kayıt loglarının gönderileceği kanalı ayarlar."
+        },
+        {
+          "name": "yetkili-rol",
+          "description": "Kayıt yapabilecek yetkili rolünü ayarlar."
+        },
+        {
+          "name": "isim-tagi",
+          "description": "Kayıt edilen üyelerin isim başına eklenecek tag. (örn: ✦)"
+        },
+        {
+          "name": "durum",
+          "description": "Mevcut kayıt sistemi ayarlarını gösterir."
+        },
+        {
+          "name": "sifirla",
+          "description": "Tüm kayıt ayarlarını sıfırlar."
+        }
+      ],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Kayit",
+      "categoryKey": "kayit"
+    },
+    {
+      "id": "prefix_komut_ekle_rol",
+      "name": "komut-ekle",
+      "description": "Yeni özel toggle komut oluşturur",
+      "aliases": [
+        "komutekle",
+        "add-command"
+      ],
+      "usage": ".komut-ekle <isim> <@rol>",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Rol",
+      "categoryKey": "rol"
+    },
+    {
+      "id": "prefix_komut_izin_ekle_rol",
+      "name": "komut-izin-ekle",
+      "description": "Özel komut kullanma izni verir",
+      "aliases": [
+        "komutizinekle",
+        "command-permission"
+      ],
+      "usage": ".komut-izin-ekle <@rol> <@kullanıcı>",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Rol",
+      "categoryKey": "rol"
+    },
+    {
+      "id": "prefix_komut_sil_rol",
+      "name": "komut-sil",
+      "description": "Daha önceden oluşturulmuş özel bir komutu siler.",
+      "aliases": [
+        "komutsil",
+        "delcmd",
+        "deletecommand"
+      ],
+      "usage": ".komut-sil <komutadı>",
+      "cooldown": null,
+      "permissions": [
+        "Administrator"
+      ],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Rol",
+      "categoryKey": "rol"
+    },
+    {
+      "id": "prefix_komutlar_genel_rol",
+      "name": "komutlar-genel",
+      "description": "Eklenen özel komutları listeler",
+      "aliases": [
+        "komutlargenel"
+      ],
+      "usage": ".komutlar-genel",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Rol",
+      "categoryKey": "rol"
+    },
+    {
+      "id": "prefix_rol_rol",
+      "name": "rol",
+      "description": "Rol yönetimi ve bilgi komutu",
+      "aliases": [
+        "roller",
+        "roles"
+      ],
+      "usage": ".rol [bilgi/oluştur/sil/duyuru]",
+      "cooldown": 5,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Rol",
+      "categoryKey": "rol"
+    },
+    {
+      "id": "prefix_rol_al_rol",
+      "name": "rol-al",
+      "description": "Bir kullanıcıdan rol alır",
+      "aliases": [
+        "rolsil",
+        "rolkaldır",
+        "rolkaldir"
+      ],
+      "usage": ".rol-al @kullanıcı rol-ismi",
+      "cooldown": 5,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Rol",
+      "categoryKey": "rol"
+    },
+    {
+      "id": "prefix_rol_al_all_rol",
+      "name": "rol-al-all",
+      "description": "Herkesin belirtilen rolünü alır",
+      "aliases": [
+        "rolları-al",
+        "toplu-rol-al",
+        "rolalall"
+      ],
+      "usage": ".rol-al-all @rol veya .rol-al-all rol-ismi",
+      "cooldown": 10,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Rol",
+      "categoryKey": "rol"
+    },
+    {
+      "id": "prefix_rol_bilgi_rol",
+      "name": "rol-bilgi",
+      "description": "Bir rolün detaylı bilgilerini gösterir",
+      "aliases": [
+        "rolbilgi",
+        "role-info",
+        "roleinfo"
+      ],
+      "usage": ".rol-bilgi <@rol veya rol adı>",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Rol",
+      "categoryKey": "rol"
+    },
+    {
+      "id": "prefix_rol_ver_rol",
+      "name": "rol-ver",
+      "description": "Bir kullanıcıya birden fazla rol verir.",
+      "aliases": [
+        "rolekle",
+        "rolet",
+        "addroles",
+        "give-roles",
+        "rolleriver"
+      ],
+      "usage": ".rol-ver @kullanıcı @rol1, @rol2, @rol3",
+      "cooldown": 5,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Rol",
+      "categoryKey": "rol"
+    },
+    {
+      "id": "prefix_roller_rol",
+      "name": "roller",
+      "description": "Sunucudaki tüm rolleri yönetim panelinde listeler.",
+      "aliases": [
+        "roles",
+        "rolpaneli"
+      ],
+      "usage": ".roller",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Rol",
+      "categoryKey": "rol"
+    },
+    {
+      "id": "slash_roller_rol",
+      "name": "roller",
+      "description": "Sunucudaki tüm rolleri yönetim panelinde listeler.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [
+        "ManageRoles"
+      ],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Rol",
+      "categoryKey": "rol"
+    },
+    {
+      "id": "prefix_blackjack_ekonomi",
+      "name": "bj",
+      "description": "Blackjack oyna! 21'e en yakın olan kazanır.",
+      "aliases": [
+        "blackjack",
+        "21"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Ekonomi",
+      "categoryKey": "ekonomi"
+    },
+    {
+      "id": "prefix_cash_ekonomi",
+      "name": "cash",
+      "description": "Bakiye durumunuzu gösterir.",
+      "aliases": [
+        "c",
+        "bakiye",
+        "para"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Ekonomi",
+      "categoryKey": "ekonomi"
+    },
+    {
+      "id": "prefix_cf_ekonomi",
+      "name": "cf",
+      "description": "Yazı tura atarak bahis oynarsınız.",
+      "aliases": [
+        "coinflip"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Ekonomi",
+      "categoryKey": "ekonomi"
+    },
+    {
+      "id": "prefix_daily_ekonomi",
+      "name": "daily",
+      "description": "Günlük para ödülünüzü alırsınız.",
+      "aliases": [
+        "gunluk",
+        "maaş"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Ekonomi",
+      "categoryKey": "ekonomi"
+    },
+    {
+      "id": "prefix_roll_ekonomi",
+      "name": "roll",
+      "description": "Rastgele sayı seçer",
+      "aliases": [
+        "random",
+        "sayı"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Ekonomi",
+      "categoryKey": "ekonomi"
+    },
+    {
+      "id": "prefix_slot_ekonomi",
+      "name": "s",
+      "description": "Slot makinesi oynatır",
+      "aliases": [
+        "slot",
+        "slots"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Ekonomi",
+      "categoryKey": "ekonomi"
+    },
+    {
+      "id": "prefix_send_cash_ekonomi",
+      "name": "send-cash",
+      "description": "Başka bir kullanıcıya para gönderirsiniz.",
+      "aliases": [
+        "pay",
+        "gönder",
+        "transfer",
+        "send",
+        "cash-send"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Ekonomi",
+      "categoryKey": "ekonomi"
+    },
+    {
+      "id": "prefix_emoji_bilmece_oyun",
+      "name": "emoji-bilmece",
+      "description": "Emoji bilmece oyunu",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Oyun",
+      "categoryKey": "oyun"
+    },
+    {
+      "id": "prefix_english_word_game_oyun",
+      "name": "english-word-game",
+      "description": "Sets or disables the English word derivation game channel.",
+      "aliases": [
+        "ewg",
+        "englishword"
+      ],
+      "usage": "<#channel/close>",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Oyun",
+      "categoryKey": "oyun"
+    },
+    {
+      "id": "prefix_hunger_games_oyun",
+      "name": "hunger-games",
+      "description": "Açlık Oyunları başlatır (Yönetici)",
+      "aliases": [
+        "hg",
+        "açlık-oyunları"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Oyun",
+      "categoryKey": "oyun"
+    },
+    {
+      "id": "prefix_kelime_turetmece_oyun",
+      "name": "kelime-turetmece",
+      "description": "Kelime türetmece oyun kanalını ayarlar veya kapatır.",
+      "aliases": [
+        "kelimetüretmece",
+        "kt",
+        "kelime"
+      ],
+      "usage": "<#kanal/kapat>",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Oyun",
+      "categoryKey": "oyun"
+    },
+    {
+      "id": "prefix_mat_oyun",
+      "name": "mat",
+      "description": "🔢 Matematik işlemleri yapar",
+      "aliases": [
+        "math",
+        "hesap",
+        "calculator"
+      ],
+      "usage": ".mat <işlem> <sayılar>",
+      "cooldown": 3,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Oyun",
+      "categoryKey": "oyun"
+    },
+    {
+      "id": "prefix_taskagitmakas_oyun",
+      "name": "taşkağıtmakas",
+      "description": "Bot ile veya bir arkadaşınla taş-kağıt-makas oyna",
+      "aliases": [
+        "tkm"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Oyun",
+      "categoryKey": "oyun"
+    },
+    {
+      "id": "prefix_yazitura_oyun",
+      "name": "yazıtura",
+      "description": "Yazı tura atar",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Oyun",
+      "categoryKey": "oyun"
+    },
+    {
+      "id": "prefix_asian_sosyal",
+      "name": "asian",
+      "description": "Asyalı kızların estetik fotoğraf ve giflerini anında atar.",
+      "aliases": [
+        "asya",
+        "asyali",
+        "asianirl",
+        "asiangirl",
+        "koreli",
+        "japon"
+      ],
+      "usage": ".asian [aç/kapat/kanal aç/kanal kapat]",
+      "cooldown": 3,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Sosyal",
+      "categoryKey": "eglence"
+    },
+    {
+      "id": "prefix_ass_sosyal",
+      "name": "ass",
+      "description": "Gerçek insan kalça fotoğrafı/gif i atar.",
+      "aliases": [
+        "kalça",
+        "popo",
+        "göt"
+      ],
+      "usage": ".ass [aç/kapat/kanal aç/kanal kapat]",
+      "cooldown": 3,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Sosyal",
+      "categoryKey": "eglence"
+    },
+    {
+      "id": "prefix_ask_olcer_sosyal",
+      "name": "aşk-ölçer",
+      "description": "İki kişi arasındaki aşkı ölçer",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Sosyal",
+      "categoryKey": "eglence"
+    },
+    {
+      "id": "prefix_boobs_sosyal",
+      "name": "boobs",
+      "description": "Estetik kadın göğüs fotoğrafı/gif i atar.",
+      "aliases": [
+        "tits",
+        "meme",
+        "memeler"
+      ],
+      "usage": ".boobs [aç/kapat]",
+      "cooldown": 3,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Sosyal",
+      "categoryKey": "eglence"
+    },
+    {
+      "id": "prefix_choose_sosyal",
+      "name": "choose",
+      "description": "Verilen seçenekler arasından rastgele birini seçer.",
+      "aliases": [
+        "sec",
+        "seç"
+      ],
+      "usage": ".choose <seçenek1>, <seçenek2>",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Sosyal",
+      "categoryKey": "eglence"
+    },
+    {
+      "id": "prefix_cek_sosyal",
+      "name": "çek",
+      "description": "Etiketlediğiniz kullanıcıyı bulunduğunuz ses kanalına çeker.",
+      "aliases": [
+        "cek",
+        "yaninacek"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Sosyal",
+      "categoryKey": "eglence"
+    },
+    {
+      "id": "prefix_feet_sosyal",
+      "name": "feet",
+      "description": "Gerçek insan ayak fotoğrafı/gif i atar.",
+      "aliases": [
+        "ayak"
+      ],
+      "usage": ".feet [aç/kapat/kanal aç/kanal kapat]",
+      "cooldown": 3,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Sosyal",
+      "categoryKey": "eglence"
+    },
+    {
+      "id": "prefix_git_sosyal",
+      "name": "git",
+      "description": "Etiketlediğiniz kullanıcının ses kanalına gidersiniz.",
+      "aliases": [
+        "yaninagit"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Sosyal",
+      "categoryKey": "eglence"
+    },
+    {
+      "id": "prefix_kedi_sosyal",
+      "name": "kedi",
+      "description": "Rastgele kedi fotoğrafı gönderir",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Sosyal",
+      "categoryKey": "eglence"
+    },
+    {
+      "id": "prefix_kiss_sosyal",
+      "name": "kiss",
+      "description": "Biriyle ateşli bir an yaşa",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Sosyal",
+      "categoryKey": "eglence"
+    },
+    {
+      "id": "prefix_saril_sosyal",
+      "name": "sarıl",
+      "description": "Birine sarıl",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Sosyal",
+      "categoryKey": "eglence"
+    },
+    {
+      "id": "prefix_sik_sosyal",
+      "name": "sik",
+      "description": "Biriyle romantik/sıcak bir an yaşa",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Sosyal",
+      "categoryKey": "eglence"
+    },
+    {
+      "id": "prefix_level_ayar_level",
+      "name": "level-ayar",
+      "description": "Level sistemi ayarlarını yapılandırır",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Level",
+      "categoryKey": "level"
+    },
+    {
+      "id": "prefix_level_level",
+      "name": "serverlevel",
+      "description": "Level ve XP ilerlemenizi resim olarak gösterir",
+      "aliases": [
+        "serverlvl",
+        "serverrank",
+        "serverxp"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Level",
+      "categoryKey": "level"
+    },
+    {
+      "id": "slash_set_level_level",
+      "name": "set-level",
+      "description": "Belirtilen kullanıcının seviyesini ayarlar (Sadece Bot Owner).",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Level",
+      "categoryKey": "level"
+    },
+    {
+      "id": "slash_istatistik_istatistik",
+      "name": "istatistik",
+      "description": "Sunucu istatistik kanallarını (üye ve aktiflik) kurar veya siler.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [
+        "Administrator"
+      ],
+      "subcommands": [
+        {
+          "name": "kur",
+          "description": "Sunucu istatistik kanallarını oluşturur."
+        },
+        {
+          "name": "kapat",
+          "description": "Sunucu istatistik kanallarını siler."
+        }
+      ],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Istatistik",
+      "categoryKey": "istatistik"
+    },
+    {
+      "id": "slash_mesaj_istatistik",
+      "name": "mesaj",
+      "description": "Kullanıcının mesaj istatistiklerini gösterir",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Istatistik",
+      "categoryKey": "istatistik"
+    },
+    {
+      "id": "slash_mesaj_top_istatistik",
+      "name": "mesaj-top",
+      "description": "Mesaj liderlik tablosunu gösterir",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Istatistik",
+      "categoryKey": "istatistik"
+    },
+    {
+      "id": "slash_ses_istatistik",
+      "name": "ses",
+      "description": "Kullanıcının ses istatistiklerini gösterir",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Istatistik",
+      "categoryKey": "istatistik"
+    },
+    {
+      "id": "slash_ses_top_istatistik",
+      "name": "ses-top",
+      "description": "Ses liderlik tablosunu gösterir",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Istatistik",
+      "categoryKey": "istatistik"
+    },
+    {
+      "id": "music_prefix_music_muzik",
+      "name": "music",
+      "description": "NexusMusic gelişmiş müzik motorunu, tüm sistemlerini ve özelliklerini interaktif olarak tanıtır.",
+      "aliases": [
+        "müzik",
+        "muzik",
+        "help",
+        "yardim",
+        "yardım",
+        "rehber",
+        "sistemler",
+        "sistem"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusMusic",
+      "folder": "Muzik",
+      "categoryKey": "muzik"
+    },
+    {
+      "id": "music_prefix_ping_muzik",
+      "name": "ping",
+      "description": "NexusMusic gecikme süresini gösterir",
+      "aliases": [
+        "p",
+        "gecikme"
+      ],
+      "usage": "ping",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusMusic",
+      "folder": "Muzik",
+      "categoryKey": "muzik"
+    },
+    {
+      "id": "music_slash_begenilen_muzik",
+      "name": "begenilen",
+      "description": "Spotify benzeri Beğenilen Şarkılar koleksiyonunuzu yönetin ve dinleyin.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [
+        {
+          "name": "liste",
+          "description": "Beğendiğiniz tüm şarkıları ve dinlenme sürenizi görüntüler."
+        },
+        {
+          "name": "cal",
+          "description": "Beğenilen Şarkılarınızı ses kanalında oynatır."
+        },
+        {
+          "name": "ekle",
+          "description": "Beğenilen Şarkılar listenize yeni bir şarkı ekler."
+        },
+        {
+          "name": "cikar",
+          "description": "Beğenilen Şarkılar listenizden bir şarkıyı çıkarır."
+        },
+        {
+          "name": "temizle",
+          "description": "Beğenilen tüm şarkılarınızı listenizden temizler."
+        }
+      ],
+      "type": "slash",
+      "source": "NexusMusic",
+      "folder": "Muzik",
+      "categoryKey": "muzik"
+    },
+    {
+      "id": "music_slash_begenilenler_muzik",
+      "name": "begenilenler",
+      "description": "Spotify benzeri Beğenilen Şarkılar koleksiyonunuzu yönetin ve dinleyin.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [
+        {
+          "name": "liste",
+          "description": "Beğendiğiniz tüm şarkıları ve dinlenme sürenizi görüntüler."
+        },
+        {
+          "name": "cal",
+          "description": "Beğenilen Şarkılarınızı ses kanalında oynatır."
+        },
+        {
+          "name": "ekle",
+          "description": "Beğenilen Şarkılar listenize yeni bir şarkı ekler."
+        },
+        {
+          "name": "cikar",
+          "description": "Beğenilen Şarkılar listenizden bir şarkıyı çıkarır."
+        },
+        {
+          "name": "temizle",
+          "description": "Beğenilen tüm şarkılarınızı listenizden temizler."
+        }
+      ],
+      "type": "slash",
+      "source": "NexusMusic",
+      "folder": "Muzik",
+      "categoryKey": "muzik"
+    },
+    {
+      "id": "music_slash_clear_muzik",
+      "name": "clear",
+      "description": "Sıradaki tüm şarkıları temizler.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusMusic",
+      "folder": "Muzik",
+      "categoryKey": "muzik"
+    },
+    {
+      "id": "music_slash_loop_muzik",
+      "name": "loop",
+      "description": "Tekrar modunu değiştirir.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusMusic",
+      "folder": "Muzik",
+      "categoryKey": "muzik"
+    },
+    {
+      "id": "music_slash_lyrics_muzik",
+      "name": "lyrics",
+      "description": "Şu anda çalan veya aradığınız şarkının canlı ve doğrulanmış sözlerini görüntüler.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusMusic",
+      "folder": "Muzik",
+      "categoryKey": "muzik"
+    },
+    {
+      "id": "music_slash_music_muzik",
+      "name": "music",
+      "description": "NexusMusic gelişmiş müzik motorunu, tüm sistemlerini ve özelliklerini interaktif olarak tanıtır.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusMusic",
+      "folder": "Muzik",
+      "categoryKey": "muzik"
+    },
+    {
+      "id": "music_slash_nowplaying_muzik",
+      "name": "nowplaying",
+      "description": "Şu anda çalan şarkının detaylarını ve oynatma durumunu gösterir.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusMusic",
+      "folder": "Muzik",
+      "categoryKey": "muzik"
+    },
+    {
+      "id": "music_slash_pause_muzik",
+      "name": "pause",
+      "description": "Çalan şarkıyı duraklatır.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusMusic",
+      "folder": "Muzik",
+      "categoryKey": "muzik"
+    },
+    {
+      "id": "music_slash_ping_muzik",
+      "name": "ping",
+      "description": "NexusMusic gecikme süresini gösterir",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusMusic",
+      "folder": "Muzik",
+      "categoryKey": "muzik"
+    },
+    {
+      "id": "music_slash_play_muzik",
+      "name": "play",
+      "description": "Şarkı aratır, 5 sonuç sunar veya doğrudan link çalar.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusMusic",
+      "folder": "Muzik",
+      "categoryKey": "muzik"
+    },
+    {
+      "id": "music_slash_playlist_muzik",
+      "name": "playlist",
+      "description": "Kişisel müzik oynatma listelerinizi yönetin, adlandırın ve dinleyin.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [
+        {
+          "name": "olustur",
+          "description": "Özel isimli yeni bir oynatma listesi oluşturur."
+        },
+        {
+          "name": "adlandir",
+          "description": "Mevcut bir oynatma listenizin adını değiştirir."
+        },
+        {
+          "name": "liste",
+          "description": "Kayıtlı playlistlerinizi veya şarkılarınızı görüntüler."
+        },
+        {
+          "name": "cal",
+          "description": "Kayıtlı kişisel oynatma listenizi ses kanalında başlatır."
+        },
+        {
+          "name": "ekle",
+          "description": "Kişisel oynatma listenize şarkı veya Spotify playlisti ekler."
+        },
+        {
+          "name": "sil",
+          "description": "Kişisel oynatma listenizden bir şarkı çıkarır."
+        },
+        {
+          "name": "temizle",
+          "description": "Kendi oynatma listenizdeki tüm şarkıları siler."
+        }
+      ],
+      "type": "slash",
+      "source": "NexusMusic",
+      "folder": "Muzik",
+      "categoryKey": "muzik"
+    },
+    {
+      "id": "music_slash_queue_muzik",
+      "name": "queue",
+      "description": "Şarkı sırasını gösterir.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusMusic",
+      "folder": "Muzik",
+      "categoryKey": "muzik"
+    },
+    {
+      "id": "music_slash_remove_muzik",
+      "name": "remove",
+      "description": "Sıradan belirtilen şarkıyı siler.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusMusic",
+      "folder": "Muzik",
+      "categoryKey": "muzik"
+    },
+    {
+      "id": "music_slash_resume_muzik",
+      "name": "resume",
+      "description": "Duraklatılmış müziği devam ettirir.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusMusic",
+      "folder": "Muzik",
+      "categoryKey": "muzik"
+    },
+    {
+      "id": "music_slash_shuffle_muzik",
+      "name": "shuffle",
+      "description": "Sıradaki şarkıları rastgele karıştırır.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusMusic",
+      "folder": "Muzik",
+      "categoryKey": "muzik"
+    },
+    {
+      "id": "music_slash_skip_muzik",
+      "name": "skip",
+      "description": "Çalan şarkıyı atlar.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusMusic",
+      "folder": "Muzik",
+      "categoryKey": "muzik"
+    },
+    {
+      "id": "music_slash_spotify_muzik",
+      "name": "spotify",
+      "description": "Herkese açık bir Spotify playlistini listeler ve çalma kontrolleri sunar.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusMusic",
+      "folder": "Muzik",
+      "categoryKey": "muzik"
+    },
+    {
+      "id": "music_slash_stop_muzik",
+      "name": "stop",
+      "description": "Müziği durdurur ve sesten ayrılır.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusMusic",
+      "folder": "Muzik",
+      "categoryKey": "muzik"
+    },
+    {
+      "id": "prefix_afk_genel",
+      "name": "afk",
+      "description": "AFK moduna geçer",
+      "aliases": [
+        "away",
+        "brb"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "prefix_avatar_genel",
+      "name": "avatar",
+      "description": "Kullanıcının avatarını ve bannerını gösterir",
+      "aliases": [
+        "av",
+        "pp",
+        "profil",
+        "pfp"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "prefix_bot_info_genel",
+      "name": "bot-info",
+      "description": "Bot hakkında detaylı bilgileri gösterir",
+      "aliases": [
+        "botbilgi",
+        "bot",
+        "botinfo",
+        "istatistik",
+        "stats",
+        "ping"
+      ],
+      "usage": ".bot-info",
+      "cooldown": 10,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "prefix_davet_genel",
+      "name": "davet",
+      "description": "Davet istatistiklerinizi görüntüler veya davet sistemini yönetir.",
+      "aliases": [
+        "invites",
+        "davetim",
+        "davet-top",
+        "davet-kanal",
+        "davet-sıfırla",
+        "davetsıfırla"
+      ],
+      "usage": ".davet [kullanıcı] | .davet-top | .davet-kanal #kanal | .davet-sıfırla [kullanıcı/hepsi]",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "prefix_emoji_genel",
+      "name": "emoji",
+      "description": "Sohbette son yazılan mesajlardaki emojileri bulur ve listeler.",
+      "aliases": [
+        "chat-emoji",
+        "sohbet-emoji",
+        "emojibul",
+        "emojiler-sohbet",
+        "emojiçal"
+      ],
+      "usage": "!emoji",
+      "cooldown": 5,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "prefix_emoji_bilgi_genel",
+      "name": "emoji-bilgi",
+      "description": "Emoji hakkında detaylı bilgi gösterir",
+      "aliases": [
+        "emojiinfo",
+        "emojibilgi",
+        "emojibid"
+      ],
+      "usage": ".emoji-bilgi <emoji>",
+      "cooldown": 3,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "prefix_emoji_ekle_genel",
+      "name": "emoji-ekle",
+      "description": "Başka bir sunucudan veya bağlantıdan sunucuya yeni bir emoji ekler.",
+      "aliases": [
+        "emojiekle",
+        "addemoji",
+        "stealemoji"
+      ],
+      "usage": ".emoji-ekle <emoji> [isim]",
+      "cooldown": 5,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "prefix_komutlar_rehber_genel",
+      "name": "komutlar",
+      "description": "Özel komut eklemek için öğretici rehber gösterir.",
+      "aliases": [
+        "komut",
+        "özelkomutlar",
+        "ozelkomutlar"
+      ],
+      "usage": ".komutlar",
+      "cooldown": 5,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "prefix_owner_genel",
+      "name": "owner",
+      "description": "Sunucunun kurucusunu (sahibini) gösterir",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "prefix_ping_genel",
+      "name": "ping",
+      "description": "Botun gecikme süresini gösterir",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "prefix_say_genel",
+      "name": "say",
+      "description": "Sunucudaki üye istatistiklerini gösterir.",
+      "aliases": [
+        "sunucubilgi",
+        "members"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "prefix_server_info_genel",
+      "name": "server-info",
+      "description": "Sunucu hakkında detaylı bilgi gösterir.",
+      "aliases": [
+        "sunucubilgi",
+        "sunucu",
+        "server",
+        "sunucuinfo",
+        "serverbilgi",
+        "serverinfo"
+      ],
+      "usage": ".server-info",
+      "cooldown": 10,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "prefix_profile_genel",
+      "name": "serverprofile",
+      "description": "Kullanıcının profil kartını oluşturur.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "prefix_site_genel",
+      "name": "site",
+      "description": "Botun yönetim paneli websayfası linkini atar.",
+      "aliases": [
+        "website",
+        "panel",
+        "dashboard"
+      ],
+      "usage": "site",
+      "cooldown": 5,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "prefix_translate_genel",
+      "name": "tl",
+      "description": "Türkçe metni İngilizceye, yabancı dil metni Türkçeye çevirir",
+      "aliases": [
+        "translate",
+        "çevir",
+        "cevir",
+        "çev",
+        "çeviri"
+      ],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "prefix_komutlar_genel",
+      "name": "yardım",
+      "description": "Botun tüm sistemlerini ve komutlarını kategorilere göre detaylıca listeler.",
+      "aliases": [
+        "yardim",
+        "help",
+        "h",
+        "komutlar"
+      ],
+      "usage": "n+yardım [kategori]",
+      "cooldown": 3,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "slash_avatar_genel",
+      "name": "avatar",
+      "description": "Kullanıcının avatarını ve bannerını gösterir",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "slash_bot_info_genel",
+      "name": "bot-info",
+      "description": "Bot hakkında detaylı bilgileri gösterir",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "slash_emojiler_genel",
+      "name": "emojiler",
+      "description": "Sunucudaki emojileri listeler ve indirme imkânı sunar",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "slash_ping_genel",
+      "name": "ping",
+      "description": "Botun gecikme süresini gösterir",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "slash_profile_genel",
+      "name": "profile",
+      "description": "Kullanıcının profil kartını oluşturur.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "slash_server_info_genel",
+      "name": "server-info",
+      "description": "Sunucu hakkında detaylı bilgi gösterir.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "slash_yardim_genel",
+      "name": "yardim",
+      "description": "Botun tüm sistemlerini ve komutlarını kategorilere göre gösterir.",
+      "aliases": [],
+      "usage": "",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "slash",
+      "source": "NexusConner",
+      "folder": "Genel",
+      "categoryKey": "genel"
+    },
+    {
+      "id": "prefix_bakim_geli_tirici",
+      "name": "bakım",
+      "description": "Botu, dashboardı veya belirli sistemleri bakım moduna alır ya da çıkartır (Sadece Geliştiriciler).",
+      "aliases": [
+        "bakim",
+        "maintenance"
+      ],
+      "usage": ".bakım aç [sebep] | .bakım kapat | .bakım sistem <sistem_key> aç/kapat [sebep] | .bakım liste",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Geliştirici",
+      "categoryKey": "gelistirici"
+    },
+    {
+      "id": "prefix_db_geli_tirici",
+      "name": "db",
+      "description": "Tüm SQLite veritabanları arasında geçiş yapma, tablo ve optimizasyon yönetimi (Sadece Bot Sahibi)",
+      "aliases": [
+        "veritabanı",
+        "database",
+        "dbsize"
+      ],
+      "usage": ".db [bot.db / tickets.db / giveaways.db / hungergames.db]",
+      "cooldown": null,
+      "permissions": [],
+      "subcommands": [],
+      "type": "prefix",
+      "source": "NexusConner",
+      "folder": "Geliştirici",
+      "categoryKey": "gelistirici"
+    }
+  ]
+}

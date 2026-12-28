@@ -179,6 +179,13 @@ function LandingContent() {
               ) : (
                 <div className="h-11 w-48 rounded-xl bg-white/[0.05] animate-pulse" />
               )}
+              <Link
+                href="/komutlar"
+                className="h-11 px-6 rounded-xl text-xs font-bold text-slate-100 bg-white/[0.06] hover:bg-white/[0.11] border border-white/[0.12] flex items-center gap-2 transition-all"
+              >
+                <span>Tüm Komutlar</span>
+                <ArrowRightIcon className="h-3.5 w-3.5" />
+              </Link>
             </div>
 
             {/* Live telemetry strip */}
