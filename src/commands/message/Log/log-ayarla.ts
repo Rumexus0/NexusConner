@@ -198,16 +198,53 @@ export = {
                     if (selectedKey === 'all_logs') {
                         const activeLogs = Object.keys(logsMap).filter(k => logsMap[k].get(guild.id));
                         let deletedCount = 0;
+                        let deletedCategories = 0;
+                        const affectedParentIds = new Set<string>();
+
                         for (const key of activeLogs) {
                             const channelId = logsMap[key].get(guild.id);
                             if (channelId) {
                                 const channel = guild.channels.cache.get(channelId) || await guild.channels.fetch(channelId).catch(() => null);
-                                if (channel) await channel.delete().catch(() => {});
-                                deletedCount++;
+                                if (channel) {
+                                    if (channel.parentId) affectedParentIds.add(channel.parentId);
+                                    await channel.delete().catch(() => {});
+                                    deletedCount++;
+                                }
                             }
                             logsMap[key].del(guild.id);
                         }
-                        await interaction.followUp({ content: `${EMOJIS.SUCCESS} **Tüm loglar** deaktif edildi ve **${deletedCount}** kanal silindi.`, flags: MessageFlags.Ephemeral });
+
+                        // Kanalları tazele ve "Sunucu Logları" kategorilerini temizle
+                        await guild.channels.fetch().catch(() => {});
+                        const logCategories = guild.channels.cache.filter(
+                            (ch: any) =>
+                                ch.type === 4 &&
+                                (ch.name.toLowerCase().includes('sunucu logları') || affectedParentIds.has(ch.id))
+                        );
+
+                        const logNamesSet = new Set(Object.values(logsMap).map((l: any) => l.name));
+                        for (const [, category] of logCategories) {
+                            const children = guild.channels.cache.filter((c: any) => c.parentId === category.id);
+                            // Kategori içindeki yetim log kanallarını da sil (ör. DB'ye kaydedilememiş mute-log)
+                            for (const [, child] of children) {
+                                if (logNamesSet.has(child.name)) {
+                                    await child.delete().catch(() => {});
+                                    deletedCount++;
+                                }
+                            }
+                            await guild.channels.fetch().catch(() => {});
+                            const remaining = guild.channels.cache.filter((c: any) => c.parentId === category.id);
+                            if (remaining.size === 0) {
+                                await category.delete().catch(() => {});
+                                deletedCategories++;
+                            }
+                        }
+
+                        const catNote = deletedCategories > 0 ? ` ve **${deletedCategories}** kategori silindi` : '';
+                        await interaction.followUp({
+                            content: `${EMOJIS.SUCCESS} **Tüm loglar** deaktif edildi, **${deletedCount}** kanal${catNote}.`,
+                            flags: MessageFlags.Ephemeral
+                        });
                     } else {
                         const logData = logsMap[selectedKey];
                         const channelId = logData.get(guild.id);

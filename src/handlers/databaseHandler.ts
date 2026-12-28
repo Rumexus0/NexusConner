@@ -2320,7 +2320,14 @@ class DatabaseHandler {
                 WHERE ms.guild_id = ?
             `);
             const row = stmt.get(guildId);
-            return row || null;
+            if (row) return row;
+
+            // mute_settings satırı yoksa bile mute_log tablosundaki kanalı döndür
+            const logRow = this.db.prepare(`SELECT log_channel_id FROM mute_log WHERE guild_id = ?`).get(guildId);
+            if (logRow?.log_channel_id) {
+                return { guild_id: guildId, log_channel_id: logRow.log_channel_id };
+            }
+            return null;
         } catch (error: any) {
             throw new Error(`Mute ayarları alma hatası: ${error.message}`);
         }
@@ -2338,11 +2345,16 @@ class DatabaseHandler {
                 INSERT OR REPLACE INTO mute_log (guild_id, log_channel_id) VALUES (?, ?)
             `).run(guildId, logChannelId);
             
-            // Bot uyumluluğu için mute_settings tablosunu güncelle (eğer varsa)
+            // Bot uyumluluğu için mute_settings tablosunu güncelle (yoksa oluştur)
             const stmt = this.db.prepare(`
                 UPDATE mute_settings SET log_channel_id = ? WHERE guild_id = ?
             `);
             const result = stmt.run(logChannelId, guildId);
+            if (result.changes === 0) {
+                this.db.prepare(`
+                    INSERT INTO mute_settings (guild_id, log_channel_id) VALUES (?, ?)
+                `).run(guildId, logChannelId);
+            }
             return result;
         } catch (error: any) {
             throw new Error(`Mute log kanalı güncelleme hatası: ${error.message}`);
