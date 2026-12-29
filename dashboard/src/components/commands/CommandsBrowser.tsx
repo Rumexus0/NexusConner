@@ -226,7 +226,7 @@ export function CommandsBrowser({ data }: CommandsBrowserProps) {
           <span className="text-zinc-400 font-semibold">({filteredCommands.length})</span>
         </h2>
 
-        <div className="flex items-center gap-1.5 rounded-xl border border-white/[0.07] bg-[#121118]/80 p-1">
+        <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-white/[0.07] bg-[#121118]/80 p-1 max-w-full">
           {[
             { id: 'all' as TypeFilter, label: 'Tümü', icon: null },
             { id: 'prefix' as TypeFilter, label: `Prefix (${data.prefix})`, icon: TerminalSquare },

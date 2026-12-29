@@ -162,6 +162,14 @@ export function Navbar({ onMenuClick = undefined }: any) {
             </span>
           </Link>
 
+          {/* Mobile quick link to Komutlar (visible for logged-out users too) */}
+          <Link
+            href="/komutlar"
+            className="md:hidden px-2.5 py-1 text-xs font-medium text-zinc-200 hover:text-white rounded-md bg-white/[0.06] border border-white/[0.08] transition-colors"
+          >
+            Komutlar
+          </Link>
+
           {/* Main Navigation */}
           <nav className="hidden md:flex items-center gap-1.5 pl-4">
             <div className="relative" ref={commandsRef}>
