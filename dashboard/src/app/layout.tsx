@@ -13,14 +13,65 @@ export const viewport = {
   themeColor: "#090b11",
 };
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://nexusconner.vercel.app";
+
 export const metadata = {
-  title: "Nexus Platform | Sunucu Yönetimi",
-  description: "NexusConner Discord sunucu güvenliği ve yönetim platformu",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "NexusConner | Discord Botu ve Sunucu Yönetim Platformu",
+    template: "%s | NexusConner",
+  },
+  description:
+    "NexusConner Discord sunucu güvenliği, moderasyon, kayıt, log, ekonomi ve müzik yönetim platformu. Tüm bot komutlarını inceleyin ve sunucunuzu tek panelden yönetin.",
+  keywords: [
+    "NexusConner",
+    "NexusConner bot",
+    "NexusMusic",
+    "Discord botu",
+    "Türkçe Discord botu",
+    "Discord moderasyon botu",
+    "Discord yönetim paneli",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    url: SITE_URL,
+    siteName: "NexusConner",
+    title: "NexusConner | Discord Botu ve Sunucu Yönetim Platformu",
+    description:
+      "Gelişmiş Discord moderasyon, koruma, log, kayıt, ekonomi ve müzik botu yönetim platformu.",
+    images: [
+      {
+        url: "/logo_512.png",
+        width: 512,
+        height: 512,
+        alt: "NexusConner",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    title: "NexusConner | Discord Botu ve Sunucu Yönetim Platformu",
+    description:
+      "Gelişmiş Discord moderasyon, koruma, log, kayıt, ekonomi ve müzik botu yönetim platformu.",
+    images: ["/logo_512.png"],
+  },
   referrer: "no-referrer",
   manifest: "/manifest.json",
   icons: {
-    icon: '/logo.png',
-    apple: '/logo.png',
+    icon: "/logo.png",
+    apple: "/logo.png",
   },
 };
 
