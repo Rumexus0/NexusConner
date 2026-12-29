@@ -1594,6 +1594,7 @@ class MusicHandler {
 
                 // Player event'leri
                 queue.audioPlayer.on('stateChange', (oldState: any, newState: any) => {
+                    console.log(`[Müzik] Player durumu (${guild.name}): ${oldState.status} -> ${newState.status}`);
                     // Şarkı aktif olarak çalmaya başladığında hazırlık modunu sonlandır ve zamanlayıcıyı başlat
                     if (newState.status === AudioPlayerStatus.Playing) {
                         queue._isPreparingTrack = false;
@@ -1700,6 +1701,20 @@ class MusicHandler {
             }
         }
         return process.platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp';
+    }
+
+    _resolveFfmpegPath(): string {
+        const fs = require('fs');
+        if (process.platform !== 'win32') {
+            for (const p of ['/usr/bin/ffmpeg', '/usr/local/bin/ffmpeg']) {
+                if (fs.existsSync(p)) return p;
+            }
+        }
+        try {
+            const staticPath = require('ffmpeg-static');
+            if (staticPath && fs.existsSync(staticPath)) return staticPath;
+        } catch {}
+        return 'ffmpeg';
     }
 
     _resolveYtdlpCookiesPath(): string | null {
@@ -1887,7 +1902,7 @@ class MusicHandler {
         queue._isPreparingTrack = true;
 
         const { spawn } = require('child_process');
-        const ffmpegPath = require('ffmpeg-static') || 'ffmpeg';
+        const ffmpegPath = this._resolveFfmpegPath();
         const ytdlPath = this._resolveYtdlpPath();
 
         const ytdlProc = spawn(ytdlPath, [
@@ -1944,7 +1959,7 @@ class MusicHandler {
 
         const resource = createAudioResource(ff.stdout, {
             inputType: StreamType.OggOpus,
-            inlineVolume: true
+            inlineVolume: false
         });
         queue.audioPlayer.play(resource);
     }
@@ -1998,7 +2013,7 @@ class MusicHandler {
             }
 
             const { spawn } = require('child_process');
-            const ffmpegPath = require('ffmpeg-static') || 'ffmpeg';
+            const ffmpegPath = this._resolveFfmpegPath();
             const ytdlPath = this._resolveYtdlpPath();
 
             // YouTube player_client fallback profilleri
@@ -2082,6 +2097,9 @@ class MusicHandler {
                 ytdlProc.on('error', (err: any) => console.error(`[Müzik] yt-dlp hata: ${err.message}`));
                 ff.stdin.on('error', () => {});
                 ff.stdout.on('error', () => {});
+                ff.stdout.once('data', (chunk: any) => {
+                    console.log(`[Müzik] FFmpeg ses verisi alındı (${track.title}): ${chunk?.length || 0} byte`);
+                });
                 ff.on('error', (err: any) => console.error(`[Müzik] FFmpeg hata: ${err.message}`));
 
                 ytdlProc.stdout.pipe(ff.stdin);
@@ -2091,7 +2109,7 @@ class MusicHandler {
 
                 resource = createAudioResource(ff.stdout, {
                     inputType: StreamType.OggOpus,
-                    inlineVolume: true
+                    inlineVolume: false
                 });
             } catch (err1: any) {
                 console.warn(`⚠️ [Müzik] 1. Aşama doğrudan yt-dlp akışı başarısız (${err1.message}), 2. Aşama deneniyor...`);
@@ -2144,7 +2162,7 @@ class MusicHandler {
 
                     resource = createAudioResource(ff2.stdout, {
                         inputType: StreamType.OggOpus,
-                        inlineVolume: true
+                        inlineVolume: false
                     });
                 } catch (err2: any) {
                     console.error(`❌ [Müzik] 2. Aşama akış da başarısız:`, err2.message);
@@ -2334,7 +2352,7 @@ class MusicHandler {
         if (totalSec > 0 && seekSeconds >= totalSec) seekSeconds = Math.max(0, totalSec - 2);
 
         const { spawn } = require('child_process');
-        const ffmpegPath = require('ffmpeg-static') || 'ffmpeg';
+        const ffmpegPath = this._resolveFfmpegPath();
         const ytdlPath = this._resolveYtdlpPath();
 
         try {
@@ -2383,7 +2401,7 @@ class MusicHandler {
 
             const resource = createAudioResource(ff.stdout, {
                 inputType: StreamType.OggOpus,
-                inlineVolume: true
+                inlineVolume: false
             });
 
             queue._seekOffsetMs = seekSeconds * 1000;
