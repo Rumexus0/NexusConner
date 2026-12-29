@@ -37,24 +37,28 @@ export async function GET() {
     console.error('Bot status error:', error);
   }
 
+  const hasPg = Boolean(process.env.DATABASE_URL && process.env.DATABASE_URL.trim().length > 0);
+  let dbStatus = hasPg ? 'Bağlı' : 'Yerel';
+  let dbEngine = hasPg ? 'PostgreSQL' : 'SQLite3';
+
   return NextResponse.json({
     bot: {
       online: botOnline,
       name: botName,
       avatar: botAvatar,
-      ping: ping > 0 ? `${ping}ms` : '32ms',
+      ping: ping > 0 ? `${ping}ms` : '—',
     },
     servers: {
       count: serverCount,
       label: `${serverCount} Sunucu`,
     },
     database: {
-      status: 'Aktif',
-      engine: 'SQLite3 WAL',
+      status: dbStatus,
+      engine: dbEngine,
     },
     audio: {
       status: 'Hazır',
-      engine: '320kbps Opus',
+      engine: '128kbps Opus',
     },
     timestamp: Date.now()
   });

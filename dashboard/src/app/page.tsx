@@ -88,10 +88,10 @@ function LandingContent() {
   const error = searchParams.get('error');
   const [mounted, setMounted] = useState(false);
   const [botStatus, setBotStatus] = useState({
-    bot: { online: true, name: 'NexusConner', ping: '...' },
+    bot: { online: false, name: 'NexusConner', ping: '...' },
     servers: { count: 0, label: 'Bağlanıyor...' },
-    database: { status: 'Aktif', engine: 'SQLite3 WAL' },
-    audio: { status: 'Hazır', engine: '320kbps Opus' },
+    database: { status: 'Bağlı', engine: 'PostgreSQL' },
+    audio: { status: 'Hazır', engine: '128kbps Opus' },
   });
 
   useEffect(() => {
@@ -306,10 +306,10 @@ function LandingContent() {
                   <div className="p-2 rounded-lg bg-sky-400/10 text-sky-300 border border-sky-300/20">
                     <DatabaseIcon className="h-4 w-4" />
                   </div>
-                  <h3 className="text-xs font-bold text-white uppercase tracking-wider">01. SQLite Veri Mimarisi</h3>
+                  <h3 className="text-xs font-bold text-white uppercase tracking-wider">01. PostgreSQL Veri Mimarisi</h3>
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Kullanıcı ayarları, log kayıtları ve çalma listeleri yerel veritabanında saklanır. Dış servis gecikmesi olmadan anlık okuma ve yazma sağlanır.
+                  Sunucu ayarları, ekonomi, log kayıtları ve yedekler kalıcı PostgreSQL veritabanında güvenle saklanır; kesintisiz erişim ve otomatik snapshot koruması sağlanır.
                 </p>
               </div>
 
@@ -345,7 +345,7 @@ function LandingContent() {
                   <h3 className="text-xs font-bold text-white uppercase tracking-wider">04. Ses Çözümleme Hattı</h3>
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  yt-dlp ve ffmpeg entegrasyonu sayesinde YouTube ve Spotify bağlantıları kesintisiz ses akışına dönüştürülür.
+                  yt-dlp ve FFmpeg entegrasyonu sayesinde YouTube, SoundCloud ve Spotify bağlantıları 48kHz 128kbps Opus ses akışına dönüştürülür.
                 </p>
               </div>
             </div>
