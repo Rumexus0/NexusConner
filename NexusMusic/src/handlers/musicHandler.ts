@@ -1846,7 +1846,10 @@ class MusicHandler {
             const scResults: any[] = await playDl.search(query, { source: { soundcloud: 'tracks' }, limit: 5 }).catch(() => []);
             const urls: string[] = [];
             for (const t of scResults || []) {
-                const url = t?.url;
+                // play-dl yeni sürümlerde t.url olarak api.soundcloud.com döner; gerçek çalınabilir URL t.permalink'tir
+                const permalink = t?.permalink || t?.permalink_url;
+                const rawUrl = String(t?.url || '');
+                const url = permalink || (rawUrl.includes('soundcloud.com/') && !rawUrl.includes('api.soundcloud.com') ? rawUrl : '');
                 const dur = Number(t?.durationInSec || Math.floor((t?.durationInMs || 0) / 1000) || 0);
                 if (!url) continue;
                 if (targetDurationSec >= 60 && dur > 0 && dur < 45) continue;
@@ -2057,7 +2060,8 @@ class MusicHandler {
                         if (!ytdlGotData) {
                             queue._streamFailed = true;
                             const isBotBlock = /sign in to confirm|not a bot|cookies/i.test(errText);
-                            if (attempt + 1 < clientProfiles.length && queue.current === track) {
+                            // Cookie yokken bot engeli geldiyse diğer YouTube client profilleriyle vakit kaybetmeden doğrudan SoundCloud'a geç
+                            if (!(isBotBlock && !hasCookies) && attempt + 1 < clientProfiles.length && queue.current === track) {
                                 console.warn(`[Müzik] Alternatif YouTube istemcisiyle yeniden deneniyor (deneme ${attempt + 2})...`);
                                 this._streamTrack(queue, attempt + 1).catch(() => {});
                                 return;
